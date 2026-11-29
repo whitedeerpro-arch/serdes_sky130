@@ -1,0 +1,395 @@
+{
+  "cell": "sst_vdrv_ldo_v6_strip_pdk",
+  "source_subckt": "sst_vdrv_ldo_v6",
+  "mag": "analog/tx/sst/layout/variants/v6_r2_pdk/sst_vdrv_ldo_v6_strip_pdk.mag",
+  "ref_spice": "analog/tx/sst/layout/variants/v6_r2_pdk/sst_vdrv_ldo_v6_strip_pdk_ref.spice",
+  "png": "analog/tx/sst/layout/variants/v6_r2_pdk/sst_vdrv_ldo_v6_strip_pdk.png",
+  "pex_spice": "results/layout/tx_sst_v6_r2_pdk/ldo_strip/review/sst_vdrv_ldo_v6_strip_pdk/sst_vdrv_ldo_v6_strip_pdk_pex.spice",
+  "rcx_spice": "results/layout/tx_sst_v6_r2_pdk/ldo_strip/review/sst_vdrv_ldo_v6_strip_pdk/sst_vdrv_ldo_v6_strip_pdk_rcx.spice",
+  "bbox_um": [
+    0.0,
+    0.0,
+    262.0,
+    46.0
+  ],
+  "width_um": 262.0,
+  "height_um": 46.0,
+  "area_um2": 12052.0,
+  "aspect_ratio": 5.7,
+  "expected_port_count": 6,
+  "exported_port_count": 6,
+  "exported_ports": [
+    "vbg",
+    "sw0",
+    "sw1",
+    "vdrv",
+    "vdd",
+    "vss"
+  ],
+  "ports": {
+    "vbg": [
+      "metal2",
+      88.055,
+      46.0
+    ],
+    "sw0": [
+      "metal3",
+      0.0,
+      7.45
+    ],
+    "sw1": [
+      "metal3",
+      0.0,
+      5.4
+    ],
+    "vdrv": [
+      "metal5",
+      134.0,
+      0.0
+    ],
+    "vdd": [
+      "metal5",
+      262.0,
+      9.8
+    ],
+    "vss": [
+      "metal5",
+      0.0,
+      44.7
+    ]
+  },
+  "interface_meta": {
+    "y_vdrv_s": 1.2,
+    "y_vss_n": 44.7,
+    "y_vdd_bus": 9.8,
+    "x_vdd_e": 262.0,
+    "vdd_se_box": [
+      254.0,
+      0.0,
+      262.0,
+      12.0
+    ],
+    "vdrv_x_span": [
+      12.0,
+      240.0
+    ],
+    "sw1_south_tap": [
+      "metal4",
+      3.2,
+      5.4
+    ]
+  },
+  "physical_passed": true,
+  "drc_total": 0,
+  "floating_poly": 0,
+  "lvs_match": true,
+  "lvs_property_errors": false,
+  "rc_devices_preserved": true,
+  "port_caps_fF": {
+    "vbg": {
+      "to_substrate_fF": 2.928,
+      "coupling_sum_fF": 0.036,
+      "total_node_fF": 2.965
+    },
+    "sw0": {
+      "to_substrate_fF": 1.83,
+      "coupling_sum_fF": 3.047,
+      "total_node_fF": 4.877
+    },
+    "sw1": {
+      "to_substrate_fF": 2.232,
+      "coupling_sum_fF": 2.355,
+      "total_node_fF": 4.587
+    },
+    "vdrv": {
+      "to_substrate_fF": 782.66,
+      "coupling_sum_fF": 160.373,
+      "total_node_fF": 943.033
+    },
+    "vdd": {
+      "to_substrate_fF": 157.54,
+      "coupling_sum_fF": 150.829,
+      "total_node_fF": 308.369
+    }
+  },
+  "merged_device_count": 57,
+  "net_count": 33,
+  "cpex_verify": {
+    "summary_json": "results/layout/tx_sst_v6_r2_pdk/ldo_strip/cpex_verify_summary.json",
+    "worst_case": {
+      "min_pm_deg": 67.28,
+      "min_pm_case": "ff_1v95_tm40/sw00_hiz_ei",
+      "min_dc_gain_db": 26.18,
+      "min_dc_gain_case": "ss_1v65_t85/sw00_sst_100ohm",
+      "ugf_mhz_range": [
+        6.048,
+        31.901
+      ],
+      "pm_ge_70_all": false
+    },
+    "tt_1v80_t27_sst200": {
+      "sw00_sst_200ohm": {
+        "sw": "00",
+        "load": "sst_200ohm",
+        "r_load_ohm": 200.0,
+        "vdrv_target_V": 0.4,
+        "vdrv_V": 0.45232,
+        "vdrv_err_mV": 52.32,
+        "dc_probe_diff_uV": 0.251,
+        "vg_V": 1.3078,
+        "iload_mA": 2.262,
+        "ivdd_mA": 2.756,
+        "dc_gain_db": 30.55,
+        "ugf_mhz": 12.006,
+        "pm_deg": 101.84,
+        "gm_db": 16.68
+      },
+      "sw01_sst_200ohm": {
+        "sw": "01",
+        "load": "sst_200ohm",
+        "r_load_ohm": 200.0,
+        "vdrv_target_V": 0.601,
+        "vdrv_V": 0.64137,
+        "vdrv_err_mV": 40.37,
+        "dc_probe_diff_uV": 0.447,
+        "vg_V": 1.248,
+        "iload_mA": 3.207,
+        "ivdd_mA": 3.748,
+        "dc_gain_db": 33.36,
+        "ugf_mhz": 15.01,
+        "pm_deg": 103.72,
+        "gm_db": 14.77
+      },
+      "sw10_sst_200ohm": {
+        "sw": "10",
+        "load": "sst_200ohm",
+        "r_load_ohm": 200.0,
+        "vdrv_target_V": 0.831,
+        "vdrv_V": 0.8641,
+        "vdrv_err_mV": 33.1,
+        "dc_probe_diff_uV": 0.223,
+        "vg_V": 1.1837,
+        "iload_mA": 4.32,
+        "ivdd_mA": 4.916,
+        "dc_gain_db": 35.13,
+        "ugf_mhz": 17.192,
+        "pm_deg": 104.98,
+        "gm_db": 13.73
+      },
+      "sw11_sst_200ohm": {
+        "sw": "11",
+        "load": "sst_200ohm",
+        "r_load_ohm": 200.0,
+        "vdrv_target_V": 1.041,
+        "vdrv_V": 1.06997,
+        "vdrv_err_mV": 28.97,
+        "dc_probe_diff_uV": 0.262,
+        "vg_V": 1.127,
+        "iload_mA": 5.35,
+        "ivdd_mA": 5.996,
+        "dc_gain_db": 35.89,
+        "ugf_mhz": 18.067,
+        "pm_deg": 105.5,
+        "gm_db": 13.42
+      }
+    },
+    "tt_1v80_t27_hiz": {
+      "sw00_hiz_ei": {
+        "sw": "00",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.4,
+        "vdrv_V": 0.47931,
+        "vdrv_err_mV": 79.31,
+        "dc_probe_diff_uV": 0.52,
+        "vg_V": 1.5513,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.502,
+        "dc_gain_db": 30.74,
+        "ugf_mhz": 11.438,
+        "pm_deg": 71.52,
+        "gm_db": 28.12
+      },
+      "sw01_hiz_ei": {
+        "sw": "01",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.601,
+        "vdrv_V": 0.66494,
+        "vdrv_err_mV": 63.94,
+        "dc_probe_diff_uV": 0.033,
+        "vg_V": 1.5238,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.548,
+        "dc_gain_db": 35.2,
+        "ugf_mhz": 14.621,
+        "pm_deg": 72.82,
+        "gm_db": 24.65
+      },
+      "sw10_hiz_ei": {
+        "sw": "10",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.831,
+        "vdrv_V": 0.8865,
+        "vdrv_err_mV": 55.5,
+        "dc_probe_diff_uV": 0.202,
+        "vg_V": 1.4937,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.603,
+        "dc_gain_db": 37.83,
+        "ugf_mhz": 17.26,
+        "pm_deg": 75.43,
+        "gm_db": 22.11
+      },
+      "sw11_hiz_ei": {
+        "sw": "11",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 1.041,
+        "vdrv_V": 1.09245,
+        "vdrv_err_mV": 51.45,
+        "dc_probe_diff_uV": 0.35,
+        "vg_V": 1.4659,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.654,
+        "dc_gain_db": 38.85,
+        "ugf_mhz": 18.763,
+        "pm_deg": 78.04,
+        "gm_db": 20.61
+      }
+    },
+    "ss_1v65_t85_sst100": {
+      "sw00_sst_100ohm": {
+        "sw": "00",
+        "load": "sst_100ohm",
+        "r_load_ohm": 100.0,
+        "vdrv_target_V": 0.4,
+        "vdrv_V": 0.44237,
+        "vdrv_err_mV": 42.37,
+        "dc_probe_diff_uV": 0.061,
+        "vg_V": 1.0242,
+        "iload_mA": 4.424,
+        "ivdd_mA": 4.841,
+        "dc_gain_db": 26.18,
+        "ugf_mhz": 6.048,
+        "pm_deg": 97.9,
+        "gm_db": 22.27
+      },
+      "sw01_sst_100ohm": {
+        "sw": "01",
+        "load": "sst_100ohm",
+        "r_load_ohm": 100.0,
+        "vdrv_target_V": 0.601,
+        "vdrv_V": 0.62771,
+        "vdrv_err_mV": 26.71,
+        "dc_probe_diff_uV": 0.062,
+        "vg_V": 0.9372,
+        "iload_mA": 6.277,
+        "ivdd_mA": 6.739,
+        "dc_gain_db": 29.42,
+        "ugf_mhz": 7.912,
+        "pm_deg": 98.7,
+        "gm_db": 20.17
+      },
+      "sw10_sst_100ohm": {
+        "sw": "10",
+        "load": "sst_100ohm",
+        "r_load_ohm": 100.0,
+        "vdrv_target_V": 0.831,
+        "vdrv_V": 0.84742,
+        "vdrv_err_mV": 16.42,
+        "dc_probe_diff_uV": 0.005,
+        "vg_V": 0.8441,
+        "iload_mA": 8.474,
+        "ivdd_mA": 8.989,
+        "dc_gain_db": 31.53,
+        "ugf_mhz": 9.534,
+        "pm_deg": 99.67,
+        "gm_db": 18.83
+      },
+      "sw11_sst_100ohm": {
+        "sw": "11",
+        "load": "sst_100ohm",
+        "r_load_ohm": 100.0,
+        "vdrv_target_V": 1.041,
+        "vdrv_V": 1.05058,
+        "vdrv_err_mV": 9.58,
+        "dc_probe_diff_uV": 0.249,
+        "vg_V": 0.7591,
+        "iload_mA": 10.506,
+        "ivdd_mA": 11.069,
+        "dc_gain_db": 31.41,
+        "ugf_mhz": 9.772,
+        "pm_deg": 99.73,
+        "gm_db": 19.25
+      }
+    },
+    "ff_1v95_tm40_hiz": {
+      "sw00_hiz_ei": {
+        "sw": "00",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.4,
+        "vdrv_V": 0.46835,
+        "vdrv_err_mV": 68.35,
+        "dc_probe_diff_uV": 0.127,
+        "vg_V": 1.6745,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.573,
+        "dc_gain_db": 35.86,
+        "ugf_mhz": 17.42,
+        "pm_deg": 67.28,
+        "gm_db": 24.67
+      },
+      "sw01_hiz_ei": {
+        "sw": "01",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.601,
+        "vdrv_V": 0.66163,
+        "vdrv_err_mV": 60.63,
+        "dc_probe_diff_uV": 0.233,
+        "vg_V": 1.6493,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.622,
+        "dc_gain_db": 39.09,
+        "ugf_mhz": 21.876,
+        "pm_deg": 70.92,
+        "gm_db": 21.56
+      },
+      "sw10_hiz_ei": {
+        "sw": "10",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 0.831,
+        "vdrv_V": 0.88795,
+        "vdrv_err_mV": 56.95,
+        "dc_probe_diff_uV": 0.097,
+        "vg_V": 1.6231,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.679,
+        "dc_gain_db": 40.88,
+        "ugf_mhz": 25.733,
+        "pm_deg": 74.74,
+        "gm_db": 19.35
+      },
+      "sw11_hiz_ei": {
+        "sw": "11",
+        "load": "hiz_ei",
+        "r_load_ohm": 100000000.0,
+        "vdrv_target_V": 1.041,
+        "vdrv_V": 1.09672,
+        "vdrv_err_mV": 55.72,
+        "dc_probe_diff_uV": 1.089,
+        "vg_V": 1.5996,
+        "iload_mA": 0.0,
+        "ivdd_mA": 0.732,
+        "dc_gain_db": 41.47,
+        "ugf_mhz": 28.21,
+        "pm_deg": 77.78,
+        "gm_db": 18.02
+      }
+    }
+  }
+}

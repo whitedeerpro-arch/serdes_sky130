@@ -1,25 +1,25 @@
-# Dual-rate 4/5 Gb/s SKY130A SerDes working revisions (updated 2026-11-26).
+# Dual-rate 4/5 Gb/s SKY130A SerDes working revisions (updated 2026-11-28).
 # Verification numbers and acceptance boundaries live in docs/status/current.md.
-updated = "2026-11-26"
+updated = "2026-11-28"
 baseline_tag = "v1.0"
-dual_rate_plan = "serdes_5g_top_pdk (Plan C v4p1)"
+dual_rate_plan = "serdes_5g_top_pdk (Plan C v2 v2_roomy)"
 status_report = "docs/status/current.md"
 chip_floorplan_report = "docs/layout/chip_floorplan_20261123.md"
 evidence_catalog = "results/catalog/v1_0_subsystem_evidence.json"
 integration_evidence_catalog = "results/catalog/chip_integration_20261124.json"
-signoff_5g_catalog = "results/catalog/serdes_5g_signoff_20261126.json"
+signoff_5g_catalog = "results/catalog/serdes_5g_signoff_20261128.json"
 physical_audit_catalog = "results/catalog/chip_physical_audit_20261126.json"
 
 # ---------------------------------------------------------------------------
-# 5.0 Gb/s Dual-Rate (4/5 Gb/s) Plan-C Evolution (2026-11-26 Physical Signoff)
+# 5.0 Gb/s Plan-C v2 Evolution (2026-11-28 Physical Signoff + PI v4 & VDD_RX IR/EM Hardening)
 # ---------------------------------------------------------------------------
 [serdes_5g]
-revision = "plan_c_v4p1_20261126"
+revision = "plan_c_v2_roomy_20261128"
 top_cell = "serdes_5g_top_pdk"
 builder = "verification/layout/build_chip_top_5g_pdk.py"
 renderer = "verification/layout/plot_chip_top_5g_pdk.py"
-decap_tiles = "verification/layout/decap_5g_tiles.py"
-signoff_catalog = "results/catalog/serdes_5g_signoff_20261126.json"
+decap_tiles = "verification/layout/decap_5g_tiles_v2.py"
+signoff_catalog = "results/catalog/serdes_5g_signoff_20261128.json"
 physical_audit = "results/catalog/chip_physical_audit_20261126.json"
 report = "docs/layout/chip_floorplan_20261123.md"
 
@@ -59,12 +59,12 @@ report = "docs/design/tx_sst_v4.md"
 revision = "rx_top_5g_pdk"
 source = "analog/rx/cmos_rx/spice/rx_cmos_top_5g_pdk.spice"
 ctle = "analog/rx/cmos_rx/spice/rx_ctle_shunt_5g_pdk.spice"
-pi = "analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v3.spice"
+pi = "analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v4.spice"
 slicer = "analog/rx/cmos_rx/spice/rx_dt_sampler_5g.spice"
 deserializer = "analog/rx/cmos_rx/spice/rx_cmos_deser16.spice"
 layout_summary = "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/summary.json"
 ctle_layout_summary = "analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/summary.json"
-pi_layout_summary = "analog/rx/cmos_rx/layout/variants/v5g_4ph_v3_pdk/summary.json"
+pi_layout_summary = "analog/rx/cmos_rx/layout/variants/v5g_4ph_v4_pdk/summary.json"
 slicer_layout_summary = "analog/rx/cmos_rx/layout/variants/slicer_5g_pdk/summary.json"
 report = "docs/design/rx_cmos_v2.md"
 

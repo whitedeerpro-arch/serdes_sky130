@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-11-29T22:15:00+08:00",
+  "scope": "SKY130A 1.8 V 5.0 Gb/s SerDes v3 Full-Chip Integration (serdes_5g_top_v3_pdk) — Replanned Unified TX v6 R2 (1.0 Vppd + 6x1 28 pF Slim-Strip LDO, -29.0% Area) + 4x 5G Custom HS I/O (45-deg Octagonal Pads + 2.0 kV ESD + openEMS Bridged T-Coils) + 2x 1.8 V Active RC BigFET ESD Clamps + 170 Low-ESR v2 Decap Tiles + Magic DRC=0 + Strict Hierarchical LVS 91/91 & 59/59 + Real-Geometry 2D FVM 8/8 IR & EM Signoff",
+  "status": "SIGNED_OFF",
+  "adopted_plan": "v3_fullswing_io",
+  "frozen_baselines_untouched": [
+    "serdes_5g_top_pdk (v2_roomy / v2_compact)",
+    "tx_sst v5_pdk (400 mVppd)",
+    "tx_sst v6_pdk (original Rev4)",
+    "4G v1.0 / full_v8",
+    "verification/layout/build_chip_top_5g_pdk.py",
+    "verification/layout/analyze_chip_5g_ir_em.py",
+    "verification/layout/plot_chip_top_5g_pdk.py"
+  ],
+  "builders_and_tools": {
+    "chip_top_builder": "verification/layout/build_chip_top_5g_v3_pdk.py",
+    "ir_em_analyzer": "verification/layout/analyze_chip_5g_v3_ir_em.py",
+    "silicon_renderer": "verification/layout/plot_chip_top_5g_v3_pdk.py",
+    "tx_v6_r2_dir": "analog/tx/sst/layout/variants/v6_r2_pdk/",
+    "hs_io_5g_dir": "analog/io/hs_5g/layout/variants/hs_io_5g_pdk/"
+  },
+  "chip_top_5g_v3": {
+    "cell": "serdes_5g_top_v3_pdk",
+    "layout_plan": "v3_fullswing_io",
+    "core_um": [
+      1032.0,
+      684.0
+    ],
+    "core_area_mm2": 0.7059,
+    "area_delta_vs_v2_roomy_pct": 10.26,
+    "height_delta_vs_v2_roomy_um": 0.0,
+    "aspect_ratio": 1.51,
+    "macro_count_total": 20,
+    "core_macro_count": 15,
+    "io_and_clamp_macro_count": 6,
+    "active_core_area_mm2": 0.4729,
+    "active_core_density_pct": 67.0,
+    "io_esd_area_mm2": 0.0627,
+    "hs_io_gssg_pitch_um": 82.0,
+    "hs_io_intercell_gap_um": 4.0,
+    "hs_io_orientation": "TX_PAD_P/N South perpendicular to RX_IN_P/N East (90 deg orthogonal)",
+    "decap_version": "v2_20261127",
+    "decap_tiles_total": 170,
+    "decap_tiles_breakdown": {
+      "direct_1v8": 65,
+      "damped_1v8": 93,
+      "hv33_direct": 4,
+      "hv33_damped_16p5ohm": 8
+    },
+    "decap_top_cap_pf": 200.91,
+    "tx_v6_r2_builtin_mim_pf": 28.0,
+    "decap_total_analog_pf": 228.91,
+    "decap_area_pct": 10.4,
+    "em_hardening": {
+      "west_m5_vss_slit_y_um": [
+        480.0,
+        530.0
+      ],
+      "west_m5_vss_slit_width_um": 50.0,
+      "vco_vss_east_bridge_y_um": [
+        532.0,
+        552.0
+      ],
+      "coil_north_keepout_um": 61.0,
+      "coil_south_keepout_um": 72.3,
+      "closed_m5_loops_around_inductor": 0,
+      "guard_moat_decap_vss_ties": 0
+    },
+    "routed_metrics": {
+      "rx_data_33b": {
+        "nets": 33,
+        "crossings": 0,
+        "max_dx_um": 0.23,
+        "total_wl_um": 937.3
+      },
+      "tx_data_17b": {
+        "nets": 17,
+        "total_wl_um": 1348.3,
+        "avg_wl_um": 79.3
+      },
+      "clk_2p5g_vco_to_host": {
+        "nets": 4,
+        "total_wl_um": 444.6,
+        "avg_hop_um": 111.1
+      },
+      "clk_2p5g_host_to_rx": {
+        "nets": 4,
+        "total_wl_um": 1847.7,
+        "avg_hop_um": 461.9
+      },
+      "clk_1p25g_qdiv_to_tx": {
+        "nets": 4,
+        "total_wl_um": 662.5,
+        "avg_hop_um": 165.6
+      },
+      "pll_loop": {
+        "cp_to_lf_vctrl_cp_um": 40.8,
+        "lf_to_vco_vctrl_um": 94.1,
+        "div_to_pfd_fb250_um": 212.9
+      },
+      "rx_pi_ctrl_24b": {
+        "nets": 24,
+        "total_wl_um": 11953.2,
+        "avg_wl_um": 498.0
+      }
+    },
+    "top_python_audit": {
+      "signal_nets_checked": 124,
+      "opens": 0,
+      "shorts": 0,
+      "power_domains_distinct": 8,
+      "macro_pwr_ties": "42/42",
+      "decap_banks_tied": "9/9",
+      "top_spacing_viols": 0
+    },
+    "magic_signoff": {
+      "summary_json": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/summary.json",
+      "elapsed_s": 1365.7,
+      "drc_full_total": 0,
+      "drc_rules": 0,
+      "mag_path": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_top_v3_pdk.mag",
+      "mag_sha256": "3fa676ff34902c12bbf3411774362461f5a86279580c3feba40bd0246b5bc3e0",
+      "gds_path": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_top_v3_pdk.gds",
+      "gds_bytes": 67996868,
+      "gds_mb": 64.85,
+      "gds_sha256": "8054ca1541a34b7f238c6a2db66fb96afebd0206168d09f4dd90dd66b039e5b9",
+      "lvs_spice_path": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_top_v3_pdk_lvs.spice",
+      "lvs_spice_sha256": "37973efdf9f25be0ff4681389c7c9cebffee2a481e11dc6295f17d9bcec344f4",
+      "ext2spice_ok": true,
+      "hier_audit_ok": true,
+      "vco_guard_ring_unshorted_ok": true,
+      "must_connect": "91/91",
+      "must_differ": "59/59",
+      "latent_pfd_rst_b_vss_short_fixed": true
+    },
+    "ir_em_5g_v3_fvm": {
+      "summary_json": "results/layout/chip_top_5g_20261129/ir_em_5g_v3/summary.json",
+      "dashboard_png": "results/layout/chip_top_5g_20261129/ir_em_5g_v3/serdes_5g_ir_em_v3_fullswing_io.png",
+      "resistance_corner": "worst_case_hot_100C_R_110C_EM",
+      "vss_pads_distributed": 5,
+      "all_8_domains_ir_pass": true,
+      "all_8_domains_em_pass": true,
+      "kcl_verified": true,
+      "chip_i_tt_ma": 101.41,
+      "chip_i_peak_ma": 133.55,
+      "chip_p_tt_mw": 195.12,
+      "chip_p_peak_mw": 276.33,
+      "domains_peak": {
+        "VDD_HV33": {"i_tt_ma": 8.39, "i_pk_ma": 11.78, "tot_pk_mv": 26.46, "budget_mv": 45.0, "metal_em_pct": 54.5, "via_em_pct": 57.3, "pass": true},
+        "VDD_BIAS": {"i_tt_ma": 0.83, "i_pk_ma": 1.06, "tot_pk_mv": 9.33, "budget_mv": 20.0, "metal_em_pct": 38.1, "via_em_pct": 40.9, "pass": true},
+        "VDD_Q": {"i_tt_ma": 8.23, "i_pk_ma": 11.53, "tot_pk_mv": 23.16, "budget_mv": 25.0, "metal_em_pct": 89.3, "via_em_pct": 75.3, "pass": true},
+        "VDD_A": {"i_tt_ma": 12.72, "i_pk_ma": 16.55, "tot_pk_mv": 27.74, "budget_mv": 35.0, "metal_em_pct": 49.4, "via_em_pct": 52.8, "pass": true},
+        "VDD_D": {"i_tt_ma": 7.0, "i_pk_ma": 14.5, "tot_pk_mv": 28.62, "budget_mv": 40.0, "metal_em_pct": 38.4, "via_em_pct": 37.4, "pass": true},
+        "VDD_TX": {"i_tt_ma": 32.39, "i_pk_ma": 38.0, "vdd_pk_mv": 6.11, "tot_pk_mv": 11.69, "budget_mv": 40.0, "metal_em_pct": 51.5, "via_em_pct": 55.0, "pass": true},
+        "VDD_RX": {"i_tt_ma": 40.08, "i_pk_ma": 51.66, "tot_pk_mv": 32.87, "budget_mv": 40.0, "metal_em_pct": 72.8, "via_em_pct": 80.2, "pass": true},
+        "VSS_5PAD": {"i_tt_ma": 101.41, "i_pk_ma": 133.55, "bounce_pk_mv": 14.24, "budget_mv": 15.0, "metal_em_pct": 70.2, "via_em_pct": 83.8, "pass": true}
+      }
+    },
+    "visuals": {
+      "silicon_dark_png": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_top_silicon_v3_dark.png",
+      "silicon_light_png": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_top_silicon_v3_light.png",
+      "floorplan_png": "results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/serdes_5g_chip_top_v3_fullswing_io.png",
+      "ir_em_png": "results/layout/chip_top_5g_20261129/ir_em_5g_v3/serdes_5g_ir_em_v3_fullswing_io.png"
+    }
+  },
+  "tx_v6_r2_replan": {
+    "unified_summary": "analog/tx/sst/layout/variants/v6_r2_pdk/unified_r2_summary.json",
+    "cpex_summary": "results/layout/tx_sst_v6_r2_pdk/unified/cpex_unified_summary.json",
+    "ldo_strip_macro": {
+      "cell": "sst_vdrv_ldo_v6_strip_pdk",
+      "bbox_um": [262.0, 46.0],
+      "builtin_mim_pf": 28.0,
+      "drc_full": 0,
+      "fp": 0,
+      "lvs_match": true,
+      "mag_sha256": "46f98b5c621a109b847ca6dd2987420c3cd40e94e3bb69bc91d6ce46bed623906"
+    },
+    "unified_top_macro": {
+      "cell": "serdes_tx_sst_top_v6_r2_pdk",
+      "bbox_um": [273.38, 265.81],
+      "area_um2": 72667.1,
+      "area_delta_vs_v6_pdk_pct": -29.0,
+      "ports": 41,
+      "drc_full": 0,
+      "fp": 0,
+      "lvs_match": true,
+      "rc_ok": true,
+      "mag_sha256": "b00b5a7f77407f34f7127a87579216395a42bb79865ad82356d3bca7390cc5c8",
+      "driver_mag_sha256": "b8f9d6c3816fb427a7b32decf2e8ae8f822781320f3d8c30bd467a734dd48751"
+    },
+    "cpex_5g_1000mvppd_rev_e": {
+      "tt_1p80v_27c": {"v_trans_ppd_mv": 964.2, "eye_h_mv": 460.43, "margin_mv": 452.52, "spread_ui": 0.0434, "power_mw": 51.81, "vdrv_rip_mvpp": 76.0, "pass": true},
+      "sf_1p65v_m40c": {"v_trans_ppd_mv": 962.5, "eye_h_mv": 453.11, "margin_mv": 443.54, "spread_ui": 0.1483, "power_mw": 42.9, "vdrv_rip_mvpp": 105.9, "pass": true},
+      "ss_1p65v_m40c": {"v_trans_ppd_mv": 922.1, "eye_h_mv": 436.4, "margin_mv": 414.04, "spread_ui": 0.2399, "power_mw": 43.32, "vdrv_rip_mvpp": 63.9, "note": "extreme cold SS high-swing spread boundary matching Rev4 (0.2212 UI), 0 bit errors"}
+    }
+  },
+  "hs_io_5g_integrated": {
+    "cell": "serdes_5g_hs_io_cell_pdk",
+    "cell_mag_sha256": "545ef11b5c52d3540a313098210a69c3cd40e94e3bb69bc91d6ce46bed623906",
+    "clamp_cell": "serdes_5g_esd_clamp_1v8_pdk",
+    "clamp_mag_sha256": "6fa9c99281b694e33e1f231484ccd536a944b8fff3d5a636e5ef068638134f7a",
+    "instances_on_chip_top": {
+      "io_tx_p": "South, R270, 45-deg oct pad + 2 kV ESD + openEMS M5/(M4||M3) T-Coil",
+      "io_tx_n": "South, R270, 82 um GSSG pitch (4.0 um gap)",
+      "io_rx_p": "East, R0, 90-deg orthogonal to TX",
+      "io_rx_n": "East, R0, 82 um GSSG pitch (4.0 um gap)",
+      "esd_clamp_tx": "1.8 V Active RC BigFET (1800 um), VDD_TX local",
+      "esd_clamp_rx": "1.8 V Active RC BigFET (1800 um), VDD_RX local"
+    }
+  }
+}

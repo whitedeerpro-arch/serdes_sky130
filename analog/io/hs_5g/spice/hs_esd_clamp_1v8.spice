@@ -1,0 +1,62 @@
+* ==============================================================================
+* SKY130A Local 1.8 V Active RC-Triggered BigFET ESD Rail Clamp
+* (`serdes_5g_esd_clamp_1v8_pdk`)
+* ==============================================================================
+* Modeled after SkyWater `sky130_fd_io__top_lvclamp` using 100% native SKY130A
+* Magic/Netgen primitives (`nfet_01v8`, `pfet_01v8`, `res_high_po_0p69`).
+*
+* Architecture:
+*   - RC Rise-Time Detector (tau_RC ~ 1.05 us):
+*       * R_rc : 4x series `res_high_po_0p69` (l=32 um each -> ~360 kOhm)
+*       * C_rc : NMOS gate MOS-cap (`nfet_01v8` W=10 um, L=4.0 um, m=8 -> ~2.8 pF)
+*   - Staggered-Skew 3-Stage CMOS Trigger Chain (zero false trigger on >=10 us ramp,
+*     < 1 ns turn-on during 5 ns HBM ESD strike):
+*       * Stage 1 (NMOS-skewed, low V_M ~ 0.30*VDD): M_p1 (1x1.0/0.50), M_n1 (2x2.0/0.18)
+*       * Stage 2 (balanced/high-drive):             M_p2 (4x2.0/0.18), M_n2 (4x4.0/0.18)
+*       * Stage 3 (PMOS-strong BigFET gate driver):  M_p3 (16x4.0/0.18), M_n3 (6x4.0/0.18)
+*   - BigFET Main Clamp (`W_tot = 1800 um`, `L = 0.20 um` for ultra-low FF/85C leakage):
+*       * 90 fingers x W = 20 um, L = 0.20 um (modeled as 6 banks x 15 fingers for
+*         clean compact multi-bank layout & exact 1:1 Netgen LVS correspondence).
+*
+* Ports: vdd (local 1.8 V rail, e.g. VDD_TX or VDD_RX) | vss (local ground)
+* ==============================================================================
+
+.subckt serdes_5g_esd_clamp_1v8_pdk vdd vss
+* --- 1. RC Rise-Time Timer (VDD --[R_rc ~ 1.1 MOhm]-- rc_mid --[C_rc ~ 4.4 pF]-- VSS) ---
+* Uses compact `res_high_po_0p35` (4 x 48 um = ~1.1 MOhm) + linear MIM cap (`2x 20x20 um cap_mim_m3_1
+* = 1.63 pF` at 0 V, stacked on M3/M4 above timer bay!) in parallel with NMOS MOS-cap (~2.8 pF).
+* Guarantees tau_RC >= 2.2 us even below NMOS V_th -> BigFET hold time > 750 ns (> 5x HBM tau)!
+Xr1 vdd  rc_a vss sky130_fd_pr__res_high_po_0p35 l=48.0
+Xr2 rc_a rc_b vss sky130_fd_pr__res_high_po_0p35 l=48.0
+Xr3 rc_b rc_c vss sky130_fd_pr__res_high_po_0p35 l=48.0
+Xr4 rc_c rc_mid vss sky130_fd_pr__res_high_po_0p35 l=48.0
+
+* Linear voltage-independent MIM capacitors (ensure full capacitance at V(rc_mid) = 0 V during HBM!)
+Xcm1 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=20.0 l=20.0
+Xcm2 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=20.0 l=20.0
+
+* NMOS MOS-cap (8 parallel fingers of W=10.0 um, L=4.0 um -> W_tot=80 um, C_ox ~ 2.8 pF)
+* NOTE: SKY130A PDK `.subckt` scales by TOTAL `w` and `nf` (with `set ngbehavior=hsa`)!
+Xc1 vss rc_mid vss vss sky130_fd_pr__nfet_01v8 w=80.0 l=4.0 nf=8
+
+* --- 2. Skewed 3-Stage Inverter Trigger Chain ---
+* Stage 1: rc_mid -> n1 (V_M ~ 0.40*VDD: long HBM hold > 750 ns + zero 10 us ramp false trigger!)
+Xp1 n1 rc_mid vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.50 nf=1
+Xn1 n1 rc_mid vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+
+* Stage 2: n1 -> n2
+Xp2 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8 w=8.0  l=0.18 nf=4
+Xn2 n2 n1 vss vss sky130_fd_pr__nfet_01v8 w=16.0 l=0.18 nf=4
+
+* Stage 3: n2 -> gate_big (strong PMOS pull-up drives BigFET gate in < 1 ns)
+Xp3 gate_big n2 vdd vdd sky130_fd_pr__pfet_01v8 w=64.0 l=0.18 nf=16
+Xn3 gate_big n2 vss vss sky130_fd_pr__nfet_01v8 w=24.0 l=0.18 nf=6
+
+* --- 3. BigFET Main Clamp (W_tot = 1800 um, L = 0.18 um = 6 banks x 15 fingers x 20 um) ---
+Xbig1 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+Xbig2 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+Xbig3 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+Xbig4 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+Xbig5 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+Xbig6 vdd gate_big vss vss sky130_fd_pr__nfet_01v8 w=300.0 l=0.18 nf=15
+.ends serdes_5g_esd_clamp_1v8_pdk

@@ -1,0 +1,97 @@
+* Programmable 3rd-Order Passive RC Loop Filter for 5G Plan-C Dual-Rate (4/5 Gb/s) LC-PLL
+* Cell: lf_5g_prog_pdk (100% Real SKY130A PDK Devices, M5 = 0%, 100% VSS-referenced)
+*
+* Ports: vctrl_cp vctrl rz_sel0 rz_sel1 vdd vss
+*   vctrl_cp : Charge-pump output input node (shunted by Cp = 0.38 pF pure MIM1)
+*   vctrl    : 3rd-order filtered VCO control output (behind R3 = 2.20 kOhm, C3 = 0.64 pF MIM1)
+*   rz_sel[1:0] = (rz_sel1, rz_sel0) -> nominal Rz = {8, 12, 18, 24} kOhm:
+*       00 :  8.0 kOhm (fast 400 uA gear-shift acquisition)
+*       01 : 12.0 kOhm (4G N=16 default / high-Kvco 5G trim)
+*       10 : 18.0 kOhm (5G N=20 default)
+*       11 : 24.0 kOhm (low-Kvco / low-Icp trim)
+*
+* Architecture notes:
+*   1. Direct tap-to-z bypass topology: ONLY ONE LVT-NMOS + LVT-PMOS transmission gate ever sits
+*      in series with Rz (codes 00/01/10), and ZERO switches in code 11. Using LVT+LVT (nfet_lvt
+*      32/0.15 + pfet_lvt 64/0.35) eliminates mid-rail switch dead zone at SS 1.65V -40C (Ron ~65-130
+*      Ohm TT, <400 Ohm worst SS -40C across Vctrl = 0.4-1.4 V).
+*   2. Hybrid M3-M4 MIM1 (5.92 pF) + under-MIM LVT NMOS MOSCAP (12.92 pF, L=3.0 um -> ESR < 7 Ohm,
+*      0 nA DC gate leakage) achieves Ci = 18.84 pF at M5 = 0% inside <= 95 x 65 um.
+*   3. 100% VSS-referenced Ci/Cp/C3 (alpha = 0): for the 5G LC-VCO (Kvdd = -492.6 MHz/V, Kvco = +141
+*      MHz/V), passive VDD_Q/VSS splitting cannot null Kvdd (requires alpha = 3.49 > 1) and would
+*      inject 0 dB high-frequency VDD_Q ripple onto Vctrl; VSS-referencing achieves <-50 dB
+*      VDD_Q -> Vctrl coupling and provides an unbroken M3 VSS Faraday shield over active devices.
+*   4. Cp = 0.38 pF explicit MIM1 (~0.46 pF with CPEX) + C3 = 0.64 pF explicit MIM1 (+ 0.21 pF VCO
+*      varactor -> total high-freq shunt Cp_eff ~ 1.31 pF, fp3 ~ 79 MHz loaded): keeps Ci/Cp_eff > 14
+*      so phase margin stays >= 55 deg across PVT while adding >31 dB / >41 dB attenuation at 250/500 MHz.
+*
+* Resistor calibration (sky130_fd_pr__res_high_po_0p69, TT 27C: R = 395.4 + 491.37 * L Ohm):
+*   Xr0  l=15.32 -> 7.923 kOhm (+ ~80 Ohm TG0 = 8.00 kOhm)
+*   Xr1  l= 7.34 -> 4.002 kOhm (sum = 12.00 kOhm)
+*   Xr2  l=11.41 -> 6.002 kOhm (sum = 18.00 kOhm)
+*   Xr3s l=11.41 -> 6.002 kOhm (sum = 23.93 kOhm, zero TG in series)
+*   Xr3  l= 3.67 -> 2.199 kOhm (3rd-order spur filter resistor)
+
+.subckt lf_5g_prog_pdk vctrl_cp vctrl rz_sel0 rz_sel1 vdd vss
+* --- Programmable Rz series ladder (res_high_po_0p69) ---
+Xr0  vctrl_cp t0 vss sky130_fd_pr__res_high_po_0p69 l=15.32
+Xr1  t0       t1 vss sky130_fd_pr__res_high_po_0p69 l=7.34
+Xr2  t1       t2 vss sky130_fd_pr__res_high_po_0p69 l=11.41
+Xr3s t2       z  vss sky130_fd_pr__res_high_po_0p69 l=11.41
+
+* --- 3rd-order reference-spur filter resistor R3 (~2.20 kOhm) ---
+Xr3  vctrl_cp vctrl vss sky130_fd_pr__res_high_po_0p69 l=3.67
+
+* --- 2-bit static CMOS decoder (one-hot s00, s01, s10 + complements; code 11 -> all OFF) ---
+Xinv0_n rz0_b rz_sel0 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xinv0_p rz0_b rz_sel0 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xinv1_n rz1_b rz_sel1 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xinv1_p rz1_b rz_sel1 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+
+* s00 = NOR2(rz_sel1, rz_sel0)
+Xn00_na s00 rz_sel1 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn00_nb s00 rz_sel0 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn00_pa m00 rz_sel1 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xn00_pb s00 rz_sel0 m00 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xib00_n s00_b s00 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xib00_p s00_b s00 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+
+* s01 = NOR2(rz_sel1, rz0_b)
+Xn01_na s01 rz_sel1 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn01_nb s01 rz0_b   vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn01_pa m01 rz_sel1 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xn01_pb s01 rz0_b   m01 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xib01_n s01_b s01 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xib01_p s01_b s01 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+
+* s10 = NOR2(rz1_b, rz_sel0)
+Xn10_na s10 rz1_b   vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn10_nb s10 rz_sel0 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xn10_pa m10 rz1_b   vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xn10_pb s10 rz_sel0 m10 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+Xib10_n s10_b s10 vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+Xib10_p s10_b s10 vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+
+* --- Low-Ron LVT+LVT CMOS bypass transmission gates (nfet_lvt 32/0.15 + pfet_lvt 64/0.35) ---
+Xtg0_n t0 s00   z vss sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.15 nf=16
+Xtg0_p t0 s00_b z vdd sky130_fd_pr__pfet_01v8_lvt w=64.0 l=0.35 nf=16
+Xtg1_n t1 s01   z vss sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.15 nf=16
+Xtg1_p t1 s01_b z vdd sky130_fd_pr__pfet_01v8_lvt w=64.0 l=0.35 nf=16
+Xtg2_n t2 s10   z vss sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.15 nf=16
+Xtg2_p t2 s10_b z vdd sky130_fd_pr__pfet_01v8_lvt w=64.0 l=0.35 nf=16
+
+* --- Integrator Capacitor Ci (~18.84 pF total, 100% VSS-referenced, M5 = 0%) ---
+* 4 x 27.0 x 27.0 um M3-M4 MIM1 (5.92 pF) + 4 x under-MIM LVT NMOS MOSCAP (12.92 pF @ 0.9V)
+Xci_m0 z vss sky130_fd_pr__cap_mim_m3_1 w=27.0 l=27.0
+Xci_m1 z vss sky130_fd_pr__cap_mim_m3_1 w=27.0 l=27.0
+Xci_m2 z vss sky130_fd_pr__cap_mim_m3_1 w=27.0 l=27.0
+Xci_m3 z vss sky130_fd_pr__cap_mim_m3_1 w=27.0 l=27.0
+Xci_c0 vss z vss vss sky130_fd_pr__nfet_01v8_lvt w=144.0 l=3.0 nf=6
+Xci_c1 vss z vss vss sky130_fd_pr__nfet_01v8_lvt w=144.0 l=3.0 nf=6
+Xci_c2 vss z vss vss sky130_fd_pr__nfet_01v8_lvt w=144.0 l=3.0 nf=6
+Xci_c3 vss z vss vss sky130_fd_pr__nfet_01v8_lvt w=144.0 l=3.0 nf=6
+
+* --- Shunt Capacitor Cp (~0.38 pF explicit MIM1 -> ~0.46 pF w/ CPEX) & 3rd-order C3 (~0.64 pF MIM1) ---
+Xcp vctrl_cp vss sky130_fd_pr__cap_mim_m3_1 w=13.5 l=13.5
+Xc3 vctrl    vss sky130_fd_pr__cap_mim_m3_1 w=17.5 l=17.5
+.ends lf_5g_prog_pdk

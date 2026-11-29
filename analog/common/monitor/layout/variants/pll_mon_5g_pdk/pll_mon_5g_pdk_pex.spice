@@ -1,0 +1,3274 @@
+* NGSPICE file created from pll_mon_5g_pdk.ext - technology: sky130A
+
+.subckt pll_mon_5g_pdk z hi lo lo3 lo2 lo1 lo0 hi3 hi2 hi1 hi0 ilo ihi ibh ibl up
++ dn clr_b late vdd vss
+X0 vss a_3561_5671# a_7664_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X1 vdd clr_b a_4644_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X2 vss a_3820_590# a_4220_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X3 vss clr_b a_4732_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X4 a_2246_7334# a_16220_2610# a_16445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X5 vss a_1820_2610# a_10308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X6 vss a_3561_5671# a_3280_6960# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X7 vdd a_2272_6960# a_2828_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X8 vdd a_3620_2610# a_17220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X9 a_2220_5240# a_1820_5240# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X10 vdd a_7664_5240# a_8464_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X11 vdd a_10220_590# a_10620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X12 a_2246_7334# a_7220_2610# a_7445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X13 a_8552_6760# a_7664_5240# a_8464_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X14 a_1508_4030# a_820_2610# a_1420_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X15 a_2246_7334# a_17620_2610# a_17445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X16 vdd a_3020_2610# a_8220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X17 vdd a_6020_2610# a_21220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X18 a_14382_8580# z a_15416_7360# vss sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X19 vdd a_620_590# a_1420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X20 a_2246_7334# a_13620_2610# a_13445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X21 vdd a_5620_590# a_6020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X22 a_2246_7334# a_8620_2610# a_8445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X23 a_17626_255# a_17220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X24 a_12308_590# a_4820_590# a_12220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X25 a_8308_590# a_4220_590# a_8220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X26 a_6912_590# a_21220_590# ilo vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X27 vss a_5020_2610# a_5420_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X28 a_8626_95# a_8220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X29 a_15308_4030# a_5420_2610# a_15220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X30 vdd a_8464_5240# a_8864_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X31 a_18582_5385# a_6626_95# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X32 vdd a_4820_2610# a_11220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X33 vdd a_9356_5240# a_10484_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X34 vdd a_2420_590# a_15220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X35 a_6308_4030# a_4220_2610# a_6220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X36 a_9445_4855# a_10445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X37 vss a_3220_590# a_3620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X38 vdd a_21220_2610# a_21620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X39 vdd hi0 a_2020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X40 vdd a_1820_590# a_6220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X41 vss ihi a_9732_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=4
+X42 a_6912_590# a_11220_590# a_11626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X43 a_18626_95# a_19626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X44 a_6912_590# a_18220_590# a_18626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X45 a_16308_590# a_5420_590# a_16220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X46 a_9732_7360# a_21620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X47 a_6912_590# a_21620_590# ilo vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X48 a_6912_590# a_20620_590# a_20626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X49 a_14445_4695# a_14220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X50 vdd a_11220_2610# a_11620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X51 a_9356_5240# a_8264_5240# a_6520_5240# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X52 vdd a_1820_5240# a_10884_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X53 vss a_11220_590# a_11620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X54 vss a_7220_590# a_7620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X55 vdd hi1 a_2620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X56 vss ibh a_6324_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X57 a_6136_5240# a_5644_5240# a_6520_5240# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X58 a_11445_4855# a_11620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X59 vss a_19220_2610# a_19620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X60 a_2108_590# a_820_590# a_2020_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X61 ilo a_21620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X62 a_2246_7334# a_19220_2610# a_19445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X63 a_2246_7334# a_15220_2610# a_15445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X64 vdd a_3020_2610# a_16220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X65 vdd a_7264_5240# a_6520_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X66 vss a_3280_6960# a_3561_5671# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X67 a_14828_6265# a_18014_6485# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X68 vss a_15220_590# a_15620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X69 a_2246_7334# a_6220_2610# a_6445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X70 vdd a_3028_5240# a_3836_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X71 a_2246_7334# a_16620_2610# a_16445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X72 vdd a_2420_2610# a_7220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X73 vdd a_6020_2610# a_20220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X74 a_2246_7334# a_12620_2610# a_12445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X75 a_1154_7360# z a_3222_7360# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X76 vss a_5620_590# a_6020_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X77 vdd lo3 a_5020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X78 a_15416_7360# ibl vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X79 a_2246_7334# a_7620_2610# a_7445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X80 ibl ibl vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X81 a_16626_95# a_16220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X82 a_6912_590# a_20220_590# a_20626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X83 a_6136_5240# a_5044_5240# a_2828_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X84 a_7626_255# a_7220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X85 a_14308_4030# a_5420_2610# a_14220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X86 vdd a_3561_5671# a_7864_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X87 a_17445_4855# a_18445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X88 a_1508_590# a_820_590# a_1420_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X89 vdd a_4820_2610# a_10220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X90 a_7952_6760# a_3561_5671# a_7864_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X91 a_3228_5240# a_3068_5671# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X92 vss a_19220_590# a_19620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X93 vdd a_1820_590# a_14220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X94 a_20445_4695# a_9732_7360# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X95 vss a_1020_2610# a_5108_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X96 vdd a_20220_2610# a_20620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X97 vdd hi1 a_820_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X98 vdd hi3 a_1220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X99 vdd a_5020_590# a_5420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X100 a_6912_590# a_10220_590# a_10626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X101 a_6912_590# a_17220_590# a_17626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X102 a_6912_590# a_7620_590# a_7626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X103 vss a_4420_2610# a_4820_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X104 a_20445_4695# a_20620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X105 a_6912_590# a_11620_590# a_11626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X106 a_6912_590# a_8220_590# a_8626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X107 a_10445_4695# a_11445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X108 a_6912_590# a_6620_590# a_6626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X109 a_6912_590# a_10620_590# a_10626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X110 a_13445_4855# a_13220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X111 a_18582_5825# a_21768_6045# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X112 vss a_5020_590# a_5420_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X113 vdd a_10220_2610# a_10620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X114 a_6520_5240# a_7864_5240# a_9356_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X115 a_5708_4030# hi3 a_5620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X116 vdd a_6020_590# a_19220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X117 vdd a_620_2610# a_1420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X118 vdd lo2 a_5620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X119 vdd a_5620_2610# a_6020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X120 vdd a_14382_8580# a_14382_8580# vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=8
+X121 a_10445_4695# a_10620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X122 a_9356_5240# a_8864_5240# late vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X123 vss a_18220_2610# a_18620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X124 a_11626_255# a_11620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X125 a_7626_255# a_7620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X126 a_2246_7334# a_21620_2610# a_9732_7360# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X127 a_6912_590# a_15620_590# a_15626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X128 a_21308_590# a_6020_590# a_21220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X129 a_2246_7334# a_18220_2610# a_18445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X130 vss a_9220_2610# a_9620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X131 a_6912_590# a_14620_590# a_14626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X132 a_2246_7334# a_14220_2610# a_14445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X133 vss a_2620_2610# a_3020_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X134 vss a_2420_2610# a_19308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X135 vss a_3620_590# a_9308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X136 vss a_3620_590# a_13308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X137 a_2246_7334# a_9220_2610# a_9445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X138 vdd a_19220_590# a_19620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X139 vdd a_2420_2610# a_15220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X140 a_2246_7334# a_15620_2610# a_15445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X141 vdd a_1820_2610# a_6220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X142 a_2246_7334# a_11620_2610# a_11445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X143 vdd a_1020_590# a_3820_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X144 a_2246_7334# a_6620_2610# a_6445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X145 a_20626_95# ilo vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X146 vss a_4420_590# a_4820_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X147 a_15626_255# a_15620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X148 a_6912_590# a_19620_590# a_19626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X149 a_15626_255# a_15220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X150 a_6912_590# a_18620_590# a_18626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X151 vss up a_620_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X152 vss a_3620_590# a_17308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X153 a_6626_95# a_6220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X154 a_14382_8580# z a_15416_7360# vss sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X155 a_13308_4030# a_4820_2610# a_13220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X156 vdd a_3620_590# a_13220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X157 a_18014_6265# a_21768_6485# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X158 a_7445_4855# a_8445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X159 vss a_20220_590# a_20620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X160 vdd a_1220_590# a_4420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X161 a_19626_255# a_19620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X162 a_6912_590# a_16220_590# a_16626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X163 vss a_4644_5240# a_5044_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X164 a_3308_590# lo1 a_3220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X165 vss ibh ibh vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X166 a_6912_590# a_7220_590# a_7626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X167 vss a_3068_5671# a_3028_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X168 a_19626_255# a_20626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X169 a_12445_4695# a_12220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X170 a_14626_95# a_15626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X171 vss hi2 a_4508_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X172 vdd a_6020_590# a_18220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X173 vss a_3028_5240# a_3561_5671# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X174 vdd a_4420_590# a_4820_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X175 vdd hi3 a_5020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X176 vdd a_120_8580# a_3222_7360# vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=8
+X177 vdd a_4220_590# a_9220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X178 vss a_17220_2610# a_17620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X179 a_2246_7334# a_20620_2610# a_20445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X180 a_7308_590# a_4220_590# a_7220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X181 vss a_8220_2610# a_8620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X182 a_11308_590# a_4820_590# a_11220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X183 a_2246_7334# a_17220_2610# a_17445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X184 a_15416_7360# z a_14382_8580# vss sky130_fd_pr__nfet_01v8_lvt ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X185 vss clr_b a_9064_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X186 a_2246_7334# a_13220_2610# a_13445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X187 vss a_1820_2610# a_18308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X188 vdd a_1820_2610# a_14220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X189 a_2246_7334# a_8220_2610# a_8445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X190 vdd a_18220_590# a_18620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X191 vss a_3620_2610# a_9308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X192 a_2246_7334# a_14620_2610# a_14445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X193 vdd a_5020_2610# a_5420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X194 a_2708_590# lo1 a_2620_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X195 vdd a_9220_590# a_9620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X196 a_6136_5240# a_4644_5240# a_2828_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X197 a_2246_7334# a_10620_2610# a_10445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X198 vss clr_b a_5844_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X199 a_9356_5240# a_9064_5240# vss vss sky130_fd_pr__nfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X200 vdd a_2620_590# a_3020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X201 a_17934_8580# ibl vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X202 a_15308_590# a_5420_590# a_15220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X203 a_14626_95# a_14220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X204 a_6912_590# a_20620_590# a_20626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X205 a_6520_5240# a_5644_5240# a_6136_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X206 vss a_2020_2610# a_2420_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X207 vss a_10884_5240# a_11084_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X208 a_12308_4030# a_4820_2610# a_12220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X209 a_6912_590# a_19620_590# a_19626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X210 a_15445_4855# a_16445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X211 vdd a_6020_2610# a_19220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X212 vdd a_3020_590# a_12220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X213 a_9732_7360# a_21220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X214 a_3308_4030# hi1 a_3220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X215 vss a_10220_590# a_10620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X216 vss a_6220_590# a_6620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X217 vdd hi2 a_5620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X218 vss a_5844_5240# a_6136_5240# vss sky130_fd_pr__nfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X219 vdd lo0 a_3220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X220 a_6912_590# a_19220_590# a_19626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X221 a_19308_590# a_6020_590# a_19220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X222 vss lo2 a_1020_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X223 a_20626_95# a_20620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X224 a_6912_590# a_15220_590# a_15626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X225 a_120_8580# a_2246_7334# a_1154_7360# vss sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X226 a_14828_6265# a_18014_6265# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X227 vss a_11284_5240# a_11484_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X228 a_120_8580# a_120_8580# vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=8
+X229 a_9626_255# a_10626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X230 a_6912_590# a_6220_590# a_6626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X231 vdd a_17934_8580# a_21620_7360# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X232 a_18582_5825# a_21768_5605# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X233 a_11445_4855# a_11220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X234 a_9356_5240# a_8464_5240# late vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X235 vdd a_19220_2610# a_19620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X236 a_16158_8580# a_6912_590# a_15416_7360# vss sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X237 vdd dn a_820_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X238 vdd a_820_5240# a_1020_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X239 vdd a_5420_590# a_17220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X240 a_3222_7360# z a_1154_7360# vss sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X241 vss a_820_5240# a_1108_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X242 vss a_14220_590# a_14620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X243 a_6324_7360# a_3222_7360# vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=8
+X244 vdd a_1220_590# a_3820_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X245 vdd a_1020_2610# a_3820_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X246 vdd a_4220_590# a_8220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X247 a_16158_8580# a_6912_590# a_15416_7360# vss sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X248 a_19445_4855# a_19620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X249 vss a_16220_2610# a_16620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X250 a_5108_590# lo3 a_5020_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X251 a_120_8580# a_2246_7334# a_1154_7360# vss sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X252 vss a_3280_6960# a_4444_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X253 a_2246_7334# a_19620_2610# a_19445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X254 vss a_11684_5240# a_3068_5671# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X255 a_2246_7334# a_16220_2610# a_16445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X256 vss a_7220_2610# a_7620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X257 vss hi0 a_620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X258 a_13626_255# a_14626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X259 a_2246_7334# a_12220_2610# a_12445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X260 vdd a_4444_5240# a_5244_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X261 vss hi2 a_1020_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X262 vss a_3620_2610# a_17308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X263 a_5332_6760# a_4444_5240# a_5244_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X264 a_2246_7334# a_7220_2610# a_7445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X265 vdd a_3620_2610# a_13220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X266 vdd dn a_1420_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X267 vss a_18220_590# a_18620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X268 vdd a_17220_590# a_17620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X269 vss dn a_1508_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X270 vss a_3020_2610# a_8308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X271 a_21308_4030# a_6020_2610# a_21220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X272 a_2246_7334# a_13620_2610# a_13445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X273 vdd a_1220_2610# a_4420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X274 a_9356_5240# a_7864_5240# a_6520_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X275 vdd a_3620_590# a_21220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X276 vdd a_8220_590# a_8620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X277 a_2246_7334# a_9620_2610# a_9445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X278 vdd a_820_590# a_2020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X279 a_13626_255# a_13220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X280 vss a_2272_6960# a_2828_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X281 a_6912_590# a_10620_590# a_10626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X282 a_17626_255# a_18626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X283 a_6912_590# a_6620_590# a_6626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X284 vdd a_5244_5240# a_5644_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X285 a_6136_5240# a_5244_5240# a_6520_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X286 a_11308_4030# a_4820_2610# a_11220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X287 a_6912_590# a_9620_590# a_9626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X288 a_4508_590# a_1220_590# a_4420_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X289 vdd a_6020_2610# a_18220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X290 vdd a_2420_590# a_11220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X291 vss hi0 a_2108_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X292 a_20445_4695# a_20220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X293 vdd a_4420_2610# a_4820_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X294 vdd a_4220_2610# a_9220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X295 vdd a_2020_590# a_2420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X296 a_6912_590# a_18220_590# a_18626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X297 a_6626_95# a_6620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X298 a_6912_590# a_14220_590# a_14626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X299 a_10626_95# a_10620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X300 a_6912_590# a_14620_590# a_14626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X301 vss a_8464_5240# a_8864_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X302 vss a_1420_2610# a_1820_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X303 a_6912_590# a_9220_590# a_9626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X304 a_20308_590# a_6020_590# a_20220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X305 vss a_9356_5240# a_10484_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X306 a_11684_5240# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X307 a_18445_4695# a_19445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X308 a_6912_590# a_13620_590# a_13626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X309 a_10445_4695# a_10220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X310 vss a_3020_590# a_12308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X311 vss a_3020_590# a_8308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X312 vdd a_18220_2610# a_18620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X313 vdd a_3222_7360# a_6324_7360# vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=8
+X314 vdd a_11084_5240# a_11284_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X315 a_2708_4030# hi1 a_2620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X316 vdd a_5420_590# a_16220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X317 a_2246_7334# a_21220_2610# a_9732_7360# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X318 vss lo0 a_620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X319 vdd a_9220_2610# a_9620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X320 vdd a_620_590# a_2620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X321 vdd a_2620_2610# a_3020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X322 vdd a_4220_590# a_7220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X323 a_14828_5385# vdd vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X324 vss a_15220_2610# a_15620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X325 a_18445_4695# a_18620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X326 a_14626_95# a_14620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X327 a_10626_95# a_11626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X328 a_3908_590# a_1220_590# a_3820_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X329 a_6912_590# a_18620_590# a_18626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X330 vss a_17934_8580# a_21620_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X331 a_9445_4855# a_9620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X332 vss a_1820_5240# a_10884_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X333 vss a_6220_2610# a_6620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X334 a_2246_7334# a_15220_2610# a_15445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X335 a_6912_590# a_17620_590# a_17626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X336 vss a_3020_590# a_16308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X337 a_2246_7334# a_11220_2610# a_11445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X338 vss a_3020_2610# a_16308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X339 vdd a_3020_2610# a_12220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X340 a_2246_7334# a_6220_2610# a_6445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X341 a_9732_7360# ihi vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=4
+X342 vss ibl a_17934_8580# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X343 vdd a_11484_5240# a_11684_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X344 vdd a_16220_590# a_16620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X345 vss a_2420_2610# a_7308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X346 a_20308_4030# a_6020_2610# a_20220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X347 a_2246_7334# a_12620_2610# a_12445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X348 vdd hi0 a_3220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X349 vdd a_7220_590# a_7620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X350 a_3561_5671# a_3280_6960# a_3836_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X351 vdd a_3020_590# a_20220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X352 vdd lo2 a_1020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X353 vdd lo0 a_620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X354 a_18626_95# a_18620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X355 a_12626_95# a_12220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X356 vss lo0 a_2108_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X357 vss a_7264_5240# a_6520_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X358 vdd a_3280_6960# a_4644_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X359 a_4732_6760# a_3280_6960# a_4644_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X360 vdd a_1820_5240# a_2220_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X361 a_10308_4030# a_4820_2610# a_10220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X362 a_13445_4855# a_14445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X363 vdd a_5420_2610# a_17220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X364 vdd a_1820_590# a_10220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X365 vdd a_7864_5240# a_8264_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X366 vdd a_1220_2610# a_3820_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X367 vdd a_4220_2610# a_8220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X368 vss a_3068_5671# a_3280_6960# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X369 vdd a_820_590# a_1420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X370 a_15416_7360# z a_14382_8580# vss sky130_fd_pr__nfet_01v8_lvt ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X371 a_6912_590# a_17220_590# a_17626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X372 a_15416_7360# a_6912_590# a_16158_8580# vss sky130_fd_pr__nfet_01v8_lvt ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X373 a_6912_590# a_13220_590# a_13626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X374 a_6912_590# a_8220_590# a_8626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X375 a_10308_590# a_4820_590# a_10220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X376 a_6308_590# a_4220_590# a_6220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X377 a_2272_6960# late a_2220_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X378 a_2828_5240# a_4644_5240# a_6136_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X379 a_15416_7360# a_6912_590# a_16158_8580# vss sky130_fd_pr__nfet_01v8_lvt ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X380 vdd a_17220_2610# a_17620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X381 vdd clr_b a_8464_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X382 vss clr_b a_8552_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X383 a_8445_4695# a_9445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X384 vss a_620_2610# a_1508_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X385 vdd a_5420_590# a_15220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X386 a_2246_7334# a_20220_2610# a_20445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X387 vdd a_3620_2610# a_21220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X388 vdd a_8220_2610# a_8620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X389 vss a_620_590# a_1508_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X390 vdd a_1420_590# a_1820_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X391 vdd a_820_2610# a_2020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X392 vdd a_4220_590# a_6220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X393 a_17445_4855# a_17620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X394 vss a_14220_2610# a_14620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X395 a_2246_7334# a_21620_2610# a_9732_7360# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X396 a_8445_4695# a_8620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X397 a_14308_590# a_5420_590# a_14220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X398 a_2246_7334# a_14220_2610# a_14445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X399 a_6520_5240# a_8264_5240# a_9356_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X400 vss a_2420_2610# a_15308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X401 ilo a_21220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X402 a_2246_7334# a_10220_2610# a_10445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X403 vdd a_2420_2610# a_11220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X404 vdd a_10484_5240# late vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X405 vdd a_15220_590# a_15620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X406 vss a_1820_2610# a_6308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X407 a_6626_95# a_7626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X408 a_5708_590# lo3 a_5620_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X409 late a_8464_5240# a_9356_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X410 a_2246_7334# a_11620_2610# a_11445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X411 vdd a_2020_2610# a_2420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X412 a_14828_5825# a_6445_4695# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X413 vdd a_6220_590# a_6620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X414 a_2246_7334# a_18620_2610# a_18445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X415 a_18582_5385# a_21768_5605# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X416 a_18308_590# a_6020_590# a_18220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X417 a_11626_255# a_11220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X418 a_6324_7360# ibh vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X419 vss a_3620_590# a_21308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X420 a_11484_5240# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X421 vdd a_5420_2610# a_16220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X422 vdd a_6136_5240# a_7264_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X423 vss a_13220_590# a_13620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X424 vss a_9220_590# a_9620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X425 vdd a_620_2610# a_2620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X426 a_3222_7360# z a_1154_7360# vss sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+X427 vdd a_4220_2610# a_7220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X428 a_11084_5240# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X429 a_6912_590# a_16220_590# a_16626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X430 vss a_1020_590# a_3908_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X431 vdd a_21620_7360# lo vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X432 a_6912_590# a_12220_590# a_12626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X433 a_6912_590# a_7220_590# a_7626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X434 vss ihi ihi vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=4
+X435 vss a_3820_2610# a_4220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X436 a_16445_4695# a_17445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X437 a_19445_4855# a_19220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X438 vdd a_3068_5671# a_3228_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X439 vdd a_16220_2610# a_16620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X440 vdd a_3561_5671# a_7664_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X441 vss a_17220_590# a_17620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X442 vdd a_5420_590# a_14220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X443 a_2246_7334# a_19220_2610# a_19445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X444 a_1154_7360# ibh vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X445 vss ibl a_15416_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X446 a_5108_4030# hi3 a_5020_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X447 vdd a_7220_2610# a_7620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X448 vdd a_3020_2610# a_20220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X449 vdd hi0 a_620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X450 vdd hi2 a_1020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X451 vdd a_1020_590# a_5020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X452 a_16445_4695# a_16620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X453 vss a_13220_2610# a_13620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X454 a_2246_7334# a_20620_2610# a_20445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X455 vss ibl ibl vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X456 vss a_18014_6485# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X457 a_7445_4855# a_7620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X458 a_2246_7334# a_13220_2610# a_13445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X459 vss a_1820_5240# a_2272_6960# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X460 a_3280_6960# a_3561_5671# a_3228_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X461 a_2246_7334# a_9220_2610# a_9445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X462 vss a_1820_2610# a_14308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X463 a_20626_95# a_20220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X464 vss lo0 a_3308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X465 vdd a_14220_590# a_14620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X466 vdd a_1820_2610# a_10220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X467 a_2246_7334# a_10620_2610# a_10445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X468 vdd a_820_2610# a_1420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X469 a_16626_95# a_17626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X470 vdd lo3 a_5620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X471 a_2246_7334# a_17620_2610# a_17445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X472 a_2246_7334# a_8620_2610# a_8445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X473 a_6912_590# a_9620_590# a_9626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X474 a_10626_95# a_10220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X475 a_6912_590# a_13620_590# a_13626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X476 vdd a_3222_7360# a_6324_7360# vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=8
+X477 a_6912_590# a_21220_590# ilo vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X478 a_6912_590# a_12620_590# a_12626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X479 a_6912_590# a_8620_590# a_8626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X480 a_19308_4030# a_6020_2610# a_19220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X481 vss a_2420_590# a_11308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X482 vss a_2420_590# a_7308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X483 a_11445_4855# a_12445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X484 vdd a_5420_2610# a_15220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X485 vdd a_16158_8580# a_17934_8580# vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=8
+X486 a_6136_5240# a_5044_5240# a_2828_5240# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X487 vss hi2 a_5708_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X488 vdd a_2420_590# a_19220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X489 vdd a_1420_2610# a_1820_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X490 vdd a_4220_2610# a_6220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X491 a_9356_5240# a_7864_5240# a_6520_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X492 a_6912_590# a_15220_590# a_15626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X493 a_9626_255# a_9620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X494 vss a_620_590# a_2708_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X495 a_13626_255# a_13620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X496 a_6912_590# a_17620_590# a_17626_255# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X497 a_6912_590# a_11220_590# a_11626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X498 a_18582_6265# a_21768_6485# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X499 a_6912_590# a_6220_590# a_6626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X500 a_6136_5240# a_5244_5240# a_6520_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X501 a_6912_590# a_16620_590# a_16626_95# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X502 a_3836_5240# a_3280_6960# a_3561_5671# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X503 vss a_2420_590# a_15308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X504 a_18445_4695# a_18220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X505 vdd a_15220_2610# a_15620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X506 a_6445_4695# a_7445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X507 vdd a_4820_590# a_13220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X508 a_9445_4855# a_9220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X509 vss a_1020_2610# a_3908_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X510 vdd a_6220_2610# a_6620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X511 vss a_21620_7360# lo vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X512 vdd a_3820_590# a_4220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X513 ihi ihi vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=4
+X514 a_15445_4855# a_15620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X515 vss a_12220_2610# a_12620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X516 a_17626_255# a_17620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X517 a_9356_5240# a_8864_5240# late vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X518 a_6445_4695# a_6620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X519 vss a_3220_2610# a_3620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X520 a_2246_7334# a_12220_2610# a_12445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X521 vss dn a_820_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X522 vss a_2420_590# a_19308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X523 vss lo3 a_1220_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X524 vss a_3620_2610# a_13308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X525 a_2220_5240# late a_2272_6960# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X526 vdd a_13220_590# a_13620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X527 ibh ibh vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=2
+X528 vdd a_1420_5240# a_1820_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X529 a_6136_5240# a_4644_5240# a_2828_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X530 a_4508_4030# a_1220_2610# a_4420_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X531 vss a_1420_5240# a_1908_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X532 a_14828_5825# a_18014_5605# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X533 a_3068_5671# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X534 vdd lo2 a_4420_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X535 a_2246_7334# a_16620_2610# a_16445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X536 a_2246_7334# a_7620_2610# a_7445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X537 a_10884_5240# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X538 vss a_1020_590# a_5108_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X539 a_6912_590# a_20220_590# a_20626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X540 a_18308_4030# a_6020_2610# a_18220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X541 a_9356_5240# a_8264_5240# a_6520_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X542 vdd a_5420_2610# a_14220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X543 a_3222_7360# a_120_8580# vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=8
+X544 vdd a_1820_590# a_18220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X545 a_9308_4030# a_4220_2610# a_9220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X546 vss a_9064_5240# a_9356_5240# vss sky130_fd_pr__nfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X547 vdd a_1020_2610# a_5020_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X548 vdd a_3620_590# a_9220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X549 a_6912_590# a_14220_590# a_14626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X550 vss a_5244_5240# a_5644_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X551 a_6136_5240# a_5644_5240# a_6520_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X552 a_6912_590# a_10220_590# a_10626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X553 vdd a_120_8580# a_120_8580# vdd sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=8
+X554 a_13308_590# a_4820_590# a_13220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X555 a_9308_590# a_4220_590# a_9220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X556 a_9356_5240# a_8464_5240# late vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X557 vss a_21220_2610# a_21620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X558 a_14445_4695# a_15445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X559 a_17445_4855# a_17220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X560 vdd a_14220_2610# a_14620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X561 a_2246_7334# a_21220_2610# a_9732_7360# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X562 vdd a_4820_590# a_12220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X563 a_8445_4695# a_8220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X564 vdd hi3 a_5620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X565 vss lo2 a_4508_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X566 vdd lo1 a_3220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X567 a_14445_4695# a_14620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X568 vss a_11220_2610# a_11620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X569 a_17308_590# a_5420_590# a_17220_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X570 a_2246_7334# a_11220_2610# a_11445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X571 vss a_11084_5240# a_11284_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X572 a_2246_7334# a_18220_2610# a_18445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X573 vss a_3020_2610# a_12308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X574 a_6912_590# a_21620_590# ilo vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X575 vss a_3020_590# a_20308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X576 vdd a_2420_2610# a_19220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X577 vdd a_12220_590# a_12620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X578 vdd up a_620_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X579 vdd up a_1020_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X580 vss hi0 a_3308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X581 vss a_8220_590# a_8620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X582 a_1108_6760# up a_1020_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X583 a_2246_7334# a_19620_2610# a_19445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X584 vss a_12220_590# a_12620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X585 vdd a_3220_590# a_3620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X586 a_1154_7360# a_2246_7334# a_120_8580# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X587 a_2246_7334# a_15620_2610# a_15445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X588 vdd a_14382_8580# a_16158_8580# vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=8
+X589 a_6136_5240# a_5844_5240# vss vss sky130_fd_pr__nfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X590 vss a_2620_590# a_3020_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X591 vss lo1 a_820_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X592 a_2246_7334# a_6620_2610# a_6445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X593 a_19626_255# a_19220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X594 a_1154_7360# z a_3222_7360# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X595 vss a_11484_5240# a_11684_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X596 a_12626_95# a_13626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X597 vdd a_6324_7360# a_13738_7360# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X598 a_7626_255# a_8626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X599 a_11626_255# a_12626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X600 vdd a_13738_7360# hi vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X601 a_6912_590# a_19220_590# a_19626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X602 vdd a_4644_5240# a_5044_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X603 a_17308_4030# a_5420_2610# a_17220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X604 vdd a_620_5240# a_1420_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X605 a_3228_5240# a_3561_5671# a_3280_6960# vdd sky130_fd_pr__pfet_01v8 ad=0.33 pd=2.33 as=0.62 ps=4.62 w=2 l=0.15
+X606 a_3908_4030# a_1220_2610# a_3820_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X607 vdd a_3620_590# a_17220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X608 vdd a_4820_2610# a_13220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X609 a_1508_6760# a_620_5240# a_1420_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X610 vss a_16220_590# a_16620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X611 vdd a_3068_5671# a_3028_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X612 a_8308_4030# a_4220_2610# a_8220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X613 a_1154_7360# a_2246_7334# a_120_8580# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X614 vdd a_3020_590# a_8220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X615 vdd a_3820_2610# a_4220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X616 vdd a_6020_590# a_21220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X617 a_6912_590# a_13220_590# a_13626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X618 a_6912_590# a_9220_590# a_9626_255# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X619 vss ibh a_1154_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=2
+X620 vss a_20220_2610# a_20620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X621 a_15626_255# a_16626_95# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X622 vss a_7864_5240# a_8264_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X623 vdd clr_b a_5244_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X624 vss hi1 a_820_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X625 vss hi3 a_1220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X626 vss clr_b a_5332_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X627 a_16445_4695# a_16220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X628 a_2246_7334# a_20220_2610# a_20445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X629 vdd a_13220_2610# a_13620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X630 vss late a_2272_6960# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X631 vdd a_1020_5240# a_1820_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X632 a_3836_5240# a_3028_5240# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.62 pd=4.62 as=0.33 ps=2.33 w=2 l=0.15
+X633 vss a_2020_590# a_2420_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X634 a_1908_6760# a_1020_5240# a_1820_5240# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X635 vdd clr_b a_9064_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X636 vss a_3620_2610# a_21308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X637 vdd a_4820_590# a_11220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X638 a_7445_4855# a_7220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X639 a_2108_4030# a_820_2610# a_2020_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X640 vdd hi2 a_4420_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X641 vdd a_21220_590# a_21620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X642 a_13445_4855# a_13620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X643 vdd lo0 a_2020_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X644 vss a_10220_2610# a_10620_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X645 a_2828_5240# a_5044_5240# a_6136_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X646 a_6912_590# a_12620_590# a_12626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X647 a_6912_590# a_8620_590# a_8626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X648 vdd clr_b a_5844_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X649 a_2246_7334# a_10220_2610# a_10445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X650 vss a_5620_2610# a_6020_2610# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X651 a_6912_590# a_11620_590# a_11626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X652 a_11284_5240# vss sky130_fd_pr__cap_mim_m3_1 l=2.2 w=2.2
+X653 a_6912_590# a_7620_590# a_7626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X654 a_2246_7334# a_17220_2610# a_17445_4855# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X655 vss a_2420_2610# a_11308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X656 vss a_1820_590# a_6308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X657 vss a_1820_590# a_10308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X658 vdd a_1820_2610# a_18220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X659 a_6520_5240# a_5244_5240# a_6136_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X660 vdd a_11220_590# a_11620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X661 a_2246_7334# a_8220_2610# a_8445_4695# vdd sky130_fd_pr__pfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X662 vdd a_10884_5240# a_11084_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X663 a_6324_7360# a_3222_7360# vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=8
+X664 a_2246_7334# a_18620_2610# a_18445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X665 vdd a_3620_2610# a_9220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X666 a_18582_6265# a_21768_6045# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X667 vdd lo1 a_2620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X668 a_2246_7334# a_14620_2610# a_14445_4695# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X669 a_17934_8580# a_16158_8580# vdd vdd sky130_fd_pr__pfet_01v8_lvt ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=8
+X670 a_2246_7334# a_9620_2610# a_9445_4855# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X671 a_12626_95# a_12620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X672 a_8626_95# a_8620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X673 vss a_1420_590# a_1820_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X674 a_6912_590# a_16620_590# a_16626_95# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X675 a_18626_95# a_18220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X676 vss a_10484_5240# late vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X677 a_6912_590# a_15620_590# a_15626_255# vss sky130_fd_pr__nfet_01v8 ad=0.31 pd=2.62 as=0.165 ps=1.33 w=1 l=0.15
+X678 vss a_1820_590# a_14308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X679 a_9626_255# a_9220_590# a_6912_590# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X680 late a_8864_5240# a_9356_5240# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X681 a_16308_4030# a_5420_2610# a_16220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X682 a_19445_4855# a_20445_4695# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X683 vdd a_4820_2610# a_12220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X684 vdd a_11284_5240# a_11484_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X685 vss a_620_2610# a_2708_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X686 vdd a_3020_590# a_16220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X687 a_7308_4030# a_4220_2610# a_7220_2610# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X688 vdd hi1 a_3220_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X689 vdd a_2420_590# a_7220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X690 vdd a_6020_590# a_20220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X691 a_6912_590# a_12220_590# a_12626_95# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.31 ps=2.62 w=1 l=0.15
+X692 a_16626_95# a_16620_590# a_6912_590# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X693 a_8626_95# a_9626_255# vss sky130_fd_pr__res_high_po_0p35 l=3.07
+X694 vss lo2 a_5708_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X695 vss a_6324_7360# a_13738_7360# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X696 vss a_13738_7360# hi vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X697 vss a_6136_5240# a_7264_5240# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X698 vdd a_3280_6960# a_4444_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X699 a_12445_4695# a_13445_4855# vss sky130_fd_pr__res_high_po_0p35 l=4.88
+X700 vss a_1820_590# a_18308_590# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X701 a_14828_5385# a_18014_5605# vss sky130_fd_pr__res_high_po_0p35 l=13.93
+X702 a_15445_4855# a_15220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X703 vdd a_11684_5240# a_3068_5671# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X704 vdd a_12220_2610# a_12620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X705 vdd a_4820_590# a_10220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X706 vdd clr_b a_7864_5240# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X707 vss a_3020_2610# a_20308_4030# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X708 vss a_21220_590# a_21620_590# vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X709 a_6445_4695# a_6220_2610# a_2246_7334# vdd sky130_fd_pr__pfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+X710 vdd a_3220_2610# a_3620_2610# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X711 vss clr_b a_7952_6760# vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X712 vdd a_20220_590# a_20620_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X713 vdd lo3 a_1220_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X714 vdd lo1 a_820_590# vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+X715 a_12445_4695# a_12620_2610# a_2246_7334# vss sky130_fd_pr__nfet_01v8 ad=0.165 pd=1.33 as=0.165 ps=1.33 w=1 l=0.15
+C0 a_11626_255# a_11220_590# 0.2159f
+C1 a_8464_5240# vdd 1.41437f
+C2 lo2 a_5620_590# 0.3067f
+C3 a_12626_95# a_13220_590# 0.01648f
+C4 a_17626_255# a_16626_95# 0.04902f
+C5 a_1020_2610# a_5108_4030# 0.04001f
+C6 a_18620_590# a_6020_590# 0.14965f
+C7 vdd a_7864_5240# 1.43032f
+C8 a_8264_5240# clr_b 0.20821f
+C9 a_7264_5240# vdd 0.53548f
+C10 a_1508_4030# a_820_2610# 0.03975f
+C11 a_17220_590# a_2420_590# 0.11759f
+C12 a_4220_590# a_5420_590# 0.16497f
+C13 a_10220_590# a_6020_590# 0.28576f
+C14 a_2420_2610# a_15620_2610# 0.10266f
+C15 a_7664_5240# clr_b 0.24122f
+C16 a_8464_5240# clr_b 0.49386f
+C17 vdd a_6136_5240# 0.54332f
+C18 a_2246_7334# a_12220_2610# 0.66163f
+C19 a_2246_7334# a_12620_2610# 0.179f
+C20 a_2246_7334# a_20220_2610# 0.66281f
+C21 a_2246_7334# a_11620_2610# 0.179f
+C22 clr_b a_7864_5240# 0.39474f
+C23 vdd a_5844_5240# 0.4351f
+C24 a_7264_5240# clr_b 0.06791f
+C25 a_14620_590# a_3020_590# 0.11101f
+C26 a_14828_5825# a_14828_5385# 0.10799f
+C27 a_14220_590# a_14220_2610# 0.02912f
+C28 a_15620_2610# a_1820_2610# 0.10727f
+C29 a_4508_4030# a_1820_2610# 0.02182f
+C30 a_7220_590# a_3020_590# 0.1078f
+C31 a_6136_5240# ibh 0.04001f
+C32 a_5644_5240# vdd 0.51914f
+C33 clr_b a_6136_5240# 0.11443f
+C34 vdd a_9620_590# 0.42779f
+C35 vdd a_5044_5240# 0.42698f
+C36 a_2246_7334# a_11220_2610# 0.66163f
+C37 vdd a_5244_5240# 1.41412f
+C38 vdd a_4444_5240# 0.48651f
+C39 a_6620_590# a_6220_590# 0.54675f
+C40 clr_b a_5844_5240# 0.20671f
+C41 a_16220_2610# a_5420_2610# 0.25949f
+C42 a_4644_5240# vdd 1.42869f
+C43 a_8626_95# a_8220_590# 0.21309f
+C44 a_6912_590# a_18308_590# 0.01146f
+C45 a_5644_5240# clr_b 0.14756f
+C46 a_2246_7334# a_10620_2610# 0.179f
+C47 a_2246_7334# a_19220_2610# 0.66246f
+C48 a_3620_590# a_18308_590# 0.02182f
+C49 a_1820_590# a_4820_590# 0.88076f
+C50 a_3028_5240# vdd 0.73683f
+C51 a_3561_5671# vdd 0.56324f
+C52 clr_b a_5044_5240# 0.21745f
+C53 a_3280_6960# vdd 0.56232f
+C54 clr_b a_5244_5240# 0.52921f
+C55 clr_b a_4444_5240# 0.24267f
+C56 a_1820_590# a_5620_590# 0.12257f
+C57 a_3820_590# a_1020_590# 0.28537f
+C58 a_2246_7334# a_10220_2610# 0.66162f
+C59 a_3068_5671# vdd 0.8113f
+C60 a_7626_255# a_3020_590# 0.03406f
+C61 a_11220_590# a_11220_2610# 0.02912f
+C62 a_12308_4030# a_1820_2610# 0.02182f
+C63 a_18014_5605# a_18582_5825# 0.01825f
+C64 a_4508_4030# a_4420_2610# 0.26734f
+C65 a_21220_590# a_21620_590# 0.57382f
+C66 a_4644_5240# clr_b 0.44176f
+C67 a_1220_590# a_2420_590# 0.09993f
+C68 a_2272_6960# vdd 0.29019f
+C69 a_8626_95# a_4220_590# 0.03604f
+C70 a_820_590# lo0 0.28495f
+C71 a_21768_5605# a_21768_6045# 0.10799f
+C72 a_5420_590# a_16220_590# 0.36559f
+C73 a_3561_5671# clr_b 0.37089f
+C74 a_3028_5240# clr_b 0.07272f
+C75 a_3280_6960# clr_b 0.27572f
+C76 a_11308_4030# a_2420_2610# 0.03988f
+C77 a_3220_590# lo0 0.2866f
+C78 a_12220_590# a_6020_590# 0.28576f
+C79 a_16308_590# a_16220_590# 0.26923f
+C80 a_2246_7334# a_6020_2610# 0.85088f
+C81 a_14308_590# a_14620_590# 0.0131f
+C82 a_18014_5605# a_6445_4695# 0.14308f
+C83 a_7620_590# a_7220_590# 0.54675f
+C84 a_3068_5671# clr_b 0.26507f
+C85 vdd a_1420_5240# 1.06474f
+C86 a_20220_590# a_19620_590# 0.03496f
+C87 a_4508_4030# a_1220_2610# 0.03946f
+C88 vdd a_1820_5240# 1.43913f
+C89 a_2246_7334# a_4820_2610# 0.41142f
+C90 a_1020_5240# vdd 0.99823f
+C91 a_2272_6960# clr_b 0.0773f
+C92 a_2246_7334# a_9620_2610# 0.179f
+C93 a_2246_7334# a_9220_2610# 0.66162f
+C94 a_18620_590# a_18620_2610# 0.0135f
+C95 a_6912_590# a_3020_590# 0.61154f
+C96 a_2246_7334# a_20308_4030# 0.01146f
+C97 a_11308_4030# a_1820_2610# 0.02182f
+C98 a_3620_590# a_3020_590# 0.31794f
+C99 vdd a_620_5240# 0.41463f
+C100 a_15308_4030# a_2420_2610# 0.03988f
+C101 a_7220_590# a_7220_2610# 0.02912f
+C102 a_6912_590# a_3620_2610# 0.01502f
+C103 ibh a_1420_5240# 0.01615f
+C104 a_1820_5240# ibh 0.01611f
+C105 clr_b a_1420_5240# 0.1056f
+C106 vdd a_820_5240# 0.54683f
+C107 lo3 lo1 0.13193f
+C108 a_1020_5240# ibh 0.01252f
+C109 clr_b a_1820_5240# 1.90088f
+C110 a_1820_590# a_18620_590# 0.04319f
+C111 a_10626_95# a_4820_590# 0.04004f
+C112 a_2246_7334# a_8620_2610# 0.17746f
+C113 a_1020_5240# clr_b 0.11061f
+C114 a_3620_590# a_3620_2610# 0.02427f
+C115 a_2246_7334# a_3620_2610# 0.93117f
+C116 a_6912_590# a_19220_590# 0.69114f
+C117 lo2 a_6020_590# 0.0462f
+C118 a_6445_4695# a_18582_5825# 0.04505f
+C119 a_14620_590# vdd 0.42779f
+C120 a_7620_590# a_7626_255# 0.48683f
+C121 a_19220_590# a_3620_590# 0.28858f
+C122 a_10220_590# a_1820_590# 0.40787f
+C123 ibh a_620_5240# 0.01882f
+C124 a_15308_4030# a_1820_2610# 0.02182f
+C125 a_12620_590# a_12308_590# 0.0131f
+C126 clr_b a_620_5240# 0.32589f
+C127 a_4420_590# a_5020_590# 0.06233f
+C128 a_7220_590# vdd 1.31744f
+C129 vdd a_21620_590# 0.43187f
+C130 a_820_5240# ibh 0.02374f
+C131 clr_b a_820_5240# 0.0677f
+C132 a_11220_590# a_3020_590# 0.1078f
+C133 a_21220_590# a_6912_590# 0.70442f
+C134 a_21220_590# a_3620_590# 0.35111f
+C135 a_2246_7334# a_8220_2610# 0.66148f
+C136 a_9626_255# a_3020_590# 0.03299f
+C137 a_16220_2610# a_6020_2610# 0.25868f
+C138 a_6912_590# a_7620_590# 0.17013f
+C139 a_2246_7334# a_3020_2610# 0.61661f
+C140 a_6912_590# a_14308_590# 0.01146f
+C141 a_7620_590# a_3620_590# 0.09658f
+C142 a_7626_255# vdd 0.21307f
+C143 a_18582_5825# a_18582_6265# 0.10799f
+C144 a_14308_590# a_3620_590# 0.02182f
+C145 a_6912_590# a_20626_95# 1.04863f
+C146 a_6020_2610# a_17620_2610# 0.14851f
+C147 a_14220_590# a_3020_590# 0.10743f
+C148 a_2246_7334# a_7620_2610# 0.17746f
+C149 a_3020_590# a_17620_590# 0.11103f
+C150 a_3620_590# a_20626_95# 0.06362f
+C151 a_13626_255# a_6020_590# 0.0332f
+C152 a_10220_590# a_10626_95# 0.2159f
+C153 a_2246_7334# a_7220_2610# 0.66148f
+C154 a_16220_2610# a_3620_2610# 0.35738f
+C155 a_21620_2610# a_21220_2610# 0.71403f
+C156 a_15220_590# a_3020_590# 0.1078f
+C157 a_9732_7360# vdd 0.35829f
+C158 a_1820_590# a_6020_590# 0.36986f
+C159 a_1020_590# a_3020_590# 0.10001f
+C160 a_6912_590# vdd 4.28135f
+C161 a_12220_590# a_1820_590# 0.18698f
+C162 a_3820_590# a_1220_590# 0.33673f
+C163 lo3 a_4420_590# 0.18202f
+C164 a_3620_2610# a_17620_2610# 0.09315f
+C165 a_3620_590# vdd 0.92851f
+C166 a_2246_7334# vdd 4.18783f
+C167 vdd a_21620_7360# 0.99836f
+C168 z vdd 1.68883f
+C169 ibl vdd 0.17192f
+C170 a_1154_7360# ibh 2.31294f
+C171 a_20620_2610# a_21220_2610# 0.03498f
+C172 a_14828_5825# a_14828_6265# 0.10799f
+C173 vdd a_17934_8580# 2.45477f
+C174 a_2246_7334# a_17220_2610# 0.66203f
+C175 vdd a_16158_8580# 6.55467f
+C176 a_2246_7334# ibh 0.33726f
+C177 a_14382_8580# vdd 6.48232f
+C178 a_2246_7334# clr_b 0.0348f
+C179 z ibh 0.18696f
+C180 a_13620_590# a_5420_590# 0.048f
+C181 a_16220_2610# a_3020_2610# 0.29223f
+C182 a_2246_7334# a_2420_2610# 0.52425f
+C183 a_16626_95# a_2420_590# 0.03309f
+C184 a_6445_4695# a_18014_6265# 0.11696f
+C185 a_11220_590# vdd 1.31782f
+C186 a_1820_590# lo2 0.10915f
+C187 a_14308_590# a_14220_590# 0.26923f
+C188 a_21768_6045# a_21768_6485# 0.10799f
+C189 a_8220_590# a_2420_590# 0.1005f
+C190 a_2708_4030# a_3020_2610# 0.0131f
+C191 a_9626_255# vdd 0.21309f
+C192 a_6912_590# a_12620_590# 0.17019f
+C193 a_15445_4855# a_15620_2610# 0.49759f
+C194 a_18220_590# a_18620_590# 0.55819f
+C195 a_3020_2610# a_17620_2610# 0.14056f
+C196 a_10626_95# a_6020_590# 0.0332f
+C197 a_2246_7334# a_1820_2610# 0.67332f
+C198 a_2246_7334# a_6620_2610# 0.1411f
+C199 a_13738_7360# vdd 0.77488f
+C200 a_2020_590# lo3 0.06724f
+C201 dn a_1420_5240# 0.21484f
+C202 a_2246_7334# a_6220_2610# 0.15148f
+C203 a_3620_590# a_12620_590# 0.09706f
+C204 a_9356_5240# a_9445_4855# 0.0121f
+C205 a_1820_5240# dn 0.0301f
+C206 a_2828_5240# a_2220_5240# 0.01191f
+C207 a_9732_7360# hi 0.07f
+C208 a_1020_5240# dn 0.28617f
+C209 a_3222_7360# vdd 11.9854f
+C210 a_17220_590# a_3020_590# 0.10758f
+C211 vdd a_6324_7360# 2.40215f
+C212 a_120_8580# vdd 12.147f
+C213 a_4220_590# a_2420_590# 0.31958f
+C214 a_3620_590# a_5108_590# 0.02182f
+C215 dn a_620_5240# 0.25011f
+C216 a_2246_7334# hi 0.03026f
+C217 a_14220_590# vdd 1.3178f
+C218 hi a_21620_7360# 0.01056f
+C219 z hi 0.73757f
+C220 vdd a_17620_590# 0.42783f
+C221 dn a_820_5240# 0.26183f
+C222 a_16220_2610# vdd 1.32193f
+C223 a_3222_7360# ibh 0.56406f
+C224 ibl hi 0.3965f
+C225 a_2246_7334# a_4220_2610# 0.21374f
+C226 a_18014_6265# a_18582_6265# 0.1856f
+C227 ibh a_6324_7360# 0.62616f
+C228 a_120_8580# ibh 1.31074f
+C229 a_15220_590# vdd 1.31811f
+C230 a_1020_590# a_2620_590# 0.06819f
+C231 hi a_17934_8580# 0.02234f
+C232 a_6220_590# a_6308_590# 0.26908f
+C233 hi a_16158_8580# 0.61401f
+C234 a_14382_8580# hi 0.41817f
+C235 vdd a_1020_590# 0.68611f
+C236 vdd a_17620_2610# 0.4304f
+C237 a_17220_2610# a_16220_2610# 0.04904f
+C238 a_10308_590# a_4820_590# 0.03959f
+C239 a_13626_255# a_1820_590# 0.06807f
+C240 a_3908_590# a_3620_590# 0.02701f
+C241 a_10308_4030# a_10620_2610# 0.0131f
+C242 a_16220_2610# a_2420_2610# 0.06636f
+C243 hi3 hi2 1.77472f
+C244 a_6445_4695# a_6520_5240# 0.02274f
+C245 a_10308_4030# a_10220_2610# 0.26754f
+C246 a_17220_2610# a_17620_2610# 0.51627f
+C247 hi a_13738_7360# 0.84947f
+C248 a_2420_2610# a_17620_2610# 0.07989f
+C249 a_16220_2610# a_1820_2610# 0.11467f
+C250 hi a_3222_7360# 0.1397f
+C251 a_18014_6485# a_18582_6265# 0.01088f
+C252 a_18220_590# a_6020_590# 0.53806f
+C253 hi a_6324_7360# 0.12686f
+C254 a_1220_590# a_3020_590# 0.09922f
+C255 a_2708_4030# a_1820_2610# 0.02182f
+C256 a_1820_2610# a_17620_2610# 0.10927f
+C257 a_10308_4030# a_4820_2610# 0.04015f
+C258 a_16220_590# a_2420_590# 0.10044f
+C259 lo3 a_820_590# 0.24316f
+C260 lo3 a_3220_590# 0.06704f
+C261 a_19620_590# a_6020_590# 0.14965f
+C262 a_5108_590# a_1020_590# 0.03974f
+C263 a_17220_590# vdd 1.31778f
+C264 a_1820_590# a_10626_95# 0.06733f
+C265 a_10308_590# a_10220_590# 0.26915f
+C266 a_1420_590# lo2 0.06939f
+C267 a_6445_4695# a_11684_5240# 0.01032f
+C268 a_18014_6485# a_18014_6265# 0.1856f
+C269 a_13220_590# a_13308_590# 0.26923f
+C270 a_17220_2610# a_17220_590# 0.02912f
+C271 a_6445_4695# a_11484_5240# 0.01098f
+C272 a_18308_4030# a_6020_2610# 0.03959f
+C273 a_5420_590# a_4820_590# 1.88949f
+C274 a_6620_590# a_6308_590# 0.0131f
+C275 a_5420_590# a_5620_590# 0.27757f
+C276 a_3908_590# a_1020_590# 0.03974f
+C277 a_1020_2610# a_1020_590# 0.01728f
+C278 a_15620_590# a_16220_590# 0.03496f
+C279 a_9732_7360# a_20445_4695# 0.03721f
+C280 a_3820_590# a_4220_590# 0.39055f
+C281 a_6912_590# a_15626_255# 1.04854f
+C282 a_6445_4695# a_11284_5240# 0.06752f
+C283 a_6445_4695# a_11084_5240# 0.01349f
+C284 a_3620_590# a_15626_255# 0.06256f
+C285 a_6445_4695# a_10884_5240# 0.39856f
+C286 a_2246_7334# a_20445_4695# 1.04838f
+C287 a_9220_590# a_8620_590# 0.03485f
+C288 a_2708_4030# a_2620_2610# 0.26887f
+C289 a_19445_4855# a_2246_7334# 1.05052f
+C290 a_2246_7334# a_18445_4695# 1.04826f
+C291 a_1220_590# a_2620_590# 0.16282f
+C292 a_2708_4030# a_620_2610# 0.0398f
+C293 a_1220_590# vdd 0.69137f
+C294 lo3 lo0 0.14504f
+C295 a_6445_4695# a_10484_5240# 0.0111f
+C296 a_2246_7334# a_17445_4855# 1.05052f
+C297 a_1820_590# a_1420_590# 0.41847f
+C298 a_18220_590# a_1820_590# 0.31435f
+C299 a_2246_7334# a_16445_4695# 1.04826f
+C300 a_10220_590# a_5420_590# 0.10099f
+C301 a_8626_95# a_4820_590# 0.0331f
+C302 hi1 a_3020_2610# 0.08465f
+C303 a_3836_5240# a_4444_5240# 0.01198f
+C304 lo3 hi0 0.0301f
+C305 a_2246_7334# a_15445_4855# 1.05052f
+C306 a_6445_4695# a_9356_5240# 0.03997f
+C307 a_3561_5671# a_3836_5240# 0.64516f
+C308 a_3836_5240# a_3028_5240# 0.12792f
+C309 a_3836_5240# a_3280_6960# 0.2547f
+C310 a_7220_590# a_6626_95# 0.02392f
+C311 a_6626_95# a_21620_590# 0.01864f
+C312 a_6445_4695# a_8864_5240# 0.01345f
+C313 a_15220_590# a_15626_255# 0.21863f
+C314 a_16626_95# a_3020_590# 0.03505f
+C315 a_13620_590# a_2420_590# 0.0355f
+C316 a_2246_7334# a_14445_4695# 1.04826f
+C317 a_10308_4030# a_1820_2610# 0.06189f
+C318 a_14626_95# a_6020_590# 0.0332f
+C319 a_2246_7334# a_13445_4855# 1.05052f
+C320 a_10620_590# a_4820_590# 0.04794f
+C321 a_8220_590# a_3020_590# 0.32561f
+C322 a_2246_7334# a_13308_4030# 0.01146f
+C323 hi1 vdd 0.38683f
+C324 a_3561_5671# a_3228_5240# 0.08694f
+C325 a_3028_5240# a_3228_5240# 0.08505f
+C326 a_3280_6960# a_3228_5240# 0.64415f
+C327 hi3 up 0.01568f
+C328 a_2828_5240# a_6520_5240# 0.01436f
+C329 a_2246_7334# a_12445_4695# 1.04826f
+C330 a_3836_5240# a_1820_5240# 0.01659f
+C331 a_7626_255# a_7445_4855# 0.01589f
+C332 a_3068_5671# a_3228_5240# 0.09774f
+C333 a_7626_255# a_6626_95# 0.06961f
+C334 a_16220_2610# a_16445_4695# 0.20616f
+C335 a_2272_6960# a_2220_5240# 0.65348f
+C336 a_5420_590# a_6020_590# 0.20356f
+C337 a_6912_590# a_12626_95# 1.04863f
+C338 a_1020_590# lo1 0.13246f
+C339 a_17445_4855# a_17620_2610# 0.49986f
+C340 a_2246_7334# a_11445_4855# 1.05052f
+C341 a_7664_5240# a_6445_4695# 0.01499f
+C342 a_3620_590# a_4420_590# 0.19995f
+C343 a_8464_5240# a_6445_4695# 0.02518f
+C344 a_2246_7334# a_9445_4855# 1.05052f
+C345 a_2246_7334# a_10445_4695# 1.04826f
+C346 a_9220_590# a_9620_590# 0.54919f
+C347 a_12220_590# a_5420_590# 0.101f
+C348 a_12626_95# a_3620_590# 0.06362f
+C349 a_3908_590# a_1220_590# 0.03959f
+C350 hi1 a_2420_2610# 0.11441f
+C351 a_6020_2610# a_21308_4030# 0.03958f
+C352 a_2246_7334# a_8445_4695# 1.04826f
+C353 a_6445_4695# a_7864_5240# 0.0261f
+C354 a_4220_590# a_3020_590# 0.33395f
+C355 a_6445_4695# a_7264_5240# 0.0114f
+C356 a_1220_590# a_1220_2610# 0.01728f
+C357 a_1820_5240# a_2220_5240# 0.15065f
+C358 a_6912_590# a_19626_255# 1.04854f
+C359 a_16220_2610# a_15445_4855# 0.01674f
+C360 a_8220_590# a_8220_2610# 0.02912f
+C361 a_9732_7360# a_6626_95# 0.16167f
+C362 a_3620_590# a_19626_255# 0.06256f
+C363 a_17626_255# a_6020_590# 0.03485f
+C364 a_6445_4695# a_6136_5240# 0.02714f
+C365 a_6912_590# a_6626_95# 1.30708f
+C366 hi1 a_1820_2610# 0.12089f
+C367 hi2 a_5708_4030# 0.03971f
+C368 a_18308_4030# a_1820_2610# 0.06189f
+C369 late ihi 0.02287f
+C370 a_10308_590# a_1820_590# 0.03967f
+C371 a_3620_590# a_6626_95# 0.11082f
+C372 a_2246_7334# a_7445_4855# 1.05052f
+C373 a_2246_7334# a_6626_95# 0.84311f
+C374 a_7620_590# a_8220_590# 0.03496f
+C375 a_9626_255# a_9445_4855# 0.01589f
+C376 a_3620_2610# a_21308_4030# 0.03967f
+C377 lo2 a_5420_590# 0.06884f
+C378 a_7220_590# a_6220_590# 0.04939f
+C379 a_10220_590# a_10620_590# 0.54919f
+C380 a_6912_590# a_11620_590# 0.17019f
+C381 a_4420_590# a_4508_590# 0.26895f
+C382 lo2 a_620_590# 0.14449f
+C383 a_3620_590# a_11620_590# 0.09658f
+C384 a_7620_590# a_4220_590# 0.04396f
+C385 a_8626_95# a_6020_590# 0.0332f
+C386 a_16626_95# vdd 0.21311f
+C387 a_9626_255# a_6626_95# 0.0311f
+C388 hi2 a_5420_2610# 0.069f
+C389 a_3068_5671# a_6445_4695# 0.01518f
+C390 vdd a_8220_590# 1.31744f
+C391 hi1 a_1020_2610# 0.13242f
+C392 a_16220_590# a_3020_590# 0.32856f
+C393 hi1 a_1220_2610# 0.10608f
+C394 a_4420_590# a_1020_590# 0.07161f
+C395 a_13626_255# a_14626_95# 0.04889f
+C396 a_11620_590# a_11220_590# 0.54919f
+C397 a_11684_5240# a_11484_5240# 1.04682f
+C398 a_20308_590# a_3020_590# 0.03988f
+C399 hi1 a_3220_2610# 0.16511f
+C400 a_6912_590# a_11308_590# 0.01146f
+C401 a_1820_590# a_14626_95# 0.06914f
+C402 a_6445_4695# a_1820_5240# 0.02096f
+C403 a_13626_255# a_5420_590# 0.04061f
+C404 a_3620_590# a_11308_590# 0.02182f
+C405 a_8552_6760# a_8864_5240# 0.0131f
+C406 hi1 a_2020_2610# 0.18528f
+C407 a_4220_590# vdd 0.95853f
+C408 lo3 a_5020_590# 0.33095f
+C409 hi1 a_2620_2610# 0.33355f
+C410 a_13620_590# a_13620_2610# 0.0135f
+C411 a_11284_5240# a_11684_5240# 0.11682f
+C412 a_11684_5240# a_11084_5240# 0.10396f
+C413 a_6912_590# a_6220_590# 0.16971f
+C414 a_1820_590# a_5420_590# 0.77047f
+C415 a_10620_590# a_6020_590# 0.13993f
+C416 a_9356_5240# a_6520_5240# 1.00294f
+C417 hi1 a_1420_2610# 0.07216f
+C418 a_3620_590# a_6220_590# 0.29056f
+C419 a_10884_5240# a_11684_5240# 0.10573f
+C420 hi1 a_620_2610# 0.30147f
+C421 a_11284_5240# a_11484_5240# 1.27377f
+C422 a_11084_5240# a_11484_5240# 0.13382f
+C423 a_2420_590# a_4820_590# 0.36532f
+C424 a_9064_5240# a_6520_5240# 0.38729f
+C425 a_6520_5240# a_8864_5240# 0.09755f
+C426 a_2420_590# a_5620_590# 0.06725f
+C427 a_1820_590# a_620_590# 0.10689f
+C428 a_5420_2610# a_16308_4030# 0.03989f
+C429 a_11220_590# a_11308_590# 0.26915f
+C430 a_10884_5240# a_11484_5240# 0.09967f
+C431 a_1220_590# lo1 0.10589f
+C432 a_2020_590# a_1020_590# 0.07132f
+C433 a_2246_7334# a_21768_5605# 0.01066f
+C434 a_7664_5240# a_8552_6760# 0.03946f
+C435 a_8464_5240# a_8552_6760# 0.27323f
+C436 a_18626_95# a_18620_590# 0.48703f
+C437 a_6620_590# a_7220_590# 0.03496f
+C438 hi1 a_820_2610# 0.27848f
+C439 a_1820_590# a_17626_255# 0.069f
+C440 a_7952_6760# a_8264_5240# 0.0131f
+C441 a_11284_5240# a_11084_5240# 1.08575f
+C442 a_3620_590# a_3220_590# 0.40008f
+C443 a_8264_5240# a_6520_5240# 0.46451f
+C444 a_2246_7334# a_18220_2610# 0.66217f
+C445 a_11284_5240# a_10884_5240# 0.23752f
+C446 a_10884_5240# a_11084_5240# 1.20665f
+C447 a_20220_590# a_20220_2610# 0.02912f
+C448 a_7664_5240# a_6520_5240# 0.37829f
+C449 a_7952_6760# a_7864_5240# 0.26853f
+C450 a_8464_5240# a_6520_5240# 0.10507f
+C451 a_6912_590# a_9220_590# 0.67989f
+C452 a_6520_5240# a_7864_5240# 0.25362f
+C453 a_5420_590# a_10626_95# 0.03306f
+C454 a_20620_2610# a_20220_2610# 0.53104f
+C455 a_9220_590# a_3620_590# 0.50888f
+C456 a_7264_5240# a_6520_5240# 0.57479f
+C457 a_4220_590# a_4220_2610# 0.02107f
+C458 hi2 a_6020_2610# 0.0462f
+C459 vdd a_16220_590# 1.31811f
+C460 a_18620_590# a_2420_590# 0.04745f
+C461 a_10484_5240# a_10884_5240# 0.05949f
+C462 a_8626_95# a_1820_590# 0.06109f
+C463 a_6520_5240# a_6136_5240# 1.5944f
+C464 hi2 a_4820_2610# 0.09993f
+C465 a_15220_2610# a_14220_2610# 0.04939f
+C466 a_10220_590# a_2420_590# 0.10072f
+C467 a_6520_5240# a_5844_5240# 0.06464f
+C468 a_15220_2610# a_14620_2610# 0.03491f
+C469 a_3908_590# a_4220_590# 0.0131f
+C470 a_15220_2610# a_5420_2610# 0.25949f
+C471 a_6912_590# a_6620_590# 0.13468f
+C472 a_5644_5240# a_6520_5240# 0.25363f
+C473 a_5332_6760# a_5644_5240# 0.0131f
+C474 a_9220_590# a_9626_255# 0.2159f
+C475 a_3620_590# a_6620_590# 0.09657f
+C476 hi2 a_3620_2610# 0.21237f
+C477 a_6520_5240# a_5244_5240# 0.21179f
+C478 a_5332_6760# a_5244_5240# 0.27735f
+C479 a_5332_6760# a_4444_5240# 0.03946f
+C480 a_2246_7334# a_6445_4695# 1.06356f
+C481 a_18626_95# a_6020_590# 0.03627f
+C482 a_4644_5240# a_6520_5240# 0.01182f
+C483 a_1220_590# a_4420_590# 0.16467f
+C484 a_7952_6760# a_3561_5671# 0.04083f
+C485 a_3620_590# lo0 0.04878f
+C486 a_2828_5240# a_6136_5240# 1.00802f
+C487 a_1820_590# a_10620_590# 0.0941f
+C488 a_1020_590# a_820_590# 0.64027f
+C489 a_13620_590# a_3020_590# 0.11103f
+C490 a_3561_5671# a_6520_5240# 0.46806f
+C491 a_2828_5240# a_5844_5240# 0.39144f
+C492 a_3220_590# a_1020_590# 0.06879f
+C493 a_2246_7334# a_21768_6045# 0.01028f
+C494 a_11626_255# a_4820_590# 0.04004f
+C495 a_18220_2610# a_17620_2610# 0.0348f
+C496 a_4732_6760# a_5044_5240# 0.0131f
+C497 a_3068_5671# a_6520_5240# 0.71868f
+C498 a_20620_2610# a_6020_2610# 0.15141f
+C499 a_10484_5240# a_9356_5240# 0.67068f
+C500 a_21620_2610# a_3620_2610# 0.05932f
+C501 a_5644_5240# a_2828_5240# 0.09662f
+C502 a_4732_6760# a_4644_5240# 0.27335f
+C503 a_5708_590# a_5620_590# 0.26908f
+C504 a_2828_5240# a_5044_5240# 0.22246f
+C505 a_2828_5240# a_5244_5240# 0.10405f
+C506 a_7620_2610# a_7308_4030# 0.0131f
+C507 a_20220_590# a_3020_590# 0.28218f
+C508 a_10484_5240# a_9064_5240# 0.01839f
+C509 a_2828_5240# a_4444_5240# 0.06676f
+C510 hi2 a_3020_2610# 0.12706f
+C511 a_2246_7334# a_19308_4030# 0.01146f
+C512 a_1420_590# a_620_590# 0.29535f
+C513 a_20620_2610# a_20308_4030# 0.0131f
+C514 a_2420_590# a_6020_590# 0.37865f
+C515 a_4732_6760# a_3280_6960# 0.04051f
+C516 a_7220_2610# a_7308_4030# 0.26714f
+C517 a_2828_5240# a_4644_5240# 0.24712f
+C518 a_1820_5240# a_6520_5240# 0.11005f
+C519 a_12220_590# a_2420_590# 0.1005f
+C520 a_16626_95# a_15626_255# 0.04889f
+C521 a_18220_590# a_17626_255# 0.01648f
+C522 a_20220_590# a_19220_590# 0.04942f
+C523 a_2020_590# a_1220_590# 0.16283f
+C524 a_3561_5671# a_2828_5240# 0.10573f
+C525 a_6912_590# a_13220_590# 0.68239f
+C526 a_2828_5240# a_3028_5240# 0.38986f
+C527 a_2828_5240# a_3280_6960# 0.14107f
+C528 a_20620_2610# a_3620_2610# 0.05689f
+C529 a_3068_5671# a_2828_5240# 0.76597f
+C530 a_13220_590# a_3620_590# 0.51036f
+C531 a_19620_590# a_19620_2610# 0.0135f
+C532 a_10620_590# a_10626_95# 0.48662f
+C533 a_2272_6960# a_2828_5240# 0.64419f
+C534 a_8464_5240# a_10484_5240# 0.01467f
+C535 a_21308_590# a_21620_590# 0.0131f
+C536 a_21220_590# a_20220_590# 0.04942f
+C537 a_9064_5240# a_9356_5240# 0.30993f
+C538 a_2246_7334# a_21768_6485# 0.01028f
+C539 a_9356_5240# a_8864_5240# 0.26291f
+C540 a_6912_590# a_17308_590# 0.01146f
+C541 hi2 vdd 0.39561f
+C542 lo2 a_2420_590# 0.09918f
+C543 a_1908_6760# a_1420_5240# 0.04001f
+C544 a_16445_4695# a_16626_95# 0.01589f
+C545 a_3068_5671# a_11684_5240# 0.99368f
+C546 a_2828_5240# a_1820_5240# 0.0704f
+C547 a_1820_5240# a_1908_6760# 0.26861f
+C548 a_17308_590# a_3620_590# 0.06189f
+C549 a_15620_590# a_6020_590# 0.13993f
+C550 a_1020_5240# a_1908_6760# 0.03964f
+C551 a_7308_4030# a_2420_2610# 0.03988f
+C552 a_9064_5240# a_8864_5240# 0.42551f
+C553 a_15220_2610# a_6020_2610# 0.25868f
+C554 a_1508_6760# a_1420_5240# 0.26768f
+C555 a_1020_590# lo0 0.1119f
+C556 a_3020_2610# a_16308_4030# 0.0398f
+C557 a_3068_5671# a_11484_5240# 0.29589f
+C558 a_20620_2610# a_3020_2610# 0.04727f
+C559 a_8264_5240# a_9356_5240# 0.12917f
+C560 a_1020_5240# a_1108_6760# 0.26931f
+C561 a_20220_590# a_20626_95# 0.23044f
+C562 hi2 a_2420_2610# 0.09935f
+C563 a_7308_4030# a_1820_2610# 0.02182f
+C564 a_8264_5240# a_9064_5240# 0.08051f
+C565 a_13620_590# vdd 0.42781f
+C566 a_1508_6760# a_620_5240# 0.03946f
+C567 a_8264_5240# a_8864_5240# 0.07762f
+C568 a_8464_5240# a_9356_5240# 0.30009f
+C569 a_21620_2610# vdd 0.4783f
+C570 a_1108_6760# a_820_5240# 0.04495f
+C571 a_3068_5671# a_11284_5240# 0.20819f
+C572 a_3068_5671# a_11084_5240# 0.15946f
+C573 a_9356_5240# a_7864_5240# 0.17506f
+C574 a_8464_5240# a_9064_5240# 0.28985f
+C575 hi2 a_1820_2610# 0.11683f
+C576 a_15220_2610# a_3620_2610# 0.35644f
+C577 a_8464_5240# a_8864_5240# 0.58635f
+C578 a_16620_2610# a_5420_2610# 0.11844f
+C579 a_3068_5671# a_10884_5240# 0.22586f
+C580 a_13220_590# a_14220_590# 0.04904f
+C581 a_9064_5240# a_7864_5240# 0.03394f
+C582 a_20220_590# vdd 1.32168f
+C583 a_8864_5240# a_7864_5240# 0.12221f
+C584 a_19308_590# a_6020_590# 0.04015f
+C585 a_7308_4030# a_4220_2610# 0.04078f
+C586 a_6912_590# a_21308_590# 0.01146f
+C587 a_1820_5240# a_11084_5240# 0.05651f
+C588 a_20620_2610# vdd 0.43039f
+C589 a_8264_5240# a_7664_5240# 0.12358f
+C590 a_13626_255# a_2420_590# 0.03308f
+C591 a_21308_590# a_3620_590# 0.06189f
+C592 a_8264_5240# a_8464_5240# 0.51398f
+C593 a_4820_590# a_4820_2610# 0.02107f
+C594 a_3068_5671# a_10484_5240# 0.09158f
+C595 a_1220_590# a_820_590# 0.12546f
+C596 a_11626_255# a_6020_590# 0.0332f
+C597 a_9220_590# a_9308_590# 0.26915f
+C598 a_8264_5240# a_7864_5240# 0.43593f
+C599 a_1220_590# a_3220_590# 0.27703f
+C600 a_1820_5240# a_10884_5240# 0.39789f
+C601 hi2 a_5020_2610# 0.16369f
+C602 hi2 a_4220_2610# 0.11209f
+C603 a_1820_590# a_2420_590# 0.39039f
+C604 a_17308_590# a_17620_590# 0.0131f
+C605 hi2 a_5620_2610# 0.30747f
+C606 a_11626_255# a_12220_590# 0.01648f
+C607 a_8464_5240# a_7664_5240# 0.19624f
+C608 a_6912_590# a_13308_590# 0.01146f
+C609 a_2246_7334# a_6520_5240# 0.03168f
+C610 a_15626_255# a_16220_590# 0.01648f
+C611 a_5708_590# a_6020_590# 0.0131f
+C612 a_3020_590# a_4820_590# 0.36874f
+C613 hi2 a_4420_2610# 0.38308f
+C614 a_7664_5240# a_7864_5240# 0.50016f
+C615 a_8464_5240# a_7864_5240# 0.1441f
+C616 a_3620_590# a_13308_590# 0.06189f
+C617 a_15220_2610# a_3020_2610# 0.07089f
+C618 a_3308_4030# a_3620_2610# 0.0131f
+C619 a_3020_590# a_5620_590# 0.08109f
+C620 a_7664_5240# a_7264_5240# 0.05317f
+C621 a_18620_590# a_18308_590# 0.0131f
+C622 hi2 a_3820_2610# 0.16311f
+C623 a_10484_5240# a_1820_5240# 0.29804f
+C624 a_1020_2610# hi2 0.3103f
+C625 a_7308_590# a_7220_590# 0.26908f
+C626 hi2 a_1220_2610# 0.26313f
+C627 a_16308_4030# a_1820_2610# 0.02182f
+C628 a_10220_590# a_10220_2610# 0.02912f
+C629 a_3068_5671# a_9356_5240# 0.17511f
+C630 a_6136_5240# a_7864_5240# 0.01113f
+C631 a_7264_5240# a_6136_5240# 0.65672f
+C632 hi2 a_3220_2610# 0.07559f
+C633 a_16626_95# a_6626_95# 0.0452f
+C634 a_4220_590# a_4420_590# 0.28421f
+C635 a_3068_5671# a_9064_5240# 0.04831f
+C636 a_7264_5240# a_5844_5240# 0.0158f
+C637 a_14626_95# a_5420_590# 0.04183f
+C638 a_2246_7334# a_2828_5240# 0.06258f
+C639 a_3620_590# a_5020_590# 0.1999f
+C640 a_3068_5671# a_8864_5240# 0.07518f
+C641 a_1820_590# a_15620_590# 0.06213f
+C642 hi2 a_2020_2610# 0.06835f
+C643 a_5708_590# lo2 0.04028f
+C644 hi2 a_2620_2610# 0.06827f
+C645 a_12220_590# a_12220_2610# 0.02912f
+C646 a_2420_590# a_10626_95# 0.03415f
+C647 a_6136_5240# a_5844_5240# 0.30213f
+C648 a_3820_590# lo2 0.1623f
+C649 a_15220_2610# vdd 1.32248f
+C650 a_9356_5240# a_1820_5240# 0.36395f
+C651 hi2 a_1420_2610# 0.07051f
+C652 a_7264_5240# a_5244_5240# 0.01454f
+C653 a_18620_590# a_3020_590# 0.11101f
+C654 a_7620_590# a_4820_590# 0.03425f
+C655 hi2 a_620_2610# 0.14488f
+C656 a_16308_590# a_5420_590# 0.03962f
+C657 a_8264_5240# a_3068_5671# 0.0426f
+C658 a_9064_5240# a_1820_5240# 0.03182f
+C659 a_5644_5240# a_6136_5240# 0.25745f
+C660 a_3908_4030# a_1820_2610# 0.02182f
+C661 a_18308_4030# a_18220_2610# 0.26806f
+C662 a_3561_5671# a_7664_5240# 0.27329f
+C663 a_1820_5240# a_8864_5240# 0.28527f
+C664 a_1220_590# lo0 0.1147f
+C665 a_6136_5240# a_5044_5240# 0.12649f
+C666 a_4220_590# a_6626_95# 0.04092f
+C667 a_5644_5240# a_5844_5240# 0.4253f
+C668 a_10220_590# a_3020_590# 0.10743f
+C669 a_6136_5240# a_5244_5240# 0.29554f
+C670 a_3068_5671# a_7664_5240# 0.06863f
+C671 a_3561_5671# a_7864_5240# 0.23551f
+C672 a_3068_5671# a_8464_5240# 0.16221f
+C673 a_16620_2610# a_6020_2610# 0.11058f
+C674 a_15220_2610# a_2420_2610# 0.28776f
+C675 a_5844_5240# a_5044_5240# 0.08443f
+C676 hi2 a_820_2610# 0.12931f
+C677 a_19220_590# a_18620_590# 0.03496f
+C678 a_5844_5240# a_5244_5240# 0.28853f
+C679 a_3561_5671# a_7264_5240# 0.23405f
+C680 a_3620_590# a_6308_590# 0.02182f
+C681 a_17220_590# a_17308_590# 0.26933f
+C682 a_4644_5240# a_6136_5240# 0.18545f
+C683 a_3068_5671# a_7864_5240# 0.42496f
+C684 a_3068_5671# a_7264_5240# 0.06743f
+C685 a_18220_590# a_18626_95# 0.22519f
+C686 a_6912_590# a_7308_590# 0.01146f
+C687 a_8264_5240# a_1820_5240# 0.03658f
+C688 a_18308_590# a_6020_590# 0.04015f
+C689 a_4644_5240# a_5844_5240# 0.03516f
+C690 a_10308_590# a_10620_590# 0.0131f
+C691 a_5644_5240# a_5044_5240# 0.0702f
+C692 a_15308_4030# a_15620_2610# 0.0131f
+C693 a_5644_5240# a_5244_5240# 0.59681f
+C694 a_3561_5671# a_6136_5240# 0.16569f
+C695 a_7308_590# a_3620_590# 0.02182f
+C696 a_3908_4030# a_4220_2610# 0.0131f
+C697 a_15220_2610# a_1820_2610# 0.11482f
+C698 a_5244_5240# a_5044_5240# 0.32647f
+C699 a_4444_5240# a_5044_5240# 0.1166f
+C700 a_3561_5671# a_5844_5240# 0.05755f
+C701 a_4444_5240# a_5244_5240# 0.19625f
+C702 a_3068_5671# a_6136_5240# 0.36937f
+C703 a_7664_5240# a_1820_5240# 0.26971f
+C704 vdd a_4820_590# 0.96354f
+C705 a_8464_5240# a_1820_5240# 0.13406f
+C706 a_5644_5240# a_4644_5240# 0.15142f
+C707 a_3068_5671# a_5844_5240# 0.03202f
+C708 vdd a_5620_590# 0.99815f
+C709 a_11626_255# a_1820_590# 0.06518f
+C710 a_4644_5240# a_5044_5240# 0.50444f
+C711 a_2246_7334# a_10884_5240# 0.01414f
+C712 a_1820_5240# a_7864_5240# 0.11076f
+C713 a_4644_5240# a_5244_5240# 0.37758f
+C714 a_4644_5240# a_4444_5240# 0.50666f
+C715 a_16620_2610# a_3620_2610# 0.05689f
+C716 a_2246_7334# a_17308_4030# 0.01146f
+C717 a_5644_5240# a_3561_5671# 0.06948f
+C718 a_3908_4030# a_3820_2610# 0.26744f
+C719 a_7264_5240# a_1820_5240# 0.14198f
+C720 a_6020_2610# a_6020_590# 0.02107f
+C721 a_3620_590# lo3 0.12039f
+C722 a_3561_5671# a_5044_5240# 0.31439f
+C723 a_3561_5671# a_5244_5240# 0.16053f
+C724 a_5644_5240# a_3068_5671# 0.06508f
+C725 a_3561_5671# a_4444_5240# 0.48774f
+C726 a_1020_2610# a_3908_4030# 0.04001f
+C727 a_3280_6960# a_4444_5240# 0.29689f
+C728 a_3068_5671# a_5044_5240# 0.28552f
+C729 a_1820_5240# a_6136_5240# 0.12031f
+C730 a_3908_4030# a_1220_2610# 0.04015f
+C731 a_3068_5671# a_5244_5240# 0.09998f
+C732 a_3820_590# a_1820_590# 0.12551f
+C733 up vdd 0.32372f
+C734 a_3068_5671# a_4444_5240# 0.0664f
+C735 a_8626_95# a_5420_590# 0.03306f
+C736 a_1020_590# a_5020_590# 0.24999f
+C737 a_3561_5671# a_4644_5240# 0.46909f
+C738 a_18220_590# a_2420_590# 0.1228f
+C739 a_4644_5240# a_3280_6960# 0.23001f
+C740 a_1820_5240# a_5844_5240# 0.03158f
+C741 ilo lo 0.1025f
+C742 a_3068_5671# a_4644_5240# 0.11079f
+C743 a_3020_590# a_6020_590# 1.58479f
+C744 a_3308_4030# a_1820_2610# 0.02182f
+C745 a_3561_5671# a_3028_5240# 0.26747f
+C746 a_3561_5671# a_3280_6960# 1.02761f
+C747 a_3028_5240# a_3280_6960# 0.38255f
+C748 a_5644_5240# a_1820_5240# 0.28526f
+C749 a_3561_5671# a_3068_5671# 0.32628f
+C750 a_6912_590# a_8620_590# 0.17013f
+C751 vdd ihi 0.1448f
+C752 a_12220_590# a_3020_590# 0.32709f
+C753 a_3068_5671# a_3028_5240# 0.31045f
+C754 a_3068_5671# a_3280_6960# 0.48614f
+C755 lo late 0.06362f
+C756 up clr_b 0.07622f
+C757 a_12620_590# a_4820_590# 0.04794f
+C758 a_1820_5240# a_5044_5240# 0.03664f
+C759 a_1820_5240# a_5244_5240# 0.13432f
+C760 a_16620_2610# a_3020_2610# 0.1757f
+C761 a_8620_590# a_3620_590# 0.09706f
+C762 a_1820_5240# a_4444_5240# 0.27117f
+C763 a_2272_6960# a_3028_5240# 0.05679f
+C764 a_9732_7360# a_9356_5240# 0.02954f
+C765 a_19220_590# a_6020_590# 0.54381f
+C766 a_18620_590# vdd 0.42937f
+C767 a_19620_590# a_2420_590# 0.04519f
+C768 a_4220_590# a_6220_590# 0.35261f
+C769 a_2272_6960# a_3068_5671# 0.15342f
+C770 a_4644_5240# a_1820_5240# 0.10791f
+C771 a_11626_255# a_10626_95# 0.04902f
+C772 a_6912_590# a_20620_590# 0.17093f
+C773 ibh ihi 0.02323f
+C774 a_2246_7334# a_9356_5240# 0.04866f
+C775 a_10220_590# vdd 1.31751f
+C776 a_3561_5671# a_1820_5240# 0.18254f
+C777 a_3028_5240# a_1820_5240# 0.29919f
+C778 a_3280_6960# a_1820_5240# 0.16758f
+C779 a_3620_590# a_20620_590# 0.09706f
+C780 a_10620_590# a_5420_590# 0.03454f
+C781 a_21220_590# a_6020_590# 0.1919f
+C782 a_3068_5671# a_1820_5240# 0.13636f
+C783 hi1 hi0 1.22363f
+C784 a_2420_590# a_2108_590# 0.0131f
+C785 a_2246_7334# a_9064_5240# 0.01876f
+C786 lo2 a_3020_590# 0.12686f
+C787 a_5620_2610# a_5620_590# 0.02187f
+C788 a_2246_7334# a_8864_5240# 0.01648f
+C789 a_2272_6960# a_1420_5240# 0.01639f
+C790 a_9220_590# a_8220_590# 0.04939f
+C791 a_2272_6960# a_1820_5240# 0.33026f
+C792 a_20620_2610# a_20445_4695# 0.52104f
+C793 a_19220_2610# a_18620_2610# 0.03491f
+C794 a_7620_590# a_6020_590# 0.13995f
+C795 a_6912_590# a_16620_590# 0.17026f
+C796 a_16620_2610# vdd 0.43035f
+C797 a_17308_4030# a_17620_2610# 0.0131f
+C798 a_1820_5240# a_1420_5240# 0.53774f
+C799 a_16620_590# a_3620_590# 0.09706f
+C800 lo3 a_1020_590# 0.28383f
+C801 a_2246_7334# a_8264_5240# 0.01432f
+C802 a_1020_5240# a_1420_5240# 0.41734f
+C803 a_1820_590# a_18308_590# 0.03967f
+C804 a_1020_5240# a_1820_5240# 0.1927f
+C805 a_3308_4030# a_3220_2610# 0.26893f
+C806 a_20626_95# a_6020_590# 0.03991f
+C807 a_9220_590# a_4220_590# 0.16527f
+C808 a_2246_7334# a_15620_2610# 0.18046f
+C809 a_2246_7334# a_7664_5240# 0.01099f
+C810 a_2246_7334# a_8464_5240# 0.01807f
+C811 a_16620_2610# a_17220_2610# 0.03491f
+C812 a_6020_2610# a_18620_2610# 0.1507f
+C813 a_1420_5240# a_620_5240# 0.18776f
+C814 a_820_5240# a_1420_5240# 0.02637f
+C815 a_16620_2610# a_2420_2610# 0.06753f
+C816 a_1020_5240# a_620_5240# 0.1195f
+C817 a_2246_7334# a_7864_5240# 0.02056f
+C818 a_1020_5240# a_820_5240# 0.43292f
+C819 a_2246_7334# a_7264_5240# 0.01027f
+C820 vdd a_6020_590# 0.96404f
+C821 a_8308_590# a_3020_590# 0.03988f
+C822 a_2246_7334# a_6136_5240# 0.04946f
+C823 a_820_5240# a_620_5240# 0.62927f
+C824 a_16620_2610# a_1820_2610# 0.10725f
+C825 a_12220_590# vdd 1.31782f
+C826 a_13626_255# a_3020_590# 0.03299f
+C827 a_2246_7334# a_5844_5240# 0.03924f
+C828 a_1508_590# a_1820_590# 0.0131f
+C829 a_6308_4030# a_1820_2610# 0.06189f
+C830 a_6308_4030# a_6620_2610# 0.0131f
+C831 a_3620_2610# a_18620_2610# 0.05658f
+C832 a_2246_7334# a_12308_4030# 0.01146f
+C833 a_6620_590# a_4220_590# 0.04396f
+C834 a_6308_4030# a_6220_2610# 0.26714f
+C835 a_6912_590# a_9620_590# 0.17019f
+C836 a_19620_590# a_19308_590# 0.0131f
+C837 a_1820_590# a_3020_590# 0.3173f
+C838 a_5644_5240# a_2246_7334# 0.03219f
+C839 a_3620_590# a_9620_590# 0.1303f
+C840 a_1820_590# a_3620_2610# 0.10606f
+C841 a_2246_7334# a_5044_5240# 0.01793f
+C842 a_2246_7334# a_5244_5240# 0.04007f
+C843 z a_5044_5240# 0.01998f
+C844 z a_4444_5240# 0.01969f
+C845 lo2 a_2620_590# 0.06715f
+C846 a_2246_7334# a_4644_5240# 0.01788f
+C847 z a_4644_5240# 0.02099f
+C848 a_9732_7360# a_3068_5671# 0.01323f
+C849 vdd lo2 0.37813f
+C850 a_6308_4030# a_4220_2610# 0.04078f
+C851 a_16220_2610# a_15620_2610# 0.03491f
+C852 a_12620_590# a_6020_590# 0.13993f
+C853 a_2246_7334# a_11308_4030# 0.01146f
+C854 a_2246_7334# a_3561_5671# 0.03568f
+C855 ilo late 0.08438f
+C856 a_2246_7334# a_3028_5240# 0.03036f
+C857 a_2246_7334# a_3280_6960# 0.02594f
+C858 a_3561_5671# z 0.02908f
+C859 up dn 0.68377f
+C860 z a_3280_6960# 0.04465f
+C861 a_12220_590# a_12620_590# 0.54919f
+C862 a_9308_4030# a_9620_2610# 0.0131f
+C863 a_9308_4030# a_9220_2610# 0.26754f
+C864 a_3020_2610# a_18620_2610# 0.14055f
+C865 a_2246_7334# a_3068_5671# 0.02521f
+C866 a_6136_5240# a_6324_7360# 0.04172f
+C867 a_21620_2610# a_6626_95# 0.02061f
+C868 a_6912_590# a_12308_590# 0.01146f
+C869 a_9626_255# a_9620_590# 0.48694f
+C870 a_2272_6960# a_2246_7334# 0.05873f
+C871 a_14626_95# a_2420_590# 0.03415f
+C872 a_17626_255# a_18626_95# 0.04889f
+C873 a_1154_7360# a_1420_5240# 0.01067f
+C874 a_3620_590# a_12308_590# 0.02182f
+C875 a_20220_590# a_19626_255# 0.01648f
+C876 a_7620_590# a_1820_590# 0.05623f
+C877 a_1020_5240# a_1154_7360# 0.01512f
+C878 a_3020_590# a_10626_95# 0.03298f
+C879 a_2246_7334# a_15308_4030# 0.01146f
+C880 a_9308_4030# a_3620_2610# 0.03967f
+C881 a_15220_2610# a_15445_4855# 0.20601f
+C882 a_7626_255# a_7220_590# 0.21309f
+C883 a_14308_590# a_1820_590# 0.03967f
+C884 a_20220_590# a_6626_95# 0.01073f
+C885 a_5420_590# a_2420_590# 2.96974f
+C886 a_2246_7334# a_1820_5240# 0.01805f
+C887 a_120_8580# a_5244_5240# 0.01465f
+C888 a_5420_590# a_15308_590# 0.03962f
+C889 a_3222_7360# a_4644_5240# 0.01092f
+C890 a_2420_590# a_620_590# 0.18506f
+C891 a_3561_5671# a_3222_7360# 0.02581f
+C892 a_6912_590# a_14620_590# 0.17026f
+C893 vdd a_18620_2610# 0.43036f
+C894 a_1220_590# lo3 0.27404f
+C895 a_18220_590# a_18308_590# 0.26933f
+C896 a_3222_7360# a_3280_6960# 0.01906f
+C897 a_15220_2610# a_14445_4695# 0.01663f
+C898 a_13626_255# vdd 0.21311f
+C899 a_17626_255# a_2420_590# 0.03992f
+C900 a_3620_590# a_14620_590# 0.09659f
+C901 a_6912_590# a_7220_590# 0.67725f
+C902 a_6912_590# a_21620_590# 0.16828f
+C903 a_1820_590# a_2620_590# 0.21565f
+C904 a_1820_590# vdd 2.39707f
+C905 a_3620_590# a_21620_590# 0.05996f
+C906 a_3620_590# a_7220_590# 0.28858f
+C907 a_17220_590# a_16620_590# 0.03485f
+C908 a_2272_6960# a_120_8580# 0.01437f
+C909 a_2420_2610# a_18620_2610# 0.0867f
+C910 a_15620_590# a_5420_590# 0.05005f
+C911 a_1508_590# a_1420_590# 0.2671f
+C912 a_9732_7360# a_15416_7360# 0.19714f
+C913 a_1820_2610# a_18620_2610# 0.04365f
+C914 a_6912_590# a_7626_255# 1.04854f
+C915 a_6912_590# a_15416_7360# 2.25044f
+C916 a_18220_590# a_3020_590# 0.1074f
+C917 a_7626_255# a_3620_590# 0.06256f
+C918 a_8626_95# a_2420_590# 0.03309f
+C919 a_2246_7334# a_15416_7360# 0.06728f
+C920 a_1820_590# a_1820_2610# 0.02411f
+C921 z a_15416_7360# 2.02579f
+C922 a_1820_590# a_12620_590# 0.0603f
+C923 ibl a_15416_7360# 2.31294f
+C924 a_18220_590# a_19220_590# 0.04942f
+C925 vdd a_10626_95# 0.21309f
+C926 a_6912_590# a_9732_7360# 1.78525f
+C927 a_15416_7360# a_17934_8580# 0.05156f
+C928 a_15416_7360# a_16158_8580# 0.94615f
+C929 a_14620_590# a_14220_590# 0.55155f
+C930 a_4420_590# a_4820_590# 0.38798f
+C931 a_14382_8580# a_15416_7360# 1.16546f
+C932 a_19620_590# a_3020_590# 0.12261f
+C933 a_2708_590# a_620_590# 0.03988f
+C934 a_2246_7334# a_9732_7360# 4.67256f
+C935 a_12626_95# a_4820_590# 0.04004f
+C936 a_9732_7360# a_21620_7360# 0.0595f
+C937 a_9732_7360# z 0.11926f
+C938 a_2246_7334# a_1154_7360# 2.17233f
+C939 a_6912_590# a_3620_590# 0.82968f
+C940 a_6912_590# a_2246_7334# 3.15249f
+C941 z a_1154_7360# 2.04353f
+C942 a_6912_590# a_21620_7360# 0.07758f
+C943 ibl a_9732_7360# 0.24754f
+C944 a_6912_590# z 0.52795f
+C945 a_15220_590# a_14620_590# 0.03496f
+C946 a_11626_255# a_5420_590# 0.03306f
+C947 a_6912_590# ibl 0.27053f
+C948 a_16620_2610# a_16445_4695# 0.49814f
+C949 a_2246_7334# a_21620_7360# 0.03222f
+C950 a_19620_590# a_19220_590# 0.56057f
+C951 a_9732_7360# a_17934_8580# 0.08287f
+C952 a_2246_7334# z 0.70949f
+C953 a_10620_590# a_2420_590# 0.03583f
+C954 a_15626_255# a_6020_590# 0.0332f
+C955 a_9732_7360# a_16158_8580# 0.0811f
+C956 a_21220_2610# a_20220_2610# 0.04904f
+C957 a_9732_7360# a_14382_8580# 0.19278f
+C958 a_2246_7334# ibl 0.12473f
+C959 a_6912_590# a_17934_8580# 0.1401f
+C960 ibl a_21620_7360# 0.07996f
+C961 ibl z 0.28779f
+C962 a_6912_590# a_16158_8580# 2.23538f
+C963 a_9308_4030# a_1820_2610# 0.02182f
+C964 a_6912_590# a_14382_8580# 0.22255f
+C965 a_5420_2610# a_5420_590# 0.02107f
+C966 a_6626_95# a_4820_590# 0.0396f
+C967 a_2246_7334# a_17934_8580# 0.02538f
+C968 a_6912_590# a_11220_590# 0.67991f
+C969 a_17934_8580# a_21620_7360# 0.75934f
+C970 a_2246_7334# a_16158_8580# 0.03983f
+C971 z a_17934_8580# 0.12652f
+C972 a_16158_8580# a_21620_7360# 0.25566f
+C973 a_2246_7334# a_14382_8580# 0.03948f
+C974 z a_16158_8580# 0.42837f
+C975 z a_14382_8580# 3.57657f
+C976 ibl a_17934_8580# 0.67732f
+C977 a_9308_590# a_9620_590# 0.0131f
+C978 a_3620_590# a_11220_590# 0.28858f
+C979 ibl a_16158_8580# 0.56209f
+C980 ibl a_14382_8580# 1.26598f
+C981 a_4220_590# a_5020_590# 0.07115f
+C982 a_9732_7360# a_13738_7360# 0.07645f
+C983 a_6912_590# a_9626_255# 1.04854f
+C984 a_16158_8580# a_17934_8580# 3.91323f
+C985 a_3620_590# a_9626_255# 0.06463f
+C986 a_14382_8580# a_17934_8580# 0.52235f
+C987 a_9732_7360# a_3222_7360# 0.16288f
+C988 a_14382_8580# a_16158_8580# 3.49296f
+C989 a_9308_4030# a_4220_2610# 0.03946f
+C990 a_11620_590# a_4820_590# 0.04794f
+C991 a_3222_7360# a_1154_7360# 0.92487f
+C992 a_9732_7360# a_6324_7360# 0.0624f
+C993 a_2246_7334# a_13738_7360# 0.03837f
+C994 z a_13738_7360# 0.01464f
+C995 a_1154_7360# a_6324_7360# 0.03343f
+C996 a_1420_590# vdd 1.02182f
+C997 a_120_8580# a_1154_7360# 1.21298f
+C998 ibl a_13738_7360# 0.05097f
+C999 a_3620_590# a_4508_590# 0.02182f
+C1000 a_18220_590# vdd 1.31844f
+C1001 a_2246_7334# a_3222_7360# 0.34769f
+C1002 z a_3222_7360# 3.43467f
+C1003 a_6912_590# a_14220_590# 0.68239f
+C1004 a_2246_7334# a_6324_7360# 0.15438f
+C1005 z a_6324_7360# 0.05863f
+C1006 a_6912_590# a_17620_590# 0.17035f
+C1007 a_2246_7334# a_120_8580# 3.04133f
+C1008 a_19620_2610# a_20220_2610# 0.03491f
+C1009 z a_120_8580# 1.53638f
+C1010 a_14382_8580# a_13738_7360# 0.09082f
+C1011 a_3620_590# a_14220_590# 0.28874f
+C1012 hi2 hi0 0.17282f
+C1013 a_3620_590# a_17620_590# 0.13308f
+C1014 hi3 a_5708_4030# 0.03946f
+C1015 a_4220_590# a_6308_590# 0.03956f
+C1016 lo2 lo1 1.05914f
+C1017 a_2246_7334# a_16220_2610# 0.66182f
+C1018 a_6912_590# a_15220_590# 0.68241f
+C1019 a_21220_2610# a_6020_2610# 0.19228f
+C1020 a_14382_8580# a_6324_7360# 0.03107f
+C1021 a_15220_590# a_3620_590# 0.28858f
+C1022 a_19620_590# vdd 0.42976f
+C1023 a_7308_590# a_4220_590# 0.03956f
+C1024 a_3620_590# a_1020_590# 0.11805f
+C1025 a_11308_590# a_4820_590# 0.03959f
+C1026 a_2246_7334# a_17620_2610# 0.18189f
+C1027 a_3222_7360# a_13738_7360# 0.38815f
+C1028 a_13738_7360# a_6324_7360# 0.75894f
+C1029 a_4220_590# lo3 0.10475f
+C1030 a_6220_590# a_4820_590# 0.1045f
+C1031 a_19620_2610# a_19220_2610# 0.52132f
+C1032 a_6220_590# a_5620_590# 0.06304f
+C1033 a_18626_95# a_2420_590# 0.05163f
+C1034 a_21220_2610# a_3620_2610# 0.37031f
+C1035 a_3222_7360# a_6324_7360# 8.07286f
+C1036 a_2108_4030# a_2420_2610# 0.0131f
+C1037 hi3 a_5420_2610# 0.08439f
+C1038 a_13620_590# a_13220_590# 0.55155f
+C1039 a_8620_590# a_8220_590# 0.54675f
+C1040 a_3222_7360# a_120_8580# 5.97969f
+C1041 a_120_8580# a_6324_7360# 0.60423f
+C1042 a_18445_4695# a_18620_2610# 0.50443f
+C1043 a_12626_95# a_6020_590# 0.0332f
+C1044 a_1820_590# a_15626_255# 0.067f
+C1045 a_12626_95# a_12220_590# 0.2159f
+C1046 a_14626_95# a_3020_590# 0.03298f
+C1047 a_2108_4030# a_1820_2610# 0.02701f
+C1048 a_19620_2610# a_6020_2610# 0.1507f
+C1049 a_8620_590# a_4220_590# 0.04396f
+C1050 a_19626_255# a_6020_590# 0.03627f
+C1051 a_21220_590# a_21220_2610# 0.02921f
+C1052 a_1820_590# lo1 0.11334f
+C1053 a_5420_590# a_3020_590# 0.40269f
+C1054 a_6912_590# a_17220_590# 0.68477f
+C1055 a_15220_590# a_14220_590# 0.04939f
+C1056 a_6626_95# a_6020_590# 0.06389f
+C1057 a_16308_590# a_3020_590# 0.03988f
+C1058 a_16620_590# a_16626_95# 0.48676f
+C1059 a_1508_590# a_620_590# 0.03988f
+C1060 a_17220_590# a_3620_590# 0.51183f
+C1061 a_17620_590# a_17620_2610# 0.0135f
+C1062 a_9220_590# a_4820_590# 0.20738f
+C1063 a_2420_590# a_15308_590# 0.0398f
+C1064 a_4420_590# lo2 0.38174f
+C1065 a_3020_590# a_620_590# 0.04481f
+C1066 a_19620_2610# a_3620_2610# 0.05656f
+C1067 a_17626_255# a_3020_590# 0.03299f
+C1068 a_11620_590# a_6020_590# 0.13993f
+C1069 a_1420_2610# a_1420_590# 0.02187f
+C1070 a_12220_590# a_11620_590# 0.03496f
+C1071 a_6912_590# a_9308_590# 0.01146f
+C1072 a_6620_590# a_4820_590# 0.03425f
+C1073 a_3620_590# a_9308_590# 0.06189f
+C1074 a_15620_590# a_2420_590# 0.07058f
+C1075 a_21220_2610# vdd 1.36986f
+C1076 a_13626_255# a_13445_4855# 0.01589f
+C1077 a_7620_590# a_5420_590# 0.03454f
+C1078 a_15620_590# a_15308_590# 0.0131f
+C1079 a_19620_2610# a_3020_2610# 0.15933f
+C1080 a_14308_590# a_5420_590# 0.03962f
+C1081 a_10620_590# a_10620_2610# 0.0135f
+C1082 a_2108_4030# a_2020_2610# 0.26903f
+C1083 a_2020_590# lo2 0.06723f
+C1084 vdd lo 1.07095f
+C1085 a_8626_95# a_3020_590# 0.03505f
+C1086 a_13620_590# a_13308_590# 0.0131f
+C1087 a_3620_590# a_1220_590# 0.13553f
+C1088 a_17220_590# a_17620_590# 0.55387f
+C1089 a_9220_590# a_10220_590# 0.04904f
+C1090 hi3 a_4820_2610# 0.11536f
+C1091 vdd a_14626_95# 0.21311f
+C1092 a_12626_95# a_13626_255# 0.04902f
+C1093 a_1820_590# a_4420_590# 0.12199f
+C1094 a_6220_590# a_6020_590# 0.49793f
+C1095 a_12626_95# a_1820_590# 0.06518f
+C1096 a_3308_4030# hi0 0.03967f
+C1097 a_20308_590# a_20620_590# 0.0131f
+C1098 vdd a_5420_590# 0.96241f
+C1099 a_19308_590# a_2420_590# 0.0398f
+C1100 a_2108_4030# a_820_2610# 0.03946f
+C1101 a_2246_7334# a_10308_4030# 0.01146f
+C1102 a_19620_2610# vdd 0.43038f
+C1103 hi3 a_3620_2610# 0.11319f
+C1104 a_620_590# a_2620_590# 0.25047f
+C1105 a_13626_255# a_6626_95# 0.0311f
+C1106 vdd a_620_590# 0.54747f
+C1107 a_11626_255# a_2420_590# 0.03515f
+C1108 a_10620_590# a_3020_590# 0.11101f
+C1109 a_16620_590# a_16220_590# 0.55155f
+C1110 a_13220_590# a_4820_590# 0.1677f
+C1111 a_1820_590# a_6626_95# 0.06839f
+C1112 a_17626_255# vdd 0.21313f
+C1113 a_1420_590# lo1 0.06886f
+C1114 a_19620_2610# a_2420_2610# 0.04587f
+C1115 a_1220_590# a_4508_590# 0.03946f
+C1116 a_3820_590# a_2420_590# 0.06726f
+C1117 a_2020_590# a_1820_590# 0.42569f
+C1118 a_10445_4695# a_10626_95# 0.01589f
+C1119 a_9220_590# a_6020_590# 0.28576f
+C1120 a_5420_590# a_12620_590# 0.03455f
+C1121 a_21220_590# ilo 0.26295f
+C1122 a_1820_590# a_11620_590# 0.06032f
+C1123 hi3 a_3020_2610# 0.69119f
+C1124 a_2246_7334# a_18308_4030# 0.01146f
+C1125 lo2 a_820_590# 0.1291f
+C1126 a_5108_590# a_5420_590# 0.0131f
+C1127 a_1220_590# a_1020_590# 1.27879f
+C1128 a_3220_590# lo2 0.0744f
+C1129 a_8626_95# vdd 0.21307f
+C1130 a_7220_590# a_8220_590# 0.04939f
+C1131 a_6626_95# a_10626_95# 0.0452f
+C1132 ilo a_20626_95# 0.05093f
+C1133 a_6620_590# a_6020_590# 0.14989f
+C1134 a_14308_4030# a_14220_2610# 0.26784f
+C1135 a_8308_4030# a_8620_2610# 0.0131f
+C1136 a_14620_2610# a_14308_4030# 0.0131f
+C1137 a_4220_590# a_7220_590# 0.35067f
+C1138 hi3 vdd 0.3864f
+C1139 a_7626_255# a_8220_590# 0.01648f
+C1140 ilo vdd 0.99395f
+C1141 a_5420_2610# a_14308_4030# 0.03989f
+C1142 a_1820_590# a_6220_590# 0.39685f
+C1143 vdd a_10620_590# 0.42778f
+C1144 vdd late 0.90364f
+C1145 hi3 a_2420_2610# 0.10971f
+C1146 a_18626_95# a_3020_590# 0.03298f
+C1147 a_13308_590# a_4820_590# 0.03946f
+C1148 a_18220_2610# a_18620_2610# 0.51901f
+C1149 a_8308_4030# a_8220_2610# 0.26714f
+C1150 a_6912_590# a_16626_95# 1.04863f
+C1151 a_14620_2610# a_14220_2610# 0.51405f
+C1152 hi1 a_2708_4030# 0.03956f
+C1153 a_7626_255# a_4220_590# 0.03604f
+C1154 a_1820_590# a_820_590# 0.09201f
+C1155 a_3620_590# a_16626_95# 0.06362f
+C1156 a_6912_590# a_8220_590# 0.67725f
+C1157 a_1820_590# a_3220_590# 0.21557f
+C1158 a_8308_4030# a_3020_2610# 0.0398f
+C1159 hi3 a_1820_2610# 0.11482f
+C1160 a_19220_590# a_18626_95# 0.01648f
+C1161 lo2 lo0 0.17494f
+C1162 clr_b late 1.67025f
+C1163 a_5420_2610# a_14220_2610# 0.25945f
+C1164 a_3620_590# a_8220_590# 0.28888f
+C1165 a_14620_2610# a_5420_2610# 0.11844f
+C1166 a_14220_2610# a_13220_2610# 0.04939f
+C1167 a_13620_2610# a_14220_2610# 0.0348f
+C1168 a_4508_4030# hi2 0.03971f
+C1169 a_13220_590# a_6020_590# 0.28576f
+C1170 a_620_2610# a_620_590# 0.01728f
+C1171 a_21220_2610# a_20445_4695# 0.01663f
+C1172 a_20220_590# a_20620_590# 0.57089f
+C1173 a_13220_590# a_12220_590# 0.04939f
+C1174 a_5020_590# a_4820_590# 0.27786f
+C1175 a_6520_5240# ihi 0.0268f
+C1176 a_9220_590# a_1820_590# 0.18748f
+C1177 a_3020_590# a_2420_590# 3.85752f
+C1178 a_5420_2610# a_13220_2610# 0.10348f
+C1179 a_5020_590# a_5620_590# 0.06233f
+C1180 a_6912_590# a_4220_590# 0.22187f
+C1181 a_2020_590# a_1420_590# 0.06222f
+C1182 a_5420_2610# a_13620_2610# 0.11635f
+C1183 ilo hi 0.08795f
+C1184 hi3 a_4220_2610# 0.10376f
+C1185 hi3 a_5020_2610# 0.3317f
+C1186 a_13620_2610# a_13220_2610# 0.51405f
+C1187 a_3620_590# a_4220_590# 0.35901f
+C1188 a_20620_2610# a_20620_590# 0.0135f
+C1189 hi3 a_5620_2610# 0.16591f
+C1190 a_19620_590# a_19626_255# 0.48759f
+C1191 hi3 a_4420_2610# 0.18238f
+C1192 a_19220_590# a_2420_590# 0.27793f
+C1193 a_14626_95# a_15626_255# 0.04902f
+C1194 hi3 a_3820_2610# 0.06821f
+C1195 up a_1108_6760# 0.03946f
+C1196 a_5420_2610# a_12220_2610# 0.06589f
+C1197 a_5420_2610# a_12620_2610# 0.06743f
+C1198 a_1020_2610# hi3 0.28356f
+C1199 a_5420_2610# a_11620_2610# 0.06742f
+C1200 a_2246_7334# a_21308_4030# 0.01146f
+C1201 hi3 a_1220_2610# 0.27094f
+C1202 a_13220_2610# a_12620_2610# 0.03491f
+C1203 a_13220_2610# a_12220_2610# 0.04904f
+C1204 a_5420_590# a_15626_255# 0.04183f
+C1205 a_1820_590# a_6620_590# 0.08862f
+C1206 hi3 a_3220_2610# 0.06753f
+C1207 a_15620_590# a_3020_590# 0.11134f
+C1208 a_1820_590# lo0 0.12336f
+C1209 a_18626_95# vdd 0.21684f
+C1210 a_7620_590# a_2420_590# 0.06779f
+C1211 a_5420_2610# a_11220_2610# 0.06589f
+C1212 hi3 a_2020_2610# 0.06774f
+C1213 a_19445_4855# a_19620_2610# 0.50622f
+C1214 a_5708_4030# a_6020_2610# 0.0131f
+C1215 a_2020_590# a_2108_590# 0.26717f
+C1216 hi3 a_2620_2610# 0.06702f
+C1217 a_8308_4030# a_1820_2610# 0.02182f
+C1218 a_12620_2610# a_12220_2610# 0.51185f
+C1219 a_11620_2610# a_12220_2610# 0.03491f
+C1220 hi3 a_1420_2610# 0.12123f
+C1221 lo3 a_4820_590# 0.11542f
+C1222 a_5420_2610# a_10620_2610# 0.06742f
+C1223 hi3 a_620_2610# 0.78816f
+C1224 lo1 a_620_590# 0.29991f
+C1225 a_21308_590# a_6020_590# 0.03946f
+C1226 lo3 a_5620_590# 0.16553f
+C1227 a_6912_590# a_16220_590# 0.68241f
+C1228 a_5420_2610# a_10220_2610# 0.06589f
+C1229 a_3620_590# a_16220_590# 0.28888f
+C1230 a_2708_590# a_3020_590# 0.0131f
+C1231 a_17626_255# a_17445_4855# 0.01589f
+C1232 a_6912_590# a_20308_590# 0.01146f
+C1233 a_6020_2610# a_14220_2610# 0.25868f
+C1234 a_1820_590# hi0 0.01627f
+C1235 hi3 a_820_2610# 0.24329f
+C1236 a_14620_2610# a_6020_2610# 0.11058f
+C1237 a_11220_2610# a_12220_2610# 0.04939f
+C1238 a_20308_590# a_3620_590# 0.02182f
+C1239 a_2420_590# a_2620_590# 0.27689f
+C1240 a_11620_2610# a_11220_2610# 0.51185f
+C1241 a_11284_5240# ihi 0.01405f
+C1242 a_4220_590# a_1020_590# 0.13584f
+C1243 a_13220_590# a_13626_255# 0.21863f
+C1244 ihi a_11084_5240# 0.01648f
+C1245 a_8308_4030# a_4220_2610# 0.04078f
+C1246 vdd a_2420_590# 0.96433f
+C1247 a_1420_590# a_820_590# 0.33916f
+C1248 a_5420_2610# a_6020_2610# 0.21174f
+C1249 a_14626_95# a_14445_4695# 0.01589f
+C1250 a_10884_5240# ihi 0.01641f
+C1251 a_13220_590# a_1820_590# 0.19205f
+C1252 a_8620_590# a_4820_590# 0.03425f
+C1253 a_5420_2610# a_4820_2610# 1.895f
+C1254 a_6020_2610# a_13220_2610# 0.25868f
+C1255 a_18220_590# a_18220_2610# 0.02912f
+C1256 a_19220_2610# a_20220_2610# 0.04939f
+C1257 a_6020_2610# a_13620_2610# 0.11058f
+C1258 a_11626_255# a_3020_590# 0.03406f
+C1259 a_19220_590# a_19308_590# 0.26939f
+C1260 a_4820_2610# a_13220_2610# 0.16804f
+C1261 a_5420_2610# a_9620_2610# 0.06742f
+C1262 a_5420_2610# a_9220_2610# 0.06595f
+C1263 a_15220_2610# a_15620_2610# 0.51405f
+C1264 a_2420_2610# a_2420_590# 0.02145f
+C1265 a_3620_2610# a_14220_2610# 0.35662f
+C1266 a_10484_5240# ihi 0.01662f
+C1267 a_14620_2610# a_3620_2610# 0.05658f
+C1268 a_17220_590# a_16626_95# 0.01648f
+C1269 a_3820_590# a_3020_590# 0.06736f
+C1270 a_11220_2610# a_10620_2610# 0.03491f
+C1271 a_5420_2610# a_8620_2610# 0.06742f
+C1272 a_5420_2610# a_3620_2610# 0.41615f
+C1273 a_21220_2610# a_6626_95# 0.02209f
+C1274 a_6020_2610# a_12220_2610# 0.25868f
+C1275 a_6020_2610# a_12620_2610# 0.11058f
+C1276 a_6020_2610# a_20220_2610# 0.45301f
+C1277 a_6020_2610# a_11620_2610# 0.11058f
+C1278 a_3620_2610# a_13220_2610# 0.57973f
+C1279 a_3620_2610# a_13620_2610# 0.09176f
+C1280 a_11220_2610# a_10220_2610# 0.04939f
+C1281 a_4820_2610# a_12620_2610# 0.11593f
+C1282 a_4820_2610# a_12220_2610# 0.2542f
+C1283 a_12620_590# a_2420_590# 0.03552f
+C1284 a_15620_590# vdd 0.42781f
+C1285 a_11620_2610# a_4820_2610# 0.11593f
+C1286 a_12626_95# a_5420_590# 0.03307f
+C1287 a_820_590# a_2108_590# 0.03946f
+C1288 a_16220_2610# a_16220_590# 0.02912f
+C1289 a_20308_4030# a_20220_2610# 0.26873f
+C1290 a_10620_2610# a_10220_2610# 0.51185f
+C1291 a_21620_2610# a_21620_590# 0.0135f
+C1292 a_3020_2610# a_14220_2610# 0.07059f
+C1293 a_5420_2610# a_8220_2610# 0.06595f
+C1294 a_14626_95# a_6626_95# 0.0452f
+C1295 a_6020_2610# a_11220_2610# 0.25868f
+C1296 a_15220_590# a_16220_590# 0.04939f
+C1297 a_9356_5240# ihi 0.08279f
+C1298 a_14620_2610# a_3020_2610# 0.14055f
+C1299 a_3620_2610# a_12220_2610# 0.35738f
+C1300 a_11220_2610# a_4820_2610# 0.2542f
+C1301 a_3620_2610# a_12620_2610# 0.05689f
+C1302 a_3620_2610# a_20220_2610# 0.35738f
+C1303 a_3620_2610# a_11620_2610# 0.05656f
+C1304 lo2 a_5020_590# 0.16289f
+C1305 a_9064_5240# ihi 0.03172f
+C1306 a_2708_590# a_2620_590# 0.26704f
+C1307 a_5420_2610# a_3020_2610# 0.40838f
+C1308 a_1420_590# lo0 0.10661f
+C1309 a_6020_2610# a_10620_2610# 0.11058f
+C1310 ihi a_8864_5240# 0.02694f
+C1311 a_5420_590# a_6626_95# 0.04002f
+C1312 a_19220_2610# a_6020_2610# 0.45086f
+C1313 a_3020_2610# a_13220_2610# 0.07074f
+C1314 a_3020_2610# a_13620_2610# 0.14056f
+C1315 a_4820_2610# a_10620_2610# 0.11593f
+C1316 lo1 a_3308_590# 0.03946f
+C1317 a_6020_2610# a_10220_2610# 0.25868f
+C1318 a_2246_7334# a_7308_4030# 0.01146f
+C1319 a_5420_2610# a_7620_2610# 0.06742f
+C1320 a_4820_2610# a_10220_2610# 0.25416f
+C1321 a_3620_2610# a_11220_2610# 0.35644f
+C1322 a_8264_5240# ihi 0.03594f
+C1323 a_5420_2610# a_7220_2610# 0.06595f
+C1324 a_9620_2610# a_10220_2610# 0.0348f
+C1325 a_9220_2610# a_10220_2610# 0.04939f
+C1326 a_17626_255# a_6626_95# 0.0311f
+C1327 a_11620_590# a_5420_590# 0.03454f
+C1328 a_4220_590# a_9308_590# 0.03946f
+C1329 a_11626_255# vdd 0.21309f
+C1330 vdd a_14220_2610# 1.32248f
+C1331 a_3620_2610# a_10620_2610# 0.05658f
+C1332 a_2020_590# a_620_590# 0.07117f
+C1333 a_14620_2610# vdd 0.43035f
+C1334 a_8464_5240# ihi 0.03843f
+C1335 a_3020_2610# a_12220_2610# 0.29075f
+C1336 a_3020_2610# a_12620_2610# 0.17431f
+C1337 a_19220_2610# a_3620_2610# 0.35644f
+C1338 a_4820_590# a_9620_590# 0.04588f
+C1339 a_3020_2610# a_11620_2610# 0.1409f
+C1340 a_3020_2610# a_20220_2610# 0.27834f
+C1341 a_15220_2610# a_15308_4030# 0.26784f
+C1342 a_6020_2610# a_4820_2610# 0.20183f
+C1343 a_14308_4030# a_1820_2610# 0.06189f
+C1344 ihi a_7864_5240# 0.029f
+C1345 a_5708_4030# a_1820_2610# 0.02182f
+C1346 a_6020_2610# a_9620_2610# 0.11058f
+C1347 a_6020_2610# a_9220_2610# 0.25868f
+C1348 a_3620_2610# a_10220_2610# 0.35662f
+C1349 a_5420_2610# vdd 0.95953f
+C1350 a_19220_590# a_19220_2610# 0.02912f
+C1351 a_9732_7360# a_21620_2610# 0.54002f
+C1352 a_8626_95# a_8445_4695# 0.01589f
+C1353 a_13620_590# a_6912_590# 0.17026f
+C1354 a_20308_4030# a_6020_2610# 0.03959f
+C1355 a_3820_590# vdd 0.99843f
+C1356 a_9620_2610# a_4820_2610# 0.11384f
+C1357 vdd a_13220_2610# 1.32217f
+C1358 a_9220_2610# a_4820_2610# 0.10059f
+C1359 vdd a_13620_2610# 0.43033f
+C1360 a_2420_2610# a_14220_2610# 0.0665f
+C1361 a_1220_590# a_4220_590# 0.16051f
+C1362 a_13620_590# a_3620_590# 0.13169f
+C1363 lo0 a_2108_590# 0.06189f
+C1364 a_9220_2610# a_9620_2610# 0.51185f
+C1365 a_14620_2610# a_2420_2610# 0.06787f
+C1366 a_2246_7334# a_21620_2610# 0.19799f
+C1367 a_17220_590# a_16220_590# 0.04939f
+C1368 a_3020_2610# a_11220_2610# 0.07089f
+C1369 a_8620_590# a_6020_590# 0.13993f
+C1370 a_6020_2610# a_8620_2610# 0.11058f
+C1371 a_17220_2610# a_5420_2610# 0.17031f
+C1372 a_6020_2610# a_3620_2610# 0.80436f
+C1373 a_6912_590# a_20220_590# 0.69351f
+C1374 a_5420_2610# a_2420_2610# 2.97533f
+C1375 a_1820_590# a_5020_590# 0.12205f
+C1376 a_4820_2610# a_8620_2610# 0.06798f
+C1377 lo3 lo2 1.77321f
+C1378 a_3620_2610# a_4820_2610# 0.3837f
+C1379 a_8626_95# a_6626_95# 0.0452f
+C1380 a_1820_2610# a_14220_2610# 0.33623f
+C1381 a_16620_2610# a_16620_590# 0.0135f
+C1382 a_2420_2610# a_13220_2610# 0.06626f
+C1383 a_3020_2610# a_10620_2610# 0.14055f
+C1384 a_9220_2610# a_8620_2610# 0.03491f
+C1385 a_20220_590# a_3620_590# 0.28888f
+C1386 a_5620_2610# a_5708_4030# 0.26714f
+C1387 a_2420_2610# a_13620_2610# 0.06751f
+C1388 a_3620_2610# a_9620_2610# 0.09036f
+C1389 a_2108_4030# hi0 0.03967f
+C1390 a_9220_2610# a_3620_2610# 0.57825f
+C1391 a_3020_2610# a_19220_2610# 0.07769f
+C1392 a_14620_2610# a_1820_2610# 0.14237f
+C1393 vdd a_12220_2610# 1.32306f
+C1394 vdd a_12620_2610# 0.43034f
+C1395 a_20620_590# a_6020_590# 0.14965f
+C1396 a_12308_590# a_4820_590# 0.03959f
+C1397 vdd a_20220_2610# 1.32223f
+C1398 vdd a_11620_2610# 0.43752f
+C1399 a_3020_2610# a_10220_2610# 0.07059f
+C1400 a_2246_7334# a_16308_4030# 0.01146f
+C1401 a_5420_2610# a_6620_2610# 0.06747f
+C1402 a_5420_2610# a_1820_2610# 0.77698f
+C1403 a_18445_4695# a_18626_95# 0.01589f
+C1404 a_6220_590# a_5420_590# 0.10312f
+C1405 a_2246_7334# a_20620_2610# 0.18638f
+C1406 a_5420_2610# a_6220_2610# 0.06802f
+C1407 a_6020_2610# a_8220_2610# 0.25868f
+C1408 a_1820_2610# a_13220_2610# 0.11477f
+C1409 a_3620_2610# a_8620_2610# 0.05689f
+C1410 a_13620_2610# a_1820_2610# 0.10774f
+C1411 a_19220_590# a_3020_590# 0.12269f
+C1412 a_4820_2610# a_8220_2610# 0.06589f
+C1413 a_10220_590# a_9620_590# 0.03496f
+C1414 a_2420_2610# a_12220_2610# 0.06642f
+C1415 a_2420_2610# a_12620_2610# 0.06753f
+C1416 a_9220_2610# a_8220_2610# 0.04904f
+C1417 a_3020_2610# a_6020_2610# 1.58943f
+C1418 a_2420_2610# a_11620_2610# 0.10127f
+C1419 vdd a_11220_2610# 1.32622f
+C1420 a_1820_590# a_6308_590# 0.03967f
+C1421 ilo a_6626_95# 0.39109f
+C1422 a_16620_590# a_6020_590# 0.13994f
+C1423 a_3020_2610# a_4820_2610# 0.37433f
+C1424 a_5420_2610# a_5020_2610# 0.38615f
+C1425 a_5420_2610# a_4220_2610# 0.16878f
+C1426 a_3020_2610# a_9620_2610# 0.14056f
+C1427 a_3020_2610# a_9220_2610# 0.07074f
+C1428 a_1020_5240# up 0.20393f
+C1429 a_15626_255# a_2420_590# 0.03515f
+C1430 a_5420_2610# a_5620_2610# 0.27708f
+C1431 vdd a_10620_2610# 0.43751f
+C1432 a_7620_2610# a_6020_2610# 0.11059f
+C1433 a_20308_4030# a_3020_2610# 0.04132f
+C1434 a_13620_590# a_14220_590# 0.03496f
+C1435 a_1820_2610# a_12220_2610# 0.11159f
+C1436 a_19220_2610# vdd 1.32265f
+C1437 a_8620_2610# a_8220_2610# 0.50961f
+C1438 a_1820_2610# a_12620_2610# 0.10419f
+C1439 a_3620_2610# a_8220_2610# 0.35738f
+C1440 a_11620_2610# a_1820_2610# 0.10421f
+C1441 a_7620_2610# a_4820_2610# 0.06797f
+C1442 a_820_590# a_620_590# 0.84062f
+C1443 a_12620_590# a_12620_2610# 0.0135f
+C1444 a_3020_2610# a_3020_590# 0.0214f
+C1445 a_7220_590# a_4820_590# 0.10251f
+C1446 a_2420_2610# a_11220_2610# 0.28635f
+C1447 a_7220_2610# a_6020_2610# 0.2587f
+C1448 vdd a_10220_2610# 1.33005f
+C1449 up a_620_5240# 0.29449f
+C1450 a_7620_590# a_3020_590# 0.11134f
+C1451 a_3820_590# a_3820_2610# 0.02187f
+C1452 up a_820_5240# 0.28987f
+C1453 a_3020_2610# a_8620_2610# 0.17291f
+C1454 a_7220_2610# a_4820_2610# 0.06589f
+C1455 a_3020_2610# a_3620_2610# 0.29757f
+C1456 lo1 a_2420_590# 0.11399f
+C1457 a_9220_590# a_5420_590# 0.10105f
+C1458 a_1820_590# lo3 0.10784f
+C1459 a_1020_2610# a_5420_2610# 0.04481f
+C1460 a_3820_590# a_3908_590# 0.26893f
+C1461 a_2420_2610# a_10620_2610# 0.06787f
+C1462 a_19220_2610# a_2420_2610# 0.2734f
+C1463 a_11220_2610# a_1820_2610# 0.11175f
+C1464 vdd a_6020_2610# 0.97615f
+C1465 a_7620_2610# a_3620_2610# 0.05656f
+C1466 a_2420_2610# a_10220_2610# 0.06657f
+C1467 a_16220_2610# a_16308_4030# 0.26784f
+C1468 a_2246_7334# a_15220_2610# 0.66182f
+C1469 vdd a_4820_2610# 0.95861f
+C1470 a_8308_590# a_8620_590# 0.0131f
+C1471 a_1820_2610# a_10620_2610# 0.13791f
+C1472 a_7220_2610# a_3620_2610# 0.35644f
+C1473 a_7626_255# a_4820_590# 0.03309f
+C1474 vdd a_9620_2610# 0.43705f
+C1475 vdd a_9220_2610# 1.32561f
+C1476 a_3020_2610# a_8220_2610# 0.28927f
+C1477 a_15620_590# a_15626_255# 0.48708f
+C1478 a_6020_590# a_9620_590# 0.13993f
+C1479 a_17220_2610# a_6020_2610# 0.28604f
+C1480 a_3020_590# a_2620_590# 0.38622f
+C1481 a_1820_2610# a_10220_2610# 0.33168f
+C1482 vdd a_3020_590# 0.95683f
+C1483 a_2420_2610# a_6020_2610# 0.38172f
+C1484 a_8620_590# a_1820_590# 0.05621f
+C1485 a_6620_590# a_5420_590# 0.03458f
+C1486 a_7620_2610# a_8220_2610# 0.03491f
+C1487 a_2420_2610# a_4820_2610# 0.3708f
+C1488 vdd a_8620_2610# 0.43616f
+C1489 vdd a_3620_2610# 2.4575f
+C1490 a_21220_590# a_20626_95# 0.01648f
+C1491 a_2420_2610# a_9620_2610# 0.06751f
+C1492 a_2420_2610# a_9220_2610# 0.06626f
+C1493 a_7220_2610# a_8220_2610# 0.04939f
+C1494 a_6020_2610# a_1820_2610# 0.36445f
+C1495 a_6620_2610# a_6020_2610# 0.1205f
+C1496 a_19220_590# vdd 1.32151f
+C1497 a_3020_2610# a_7620_2610# 0.1409f
+C1498 a_6020_2610# a_6220_2610# 0.47085f
+C1499 a_6912_590# a_4820_590# 0.42729f
+C1500 a_7620_590# a_7620_2610# 0.0135f
+C1501 a_4820_2610# a_1820_2610# 0.88737f
+C1502 a_6620_2610# a_4820_2610# 0.06797f
+C1503 a_17220_2610# a_3620_2610# 0.5812f
+C1504 a_6220_2610# a_4820_2610# 0.06788f
+C1505 a_3620_590# a_4820_590# 0.39042f
+C1506 a_3020_2610# a_7220_2610# 0.07089f
+C1507 a_2420_2610# a_8620_2610# 0.06753f
+C1508 a_9620_2610# a_1820_2610# 0.10467f
+C1509 a_9220_2610# a_1820_2610# 0.11145f
+C1510 a_3620_590# a_5620_590# 0.19988f
+C1511 lo0 a_620_590# 0.36395f
+C1512 a_2420_2610# a_3620_2610# 0.28201f
+C1513 a_18626_95# a_19626_255# 0.04902f
+C1514 a_9220_590# a_8626_95# 0.01648f
+C1515 vdd a_8220_2610# 1.32573f
+C1516 a_21220_590# vdd 1.36664f
+C1517 a_2220_5240# late 0.08615f
+C1518 a_7620_2610# a_7220_2610# 0.50961f
+C1519 a_18626_95# a_6626_95# 0.0452f
+C1520 a_4220_590# a_8220_590# 0.35067f
+C1521 a_12220_590# a_12308_590# 0.26915f
+C1522 a_12620_590# a_3020_590# 0.1447f
+C1523 a_2708_590# lo1 0.04078f
+C1524 a_6020_2610# a_4220_2610# 0.21539f
+C1525 a_1820_2610# a_8620_2610# 0.09641f
+C1526 a_1820_590# a_16620_590# 0.06212f
+C1527 a_5620_2610# a_6020_2610# 0.42405f
+C1528 a_3020_2610# vdd 0.94098f
+C1529 a_15220_2610# a_16220_2610# 0.04939f
+C1530 a_3620_2610# a_1820_2610# 0.33383f
+C1531 a_6620_2610# a_3620_2610# 0.05656f
+C1532 a_4420_590# a_2420_590# 0.06724f
+C1533 a_6220_2610# a_3620_2610# 0.35842f
+C1534 a_7620_590# vdd 0.42777f
+C1535 a_4820_2610# a_4220_2610# 1.1621f
+C1536 a_4820_2610# a_5020_2610# 0.27674f
+C1537 a_19620_2610# a_19308_4030# 0.0131f
+C1538 a_5620_2610# a_4820_2610# 0.06727f
+C1539 a_11220_590# a_4820_590# 0.36062f
+C1540 a_12626_95# a_2420_590# 0.03309f
+C1541 a_9732_7360# ihi 1.23476f
+C1542 a_2420_2610# a_8220_2610# 0.06642f
+C1543 a_9220_2610# a_4220_2610# 0.16562f
+C1544 a_15220_2610# a_15220_590# 0.02912f
+C1545 a_4820_2610# a_4420_2610# 0.38691f
+C1546 a_7620_2610# vdd 0.43695f
+C1547 a_9626_255# a_4820_590# 0.03882f
+C1548 a_17220_2610# a_3020_2610# 0.07074f
+C1549 a_3220_590# a_3308_590# 0.26744f
+C1550 a_20626_95# vdd 0.21686f
+C1551 a_13220_590# a_5420_590# 0.20994f
+C1552 a_3020_2610# a_2420_2610# 3.8575f
+C1553 a_2246_7334# ihi 0.27195f
+C1554 a_7220_2610# vdd 1.32631f
+C1555 a_6912_590# a_18620_590# 0.1704f
+C1556 z ihi 0.08766f
+C1557 a_14620_590# a_6020_590# 0.13993f
+C1558 a_1020_2610# a_4820_2610# 0.18576f
+C1559 a_1820_2610# a_8220_2610# 0.10377f
+C1560 a_8620_2610# a_4220_2610# 0.10939f
+C1561 a_3620_2610# a_4220_2610# 0.35292f
+C1562 a_3620_2610# a_5020_2610# 0.21557f
+C1563 a_4508_590# a_4820_590# 0.0131f
+C1564 a_3620_590# a_18620_590# 0.09659f
+C1565 a_5620_2610# a_3620_2610# 0.21556f
+C1566 a_6626_95# a_2420_590# 0.05233f
+C1567 a_7220_590# a_6020_590# 0.28578f
+C1568 a_7620_2610# a_2420_2610# 0.09987f
+C1569 a_6912_590# a_10220_590# 0.6799f
+C1570 a_3620_2610# a_4420_2610# 0.21565f
+C1571 lo3 a_1420_590# 0.12061f
+C1572 vdd a_2620_590# 1.00012f
+C1573 a_3020_2610# a_1820_2610# 0.32309f
+C1574 a_6620_2610# a_3020_2610# 0.14055f
+C1575 a_3020_2610# a_6220_2610# 0.07256f
+C1576 a_10220_590# a_3620_590# 0.28874f
+C1577 a_3620_2610# a_3820_2610# 0.42648f
+C1578 a_7220_2610# a_2420_2610# 0.28487f
+C1579 a_17308_590# a_5420_590# 0.03946f
+C1580 a_5420_2610# a_16445_4695# 0.04248f
+C1581 a_2020_590# a_2420_590# 0.3872f
+C1582 a_1020_2610# a_3620_2610# 0.11024f
+C1583 a_20445_4695# a_20220_2610# 0.21192f
+C1584 a_7620_2610# a_1820_2610# 0.09642f
+C1585 a_1820_590# a_9620_590# 0.06063f
+C1586 a_16626_95# a_16220_590# 0.21863f
+C1587 a_4220_2610# a_8220_2610# 0.24451f
+C1588 a_3620_2610# a_1220_2610# 0.12854f
+C1589 a_11620_590# a_2420_590# 0.06919f
+C1590 a_1020_590# a_4820_590# 0.1859f
+C1591 a_17220_2610# vdd 1.32228f
+C1592 vdd ibh 0.11137f
+C1593 a_19445_4855# a_20220_2610# 0.01674f
+C1594 vdd clr_b 0.78544f
+C1595 a_7220_2610# a_1820_2610# 0.10393f
+C1596 a_6620_2610# a_7220_2610# 0.03491f
+C1597 a_7220_2610# a_6220_2610# 0.04939f
+C1598 a_2420_2610# vdd 0.93873f
+C1599 a_7626_255# a_6020_590# 0.0332f
+C1600 a_3220_2610# a_3620_2610# 0.39517f
+C1601 a_3020_2610# a_5020_2610# 0.0673f
+C1602 a_3020_2610# a_4220_2610# 0.33782f
+C1603 a_10220_590# a_11220_590# 0.04939f
+C1604 a_3222_7360# ihi 0.67829f
+C1605 a_5620_2610# a_3020_2610# 0.08117f
+C1606 a_16620_2610# a_2246_7334# 0.18046f
+C1607 a_5420_2610# a_15445_4855# 0.04248f
+C1608 a_6445_4695# late 0.03717f
+C1609 ihi a_6324_7360# 0.19228f
+C1610 a_3020_2610# a_4420_2610# 0.06738f
+C1611 a_120_8580# ihi 0.01206f
+C1612 a_10220_590# a_9626_255# 0.01648f
+C1613 clr_b ibh 0.0152f
+C1614 a_7620_2610# a_4220_2610# 0.10939f
+C1615 a_17220_2610# a_2420_2610# 0.0779f
+C1616 vdd a_1820_2610# 0.97492f
+C1617 a_14220_2610# a_14445_4695# 0.20616f
+C1618 a_3020_2610# a_3820_2610# 0.06745f
+C1619 a_6620_2610# vdd 0.43535f
+C1620 vdd a_6220_2610# 1.4457f
+C1621 a_14620_2610# a_14445_4695# 0.49814f
+C1622 hi1 hi2 1.06256f
+C1623 a_13445_4855# a_14220_2610# 0.01674f
+C1624 vdd a_12620_590# 0.42779f
+C1625 lo0 a_3308_590# 0.06189f
+C1626 a_1020_2610# a_3020_2610# 0.09994f
+C1627 a_7220_2610# a_4220_2610# 0.24451f
+C1628 a_3020_2610# a_1220_2610# 0.09905f
+C1629 a_5420_2610# a_14445_4695# 0.04248f
+C1630 hi3 hi0 0.1474f
+C1631 a_6912_590# a_6020_590# 0.81582f
+C1632 a_11308_590# a_2420_590# 0.0398f
+C1633 a_17220_2610# a_1820_2610# 0.1164f
+C1634 a_19445_4855# a_19220_2610# 0.21029f
+C1635 a_5420_2610# a_13445_4855# 0.04127f
+C1636 a_18445_4695# a_19220_2610# 0.01663f
+C1637 a_6912_590# a_12220_590# 0.67991f
+C1638 a_3620_590# a_6020_590# 0.81098f
+C1639 hi vdd 1.39628f
+C1640 a_11626_255# a_11445_4855# 0.01589f
+C1641 a_3020_2610# a_3220_2610# 0.27729f
+C1642 a_2420_2610# a_1820_2610# 0.39607f
+C1643 a_6620_2610# a_2420_2610# 0.06787f
+C1644 a_13445_4855# a_13220_2610# 0.20601f
+C1645 a_2420_2610# a_6220_2610# 0.06854f
+C1646 a_13308_4030# a_13220_2610# 0.26784f
+C1647 a_12445_4695# a_5420_2610# 0.03322f
+C1648 a_13445_4855# a_13620_2610# 0.49759f
+C1649 a_13620_2610# a_13308_4030# 0.0131f
+C1650 a_12220_590# a_3620_590# 0.28888f
+C1651 a_12626_95# a_11626_255# 0.04889f
+C1652 vdd a_4220_2610# 0.95019f
+C1653 vdd a_5020_2610# 1.00502f
+C1654 a_5620_2610# vdd 1.0052f
+C1655 a_12445_4695# a_13220_2610# 0.01663f
+C1656 a_6220_590# a_2420_590# 0.10269f
+C1657 a_3020_2610# a_2620_2610# 0.38663f
+C1658 a_5420_2610# a_11445_4855# 0.03321f
+C1659 a_5420_2610# a_9445_4855# 0.03321f
+C1660 a_20445_4695# a_6020_2610# 0.04025f
+C1661 a_5420_2610# a_10445_4695# 0.03321f
+C1662 vdd a_4420_2610# 1.00512f
+C1663 a_3820_590# a_4420_590# 0.06233f
+C1664 a_6620_2610# a_1820_2610# 0.12873f
+C1665 a_5420_2610# a_8445_4695# 0.03321f
+C1666 a_6220_2610# a_1820_2610# 0.32436f
+C1667 a_6620_2610# a_6220_2610# 0.50961f
+C1668 vdd a_3820_2610# 1.00475f
+C1669 a_19445_4855# a_6020_2610# 0.03653f
+C1670 a_18445_4695# a_6020_2610# 0.03653f
+C1671 a_620_2610# a_3020_2610# 0.04481f
+C1672 a_11220_590# a_6020_590# 0.28576f
+C1673 a_2420_2610# a_5020_2610# 0.06655f
+C1674 a_2420_2610# a_4220_2610# 0.32335f
+C1675 a_1020_2610# vdd 0.67779f
+C1676 a_1820_590# a_14620_590# 0.09731f
+C1677 a_16620_2610# a_16220_2610# 0.51405f
+C1678 a_5620_2610# a_2420_2610# 0.06708f
+C1679 a_11626_255# a_6626_95# 0.0311f
+C1680 a_12220_590# a_11220_590# 0.04939f
+C1681 a_6020_2610# a_17445_4855# 0.03511f
+C1682 vdd a_1220_2610# 0.6779f
+C1683 a_15626_255# a_3020_590# 0.03406f
+C1684 a_9626_255# a_6020_590# 0.0332f
+C1685 a_12445_4695# a_12220_2610# 0.20474f
+C1686 a_3220_590# a_2420_590# 0.06743f
+C1687 a_12445_4695# a_12620_2610# 0.49579f
+C1688 a_2420_2610# a_4420_2610# 0.06707f
+C1689 a_1820_590# a_7220_590# 0.17564f
+C1690 a_3620_590# lo2 0.22006f
+C1691 a_2420_2610# a_3820_2610# 0.06709f
+C1692 a_3220_2610# vdd 1.00327f
+C1693 a_21768_6485# late 0.01478f
+C1694 a_5420_2610# a_7445_4855# 0.03321f
+C1695 a_16445_4695# a_6020_2610# 0.03296f
+C1696 a_20445_4695# a_3620_2610# 0.06217f
+C1697 a_5420_590# a_5020_590# 0.38674f
+C1698 a_11445_4855# a_12220_2610# 0.01674f
+C1699 a_1820_2610# a_4220_2610# 1.48032f
+C1700 a_1820_2610# a_5020_2610# 0.10495f
+C1701 a_6620_2610# a_4220_2610# 0.10939f
+C1702 a_6220_2610# a_4220_2610# 0.24643f
+C1703 a_5620_2610# a_1820_2610# 0.10545f
+C1704 a_11620_2610# a_11445_4855# 0.49525f
+C1705 a_2620_590# a_2620_2610# 0.02187f
+C1706 a_5620_2610# a_6220_2610# 0.06293f
+C1707 a_1020_2610# a_2420_2610# 0.73423f
+C1708 a_2020_2610# vdd 1.00394f
+C1709 a_19445_4855# a_3620_2610# 0.06109f
+C1710 a_18445_4695# a_3620_2610# 0.0611f
+C1711 vdd a_2620_2610# 1.00183f
+C1712 a_1820_2610# a_4420_2610# 0.10493f
+C1713 lo1 a_3020_590# 0.0842f
+C1714 a_2420_2610# a_1220_2610# 0.09973f
+C1715 late a_18014_6265# 0.01367f
+C1716 a_11626_255# a_11620_590# 0.48694f
+C1717 a_9220_590# a_2420_590# 0.10034f
+C1718 a_3820_2610# a_1820_2610# 0.10847f
+C1719 a_14220_590# a_6020_590# 0.28576f
+C1720 a_17620_590# a_6020_590# 0.14756f
+C1721 a_1420_2610# vdd 1.0038f
+C1722 a_3620_2610# a_17445_4855# 0.06336f
+C1723 a_3220_2610# a_2420_2610# 0.06734f
+C1724 a_15445_4855# a_6020_2610# 0.03295f
+C1725 a_620_2610# vdd 0.54463f
+C1726 a_1020_2610# a_1820_2610# 0.12047f
+C1727 a_7626_255# a_1820_590# 0.0611f
+C1728 a_11220_2610# a_11445_4855# 0.20459f
+C1729 a_1220_2610# a_1820_2610# 0.24741f
+C1730 a_10445_4695# a_11220_2610# 0.01663f
+C1731 a_4220_2610# a_5020_2610# 0.06786f
+C1732 a_2020_2610# a_2420_2610# 0.38749f
+C1733 a_16445_4695# a_3620_2610# 0.06217f
+C1734 a_15220_590# a_6020_590# 0.28576f
+C1735 a_2420_2610# a_2620_2610# 0.27681f
+C1736 a_5620_2610# a_4220_2610# 0.18199f
+C1737 a_5620_2610# a_5020_2610# 0.06233f
+C1738 a_4420_2610# a_5020_2610# 0.06233f
+C1739 a_4220_2610# a_4420_2610# 0.28091f
+C1740 a_3220_2610# a_1820_2610# 0.1999f
+C1741 a_6912_590# a_8308_590# 0.01146f
+C1742 a_820_2610# vdd 0.67529f
+C1743 a_10445_4695# a_10620_2610# 0.49579f
+C1744 a_620_2610# a_2420_2610# 0.18508f
+C1745 vdd dn 0.27083f
+C1746 a_3820_2610# a_4220_2610# 0.38716f
+C1747 lo2 a_4508_590# 0.04028f
+C1748 a_6912_590# a_13626_255# 1.04854f
+C1749 a_6020_2610# a_14445_4695# 0.03295f
+C1750 a_8308_590# a_3620_590# 0.02182f
+C1751 a_18445_4695# a_3020_2610# 0.03293f
+C1752 a_19445_4855# a_3020_2610# 0.05075f
+C1753 a_2020_2610# a_1820_2610# 0.40993f
+C1754 a_18014_6485# late 0.01173f
+C1755 a_1820_2610# a_2620_2610# 0.19995f
+C1756 a_6620_590# a_2420_590# 0.03583f
+C1757 a_9445_4855# a_10220_2610# 0.01674f
+C1758 a_6020_2610# a_13445_4855# 0.03295f
+C1759 a_10445_4695# a_10220_2610# 0.20474f
+C1760 a_2246_7334# a_18620_2610# 0.18351f
+C1761 a_13626_255# a_3620_590# 0.06463f
+C1762 a_1020_2610# a_4220_2610# 0.13524f
+C1763 a_1020_2610# a_5020_2610# 0.25042f
+C1764 a_3820_2610# a_4420_2610# 0.06233f
+C1765 a_15445_4855# a_3620_2610# 0.06109f
+C1766 a_6912_590# a_1820_590# 0.7547f
+C1767 a_1220_2610# a_4220_2610# 0.15983f
+C1768 a_1420_2610# a_1820_2610# 0.4258f
+C1769 a_20626_95# a_20445_4695# 0.01589f
+C1770 a_3020_2610# a_17445_4855# 0.03294f
+C1771 a_12445_4695# a_6020_2610# 0.03295f
+C1772 a_13308_4030# a_4820_2610# 0.03946f
+C1773 a_1020_2610# a_4420_2610# 0.07112f
+C1774 a_11620_590# a_11620_2610# 0.0135f
+C1775 a_1820_590# a_3620_590# 0.34848f
+C1776 lo0 a_2420_590# 0.11216f
+C1777 a_620_2610# a_1820_2610# 0.11307f
+C1778 a_2246_7334# a_1820_590# 0.01178f
+C1779 clr_b dn 0.51731f
+C1780 a_12445_4695# a_4820_2610# 0.0408f
+C1781 a_1220_2610# a_4420_2610# 0.16506f
+C1782 a_1020_2610# a_3820_2610# 0.28541f
+C1783 a_6020_2610# a_11445_4855# 0.03295f
+C1784 a_3020_2610# a_16445_4695# 0.03526f
+C1785 lo3 a_5420_590# 0.08433f
+C1786 a_6020_2610# a_9445_4855# 0.03295f
+C1787 a_6020_2610# a_10445_4695# 0.03295f
+C1788 a_3820_2610# a_1220_2610# 0.336f
+C1789 a_4820_2610# a_11445_4855# 0.0408f
+C1790 a_6520_5240# late 0.12215f
+C1791 a_9445_4855# a_4820_2610# 0.03959f
+C1792 a_6020_2610# a_8445_4695# 0.03295f
+C1793 lo2 a_1020_590# 0.31312f
+C1794 a_10445_4695# a_4820_2610# 0.0408f
+C1795 a_3620_2610# a_14445_4695# 0.0611f
+C1796 a_820_2610# a_1820_2610# 0.0952f
+C1797 a_1020_2610# a_1220_2610# 1.27851f
+C1798 vdd a_15626_255# 0.21311f
+C1799 a_3220_2610# a_3820_2610# 0.05755f
+C1800 a_9445_4855# a_9620_2610# 0.49525f
+C1801 a_9220_2610# a_9445_4855# 0.20459f
+C1802 a_20445_4695# vdd 0.29287f
+C1803 a_13445_4855# a_3620_2610# 0.06336f
+C1804 a_4820_2610# a_8445_4695# 0.03336f
+C1805 a_3620_2610# a_13308_4030# 0.03967f
+C1806 lo3 a_620_590# 0.79504f
+C1807 a_9220_2610# a_8445_4695# 0.01663f
+C1808 a_1020_2610# a_3220_2610# 0.06843f
+C1809 a_1820_590# a_11220_590# 0.18715f
+C1810 a_12445_4695# a_3620_2610# 0.06217f
+C1811 a_19445_4855# vdd 0.29749f
+C1812 a_18445_4695# vdd 0.29289f
+C1813 a_15445_4855# a_3020_2610# 0.03401f
+C1814 a_3220_2610# a_1220_2610# 0.27622f
+C1815 a_4420_590# a_3020_590# 0.0673f
+C1816 lo1 a_2620_590# 0.33065f
+C1817 a_3308_4030# hi1 0.03946f
+C1818 a_17220_590# a_6020_590# 0.3794f
+C1819 a_12626_95# a_3020_590# 0.03505f
+C1820 a_1820_590# a_9626_255# 0.06625f
+C1821 a_1020_2610# a_2020_2610# 0.07096f
+C1822 a_3620_2610# a_11445_4855# 0.06109f
+C1823 a_7445_4855# a_6020_2610# 0.03295f
+C1824 a_1020_2610# a_2620_2610# 0.06783f
+C1825 a_3620_2610# a_9445_4855# 0.06336f
+C1826 vdd a_17445_4855# 0.30509f
+C1827 vdd lo1 0.37659f
+C1828 a_10445_4695# a_3620_2610# 0.0611f
+C1829 a_21620_2610# a_21308_4030# 0.0131f
+C1830 a_2020_2610# a_1220_2610# 0.16203f
+C1831 a_8620_590# a_5420_590# 0.03454f
+C1832 a_1220_2610# a_2620_2610# 0.16201f
+C1833 a_8620_2610# a_8445_4695# 0.49332f
+C1834 a_7445_4855# a_4820_2610# 0.03335f
+C1835 a_3620_2610# a_8445_4695# 0.06217f
+C1836 a_6912_590# a_10626_95# 1.04863f
+C1837 a_2246_7334# a_9308_4030# 0.01146f
+C1838 a_1020_2610# a_1420_2610# 0.06994f
+C1839 a_3820_590# a_3220_590# 0.05752f
+C1840 a_16445_4695# vdd 0.29132f
+C1841 a_2828_5240# late 0.81696f
+C1842 a_1420_2610# a_1220_2610# 0.37945f
+C1843 a_18445_4695# a_2420_2610# 0.05201f
+C1844 a_3220_2610# a_2620_2610# 0.06233f
+C1845 a_1020_2610# a_620_2610# 0.12935f
+C1846 a_19626_255# a_3020_590# 0.05055f
+C1847 a_13220_590# a_2420_590# 0.10034f
+C1848 a_3620_590# a_10626_95# 0.06256f
+C1849 a_13626_255# a_14220_590# 0.01648f
+C1850 a_3020_2610# a_14445_4695# 0.03293f
+C1851 a_17220_2610# a_17445_4855# 0.20744f
+C1852 a_620_2610# a_1220_2610# 0.09987f
+C1853 a_3020_2610# a_13445_4855# 0.03294f
+C1854 a_2420_2610# a_17445_4855# 0.03996f
+C1855 a_6626_95# a_3020_590# 0.05367f
+C1856 a_2020_2610# a_2620_2610# 0.06233f
+C1857 a_1820_590# a_14220_590# 0.41367f
+C1858 a_1820_590# a_17620_590# 0.06338f
+C1859 a_12445_4695# a_3020_2610# 0.03526f
+C1860 a_17220_2610# a_16445_4695# 0.01663f
+C1861 a_1020_2610# a_820_2610# 0.6404f
+C1862 a_7445_4855# a_3620_2610# 0.06109f
+C1863 a_1420_2610# a_2020_2610# 0.06233f
+C1864 a_19220_590# a_19626_255# 0.22783f
+C1865 a_8220_2610# a_8445_4695# 0.20333f
+C1866 a_820_2610# a_1220_2610# 0.12552f
+C1867 a_16445_4695# a_2420_2610# 0.03313f
+C1868 late a_11684_5240# 0.04746f
+C1869 a_15445_4855# vdd 0.29567f
+C1870 a_620_2610# a_2020_2610# 0.07134f
+C1871 a_3020_2610# a_11445_4855# 0.03401f
+C1872 a_620_2610# a_2620_2610# 0.24997f
+C1873 a_15220_590# a_1820_590# 0.19149f
+C1874 a_3020_2610# a_9445_4855# 0.03294f
+C1875 a_17445_4855# a_1820_2610# 0.07056f
+C1876 a_3020_2610# a_10445_4695# 0.03293f
+C1877 a_11220_590# a_10626_95# 0.01648f
+C1878 a_2708_590# lo0 0.02182f
+C1879 a_1820_590# a_1020_590# 0.11279f
+C1880 a_3020_2610# a_8445_4695# 0.03526f
+C1881 late a_11484_5240# 0.0521f
+C1882 a_620_2610# a_1420_2610# 0.2949f
+C1883 a_11620_590# a_3020_590# 0.11134f
+C1884 a_16620_590# a_5420_590# 0.05005f
+C1885 a_9626_255# a_10626_95# 0.04889f
+C1886 a_16445_4695# a_1820_2610# 0.06876f
+C1887 a_2020_2610# a_820_2610# 0.16484f
+C1888 a_16620_590# a_16308_590# 0.0131f
+C1889 a_15445_4855# a_2420_2610# 0.03531f
+C1890 a_7445_4855# a_8220_2610# 0.01674f
+C1891 a_21220_590# a_6626_95# 0.03829f
+C1892 vdd a_14445_4695# 0.29132f
+C1893 a_1420_2610# a_820_2610# 0.33873f
+C1894 vdd a_13445_4855# 0.29567f
+C1895 a_11284_5240# late 0.04932f
+C1896 late a_11084_5240# 0.05797f
+C1897 a_620_2610# a_820_2610# 0.84076f
+C1898 a_3020_2610# a_7445_4855# 0.03401f
+C1899 hi3 a_5108_4030# 0.03962f
+C1900 a_8626_95# a_8620_590# 0.48651f
+C1901 a_5420_2610# a_6445_4695# 0.05196f
+C1902 a_12445_4695# vdd 0.29131f
+C1903 a_10884_5240# late 0.41173f
+C1904 a_15445_4855# a_1820_2610# 0.06855f
+C1905 a_20220_590# a_20308_590# 0.26951f
+C1906 a_6912_590# a_18220_590# 0.68874f
+C1907 a_20626_95# a_19626_255# 0.04889f
+C1908 vdd a_11445_4855# 0.36905f
+C1909 a_2420_2610# a_14445_4695# 0.0342f
+C1910 a_7445_4855# a_7620_2610# 0.49277f
+C1911 vdd a_9445_4855# 0.36106f
+C1912 vdd a_4420_590# 0.99834f
+C1913 a_19220_2610# a_18220_2610# 0.04939f
+C1914 vdd a_10445_4695# 0.36057f
+C1915 a_2420_2610# a_13445_4855# 0.03312f
+C1916 a_18220_590# a_3620_590# 0.28874f
+C1917 a_12626_95# vdd 0.21309f
+C1918 vdd a_8445_4695# 0.3591f
+C1919 a_20626_95# a_6626_95# 0.04713f
+C1920 a_7445_4855# a_7220_2610# 0.20318f
+C1921 a_10484_5240# late 0.64847f
+C1922 a_8220_590# a_4820_590# 0.10253f
+C1923 a_12445_4695# a_2420_2610# 0.03313f
+C1924 a_1820_2610# a_14445_4695# 0.07109f
+C1925 a_1220_590# lo2 0.26311f
+C1926 a_2420_2610# a_11445_4855# 0.03531f
+C1927 a_6220_590# a_3020_590# 0.1094f
+C1928 a_13445_4855# a_1820_2610# 0.06962f
+C1929 a_5420_590# a_9620_590# 0.03454f
+C1930 a_2420_2610# a_9445_4855# 0.03312f
+C1931 a_2420_2610# a_10445_4695# 0.0342f
+C1932 vdd a_19626_255# 0.21685f
+C1933 a_6912_590# a_19620_590# 0.1705f
+C1934 a_13308_4030# a_1820_2610# 0.02182f
+C1935 a_17220_590# a_1820_590# 0.19428f
+C1936 a_2420_2610# a_8445_4695# 0.03313f
+C1937 a_6020_2610# a_18220_2610# 0.44504f
+C1938 a_12445_4695# a_1820_2610# 0.06695f
+C1939 a_7445_4855# vdd 0.36589f
+C1940 a_19620_590# a_3620_590# 0.09658f
+C1941 vdd a_6626_95# 0.43605f
+C1942 a_4220_590# a_4820_590# 1.1584f
+C1943 a_1508_590# a_820_590# 0.03967f
+C1944 a_11445_4855# a_1820_2610# 0.06673f
+C1945 a_9445_4855# a_1820_2610# 0.0678f
+C1946 a_4220_590# a_5620_590# 0.18528f
+C1947 a_10445_4695# a_1820_2610# 0.06927f
+C1948 a_2020_590# a_2620_590# 0.06233f
+C1949 a_1820_2610# a_8445_4695# 0.06286f
+C1950 a_2020_590# vdd 1.00029f
+C1951 a_9356_5240# late 1.91712f
+C1952 a_3220_590# a_3020_590# 0.27712f
+C1953 a_12626_95# a_12620_590# 0.48662f
+C1954 a_7445_4855# a_2420_2610# 0.03531f
+C1955 a_13220_590# a_13220_2610# 0.02912f
+C1956 a_11620_590# vdd 0.42779f
+C1957 vdd a_18582_5385# 0.06226f
+C1958 a_9064_5240# late 0.09747f
+C1959 a_3620_2610# a_18220_2610# 0.35662f
+C1960 a_9220_590# a_9220_2610# 0.02912f
+C1961 late a_8864_5240# 0.30532f
+C1962 a_5020_590# a_2420_590# 0.06672f
+C1963 a_18220_590# a_17620_590# 0.03496f
+C1964 a_7445_4855# a_1820_2610# 0.06265f
+C1965 a_9220_590# a_3020_590# 0.10758f
+C1966 a_4220_2610# a_8445_4695# 0.03695f
+C1967 a_4420_590# a_4420_2610# 0.02187f
+C1968 a_1420_590# a_1020_590# 0.0703f
+C1969 a_8264_5240# late 0.04266f
+C1970 a_14620_590# a_14626_95# 0.48676f
+C1971 a_1820_590# a_1220_590# 0.24023f
+C1972 a_6445_4695# a_6020_2610# 0.03585f
+C1973 a_7664_5240# late 0.0692f
+C1974 a_8464_5240# late 0.28926f
+C1975 a_6445_4695# a_4820_2610# 0.04793f
+C1976 a_10308_590# a_6912_590# 0.01146f
+C1977 vdd a_14828_5385# 0.04385f
+C1978 a_3836_5240# vdd 0.58878f
+C1979 a_19445_4855# a_20445_4695# 0.05846f
+C1980 a_19220_2610# a_19308_4030# 0.26856f
+C1981 a_7445_4855# a_4220_2610# 0.03695f
+C1982 a_3020_2610# a_18220_2610# 0.07056f
+C1983 late a_7864_5240# 0.468f
+C1984 a_10308_590# a_3620_590# 0.02182f
+C1985 a_14620_590# a_5420_590# 0.05005f
+C1986 a_7264_5240# late 0.07015f
+C1987 a_19445_4855# a_18445_4695# 0.05494f
+C1988 a_6620_590# a_3020_590# 0.11101f
+C1989 a_7220_590# a_5420_590# 0.10105f
+C1990 a_7308_590# a_2420_590# 0.0398f
+C1991 vdd a_6220_590# 1.43829f
+C1992 a_1508_590# lo0 0.02187f
+C1993 a_6136_5240# late 0.34591f
+C1994 a_18445_4695# a_17445_4855# 0.05846f
+C1995 a_6445_4695# a_3620_2610# 0.06641f
+C1996 a_5844_5240# late 0.03135f
+C1997 vdd a_2220_5240# 0.7375f
+C1998 lo0 a_3020_590# 0.08176f
+C1999 vdd a_3228_5240# 0.73388f
+C2000 a_19308_4030# a_6020_2610# 0.03959f
+C2001 a_9732_7360# a_21220_2610# 0.23794f
+C2002 a_16626_95# a_6020_590# 0.03321f
+C2003 lo3 a_2420_590# 0.10964f
+C2004 a_5644_5240# late 0.0655f
+C2005 a_8220_590# a_6020_590# 0.28576f
+C2006 vdd a_820_590# 0.68001f
+C2007 a_3220_590# a_2620_590# 0.06219f
+C2008 a_16445_4695# a_17445_4855# 0.05494f
+C2009 late a_5044_5240# 0.03677f
+C2010 a_5244_5240# late 0.10104f
+C2011 a_9732_7360# lo 0.0584f
+C2012 vdd a_3220_590# 1.00019f
+C2013 a_4444_5240# late 0.06655f
+C2014 a_15445_4855# a_15626_255# 0.01589f
+C2015 a_2246_7334# a_21220_2610# 0.67671f
+C2016 vdd a_18220_2610# 1.32307f
+C2017 a_7626_255# a_5420_590# 0.03306f
+C2018 a_18308_4030# a_18620_2610# 0.0131f
+C2019 a_6912_590# lo 0.08651f
+C2020 a_18220_590# a_17220_590# 0.04904f
+C2021 a_4644_5240# late 0.10463f
+C2022 a_2246_7334# lo 0.03147f
+C2023 lo a_21620_7360# 0.75839f
+C2024 a_18014_5605# vdd 0.10809f
+C2025 a_6220_2610# a_6220_590# 0.02912f
+C2026 a_3561_5671# late 0.14381f
+C2027 a_3028_5240# late 0.07084f
+C2028 a_6912_590# a_14626_95# 1.04863f
+C2029 a_3280_6960# late 0.14063f
+C2030 a_6445_4695# a_3020_2610# 0.04824f
+C2031 a_17220_2610# a_18220_2610# 0.04939f
+C2032 a_4220_590# a_6020_590# 0.20951f
+C2033 a_2020_590# a_2020_2610# 0.02187f
+C2034 a_9220_590# vdd 1.31727f
+C2035 a_2420_2610# a_18220_2610# 0.08023f
+C2036 a_3068_5671# late 0.85479f
+C2037 a_3620_590# a_14626_95# 0.06256f
+C2038 a_8620_590# a_2420_590# 0.03552f
+C2039 a_3620_2610# hi0 0.04731f
+C2040 lo a_17934_8580# 0.08152f
+C2041 a_2272_6960# late 0.44756f
+C2042 a_15445_4855# a_16445_4695# 0.05846f
+C2043 a_13220_590# a_3020_590# 0.10758f
+C2044 a_6912_590# a_5420_590# 0.58303f
+C2045 a_6912_590# a_16308_590# 0.01146f
+C2046 a_3620_590# a_5420_590# 0.42282f
+C2047 a_18220_2610# a_1820_2610# 0.29356f
+C2048 a_6445_4695# a_7220_2610# 0.02214f
+C2049 a_3620_590# a_16308_590# 0.02182f
+C2050 a_1820_5240# late 0.31111f
+C2051 a_2246_7334# a_19620_2610# 0.18491f
+C2052 a_6912_590# a_17626_255# 1.04854f
+C2053 a_6620_590# vdd 0.42776f
+C2054 a_6445_4695# vdd 0.86449f
+C2055 a_4220_590# lo2 0.11297f
+C2056 a_3620_590# a_17626_255# 0.06463f
+C2057 a_3020_2610# hi0 0.0914f
+C2058 a_11220_590# a_5420_590# 0.10099f
+C2059 a_1220_590# a_1420_590# 0.38025f
+C2060 lo0 a_2620_590# 0.10603f
+C2061 a_7626_255# a_8626_95# 0.04889f
+C2062 ilo a_21620_590# 0.49902f
+C2063 a_16620_590# a_2420_590# 0.03552f
+C2064 vdd lo0 0.37726f
+C2065 a_9626_255# a_5420_590# 0.03306f
+C2066 a_15445_4855# a_14445_4695# 0.05494f
+C2067 a_6626_95# a_15626_255# 0.0311f
+C2068 a_19445_4855# a_19626_255# 0.01589f
+C2069 a_6445_4695# clr_b 0.01534f
+C2070 a_6445_4695# a_2420_2610# 0.05081f
+C2071 a_14220_590# a_14626_95# 0.21863f
+C2072 a_8308_590# a_8220_590# 0.26908f
+C2073 a_16220_590# a_6020_590# 0.28577f
+C2074 a_1820_590# a_16626_95# 0.06699f
+C2075 a_20308_590# a_6020_590# 0.04015f
+C2076 a_6912_590# a_8626_95# 1.04863f
+C2077 a_6620_2610# a_6620_590# 0.0135f
+C2078 a_15220_590# a_14626_95# 0.01648f
+C2079 a_6445_4695# a_1820_2610# 0.09702f
+C2080 a_6620_2610# a_6445_4695# 0.49544f
+C2081 a_14220_590# a_5420_590# 0.36555f
+C2082 a_6445_4695# a_6220_2610# 0.20337f
+C2083 a_5420_2610# a_17308_4030# 0.03946f
+C2084 a_1820_590# a_8220_590# 0.17546f
+C2085 a_5708_590# lo3 0.03946f
+C2086 a_3220_2610# a_3220_590# 0.02187f
+C2087 a_8626_95# a_3620_590# 0.06362f
+C2088 vdd hi0 0.70702f
+C2089 a_13445_4855# a_14445_4695# 0.05846f
+C2090 a_3820_590# lo3 0.06784f
+C2091 a_8308_590# a_4220_590# 0.03956f
+C2092 a_18445_4695# a_18582_5385# 0.02243f
+C2093 a_2020_590# lo1 0.18199f
+C2094 a_15220_590# a_5420_590# 0.36559f
+C2095 a_5108_4030# a_5420_2610# 0.0131f
+C2096 a_19308_4030# a_2420_2610# 0.0419f
+C2097 a_1020_590# a_5420_590# 0.04481f
+C2098 a_12445_4695# a_13445_4855# 0.05494f
+C2099 a_13220_590# vdd 1.31756f
+C2100 a_2420_590# a_9620_590# 0.0355f
+C2101 a_15620_590# a_15620_2610# 0.0135f
+C2102 a_17626_255# a_17620_590# 0.48726f
+C2103 ilo a_9732_7360# 0.01791f
+C2104 a_2420_2610# hi0 0.12188f
+C2105 a_1820_590# a_4220_590# 1.47362f
+C2106 a_6445_4695# a_4220_2610# 0.0451f
+C2107 a_6912_590# ilo 2.31259f
+C2108 a_1020_590# a_620_590# 0.12938f
+C2109 a_12445_4695# a_11445_4855# 0.05846f
+C2110 a_9732_7360# late 0.08733f
+C2111 a_6912_590# a_10620_590# 0.17019f
+C2112 a_820_2610# a_820_590# 0.01728f
+C2113 a_8626_95# a_9626_255# 0.04902f
+C2114 ilo a_21620_7360# 0.01042f
+C2115 a_12626_95# a_12445_4695# 0.01589f
+C2116 a_6912_590# late 0.07048f
+C2117 hi0 a_1820_2610# 0.14062f
+C2118 a_21220_590# a_21308_590# 0.26998f
+C2119 a_3620_590# a_10620_590# 0.09659f
+C2120 a_10445_4695# a_11445_4855# 0.05494f
+C2121 a_10445_4695# a_9445_4855# 0.05846f
+C2122 a_2246_7334# late 1.83859f
+C2123 a_9445_4855# a_8445_4695# 0.05494f
+C2124 a_3620_590# a_3308_590# 0.0131f
+C2125 ibl late 0.01823f
+C2126 a_5020_590# a_3020_590# 0.06722f
+C2127 a_13220_590# a_12620_590# 0.03485f
+C2128 a_11220_590# a_10620_590# 0.03496f
+C2129 a_17220_590# a_5420_590# 0.16998f
+C2130 a_7445_4855# a_8445_4695# 0.05846f
+C2131 a_12626_95# a_6626_95# 0.0452f
+C2132 a_5420_2610# a_15620_2610# 0.11844f
+C2133 a_1820_590# a_16220_590# 0.19131f
+C2134 a_1020_2610# hi0 0.12157f
+C2135 a_18445_4695# a_18220_2610# 0.20899f
+C2136 a_1220_2610# hi0 0.12432f
+C2137 lo1 a_820_590# 0.28024f
+C2138 a_6626_95# a_19626_255# 0.0311f
+C2139 a_14620_590# a_2420_590# 0.03583f
+C2140 a_17220_590# a_17626_255# 0.2213f
+C2141 a_3220_590# lo1 0.16547f
+C2142 a_18220_2610# a_17445_4855# 0.01674f
+C2143 clr_b a_8552_6760# 0.03969f
+C2144 a_3220_2610# hi0 0.3058f
+C2145 vdd a_6520_5240# 0.776f
+C2146 a_7220_590# a_2420_590# 0.31844f
+C2147 a_8308_4030# a_2246_7334# 0.01146f
+C2148 a_14828_5385# a_14445_4695# 0.02277f
+C2149 a_2020_2610# hi0 0.34085f
+C2150 hi0 a_2620_2610# 0.1233f
+C2151 a_16620_2610# a_16308_4030# 0.0131f
+C2152 a_7952_6760# clr_b 0.03969f
+C2153 a_13620_590# a_6020_590# 0.13993f
+C2154 lo3 a_3020_590# 0.69109f
+C2155 a_6520_5240# ibh 0.0152f
+C2156 a_1420_2610# hi0 0.12354f
+C2157 clr_b a_6520_5240# 0.20558f
+C2158 a_3620_2610# a_17308_4030# 0.03967f
+C2159 a_5332_6760# clr_b 0.03969f
+C2160 a_620_2610# hi0 0.36653f
+C2161 a_6912_590# a_18626_95# 1.04863f
+C2162 a_3620_590# a_18626_95# 0.06256f
+C2163 a_7626_255# a_2420_590# 0.03515f
+C2164 a_20220_590# a_6020_590# 0.54944f
+C2165 a_5620_590# a_4820_590# 0.06839f
+C2166 a_2828_5240# vdd 0.48609f
+C2167 a_820_2610# hi0 0.28542f
+C2168 vdd a_5020_590# 0.99805f
+C2169 a_4732_6760# clr_b 0.03969f
+C2170 a_1220_590# a_620_590# 0.09999f
+C2171 a_7620_590# a_7308_590# 0.0131f
+C2172 a_8620_590# a_3020_590# 0.1433f
+C2173 a_12308_4030# a_12620_2610# 0.0131f
+C2174 a_12308_4030# a_12220_2610# 0.26754f
+C2175 a_6445_4695# a_17445_4855# 0.04646f
+C2176 a_2828_5240# clr_b 0.19587f
+C2177 a_8620_590# a_8620_2610# 0.0135f
+C2178 vdd a_11684_5240# 0.55371f
+C2179 a_6912_590# a_2420_590# 0.53173f
+C2180 lo1 lo0 1.23322f
+C2181 a_6445_4695# a_16445_4695# 0.03335f
+C2182 a_3620_590# a_2420_590# 0.30252f
+C2183 a_6912_590# a_15308_590# 0.01146f
+C2184 a_3020_590# a_20620_590# 0.04658f
+C2185 vdd a_11484_5240# 0.54867f
+C2186 a_5420_2610# a_15308_4030# 0.03989f
+C2187 a_3620_590# a_15308_590# 0.02182f
+C2188 a_6220_590# a_6626_95# 0.21375f
+C2189 a_6020_2610# a_15620_2610# 0.11058f
+C2190 a_11308_4030# a_11620_2610# 0.0131f
+C2191 a_15445_4855# a_6445_4695# 0.04646f
+C2192 a_11620_590# a_11308_590# 0.0131f
+C2193 vdd a_11284_5240# 0.55938f
+C2194 vdd a_11084_5240# 0.58483f
+C2195 a_4508_4030# a_4820_2610# 0.0131f
+C2196 a_21768_5605# a_6626_95# 0.12195f
+C2197 a_10220_590# a_4820_590# 0.36058f
+C2198 a_11220_590# a_2420_590# 0.31992f
+C2199 a_16620_590# a_3020_590# 0.14609f
+C2200 a_14620_2610# a_14620_590# 0.0135f
+C2201 a_5108_590# a_5020_590# 0.26887f
+C2202 vdd a_10884_5240# 0.81286f
+C2203 lo3 a_2620_590# 0.06652f
+C2204 a_1508_4030# a_1820_2610# 0.0131f
+C2205 a_21220_590# a_20620_590# 0.03496f
+C2206 a_9626_255# a_2420_590# 0.03308f
+C2207 a_5020_590# a_5020_2610# 0.02187f
+C2208 a_6912_590# a_15620_590# 0.17026f
+C2209 lo3 vdd 0.39732f
+C2210 a_11308_4030# a_11220_2610# 0.26754f
+C2211 a_13620_590# a_13626_255# 0.48708f
+C2212 a_3620_2610# a_15620_2610# 0.05656f
+C2213 a_3620_590# a_15620_590# 0.09658f
+C2214 a_6445_4695# a_14445_4695# 0.03335f
+C2215 a_2020_590# a_820_590# 0.16519f
+C2216 a_10484_5240# vdd 0.53493f
+C2217 a_6445_4695# a_13445_4855# 0.04646f
+C2218 a_17220_2610# a_17308_4030# 0.26806f
+C2219 a_13620_590# a_1820_590# 0.06244f
+C2220 a_12308_4030# a_4820_2610# 0.04015f
+C2221 a_12445_4695# a_6445_4695# 0.03335f
+C2222 a_14220_590# a_2420_590# 0.10066f
+C2223 a_2420_590# a_17620_590# 0.04234f
+C2224 a_20626_95# a_20620_590# 0.49941f
+C2225 a_6445_4695# a_11445_4855# 0.04646f
+C2226 a_6445_4695# a_9445_4855# 0.04646f
+C2227 a_6445_4695# a_10445_4695# 0.03335f
+C2228 a_9620_2610# a_9620_590# 0.0135f
+C2229 a_8620_590# vdd 0.42777f
+C2230 a_2246_7334# a_14308_4030# 0.01146f
+C2231 a_17308_4030# a_1820_2610# 0.02182f
+C2232 a_6445_4695# a_8445_4695# 0.03346f
+C2233 a_15220_590# a_2420_590# 0.32133f
+C2234 a_18014_5605# a_18582_5385# 0.01825f
+C2235 a_1020_590# a_2420_590# 0.73433f
+C2236 a_6912_590# a_19308_590# 0.01146f
+C2237 a_3020_590# a_9620_590# 0.11103f
+C2238 a_3020_2610# a_15620_2610# 0.1409f
+C2239 a_15220_590# a_15308_590# 0.26923f
+C2240 a_9356_5240# vdd 0.54607f
+C2241 a_4820_590# a_6020_590# 0.19376f
+C2242 a_5108_4030# a_1820_2610# 0.02182f
+C2243 a_11308_4030# a_4820_2610# 0.04015f
+C2244 a_3620_590# a_19308_590# 0.02182f
+C2245 vdd a_20620_590# 0.43635f
+C2246 a_5620_590# a_6020_590# 0.42397f
+C2247 a_12220_590# a_4820_590# 0.36062f
+C2248 a_6912_590# a_11626_255# 1.04854f
+C2249 a_9064_5240# vdd 0.43543f
+C2250 a_6620_590# a_6626_95# 0.48711f
+C2251 a_6445_4695# a_7445_4855# 0.08981f
+C2252 lo3 a_5108_590# 0.03989f
+C2253 a_6445_4695# a_6626_95# 0.01589f
+C2254 vdd a_8864_5240# 0.51913f
+C2255 a_11626_255# a_3620_590# 0.06256f
+C2256 a_2246_7334# a_14220_2610# 0.66181f
+C2257 a_9356_5240# clr_b 0.01101f
+C2258 a_18582_5385# a_18582_5825# 0.10799f
+C2259 a_2246_7334# a_14620_2610# 0.18046f
+C2260 a_16626_95# a_5420_590# 0.04183f
+C2261 a_5708_590# a_3620_590# 0.02182f
+C2262 a_5108_4030# a_5020_2610# 0.26704f
+C2263 a_9064_5240# clr_b 0.20095f
+C2264 a_8264_5240# vdd 0.4265f
+C2265 a_16620_590# vdd 0.42781f
+C2266 a_2246_7334# a_5420_2610# 0.56772f
+C2267 a_12308_4030# a_3020_2610# 0.0398f
+C2268 a_3820_590# a_3620_590# 0.41072f
+C2269 a_1508_4030# a_1420_2610# 0.27733f
+C2270 clr_b a_8864_5240# 0.12414f
+C2271 a_5420_590# a_8220_590# 0.10105f
+C2272 a_15220_590# a_15620_590# 0.55155f
+C2273 hi1 hi3 0.13517f
+C2274 a_2020_590# lo0 0.32336f
+C2275 a_6445_4695# a_18582_5385# 0.01134f
+C2276 a_620_2610# a_1508_4030# 0.0398f
+C2277 a_2246_7334# a_13220_2610# 0.66181f
+C2278 a_3020_590# a_12308_590# 0.03988f
+C2279 a_21220_2610# a_21308_4030# 0.26964f
+C2280 a_1508_6760# dn 0.03987f
+C2281 a_2246_7334# a_13620_2610# 0.18046f
+C2282 lo2 a_4820_590# 0.09982f
+C2283 vdd a_15620_2610# 0.43035f
+C2284 a_7664_5240# vdd 0.63596f
+C2285 ilo vss 3.7145f
+C2286 lo3 vss 1.64639f
+C2287 lo2 vss 1.68915f
+C2288 lo1 vss 1.44866f
+C2289 lo0 vss 2.25311f
+C2290 hi3 vss 1.7115f
+C2291 hi2 vss 1.65338f
+C2292 hi1 vss 1.4176f
+C2293 hi0 vss 1.8135f
+C2294 clr_b vss 3.24818f
+C2295 late vss 4.52588f
+C2296 dn vss 1.14979f
+C2297 up vss 1.46948f
+C2298 ibl vss 6.36486f
+C2299 ihi vss 6.97708f
+C2300 ibh vss 6.79082f
+C2301 z vss 8.94653f
+C2302 lo vss 0.91808f
+C2303 hi vss 3.69193f
+C2304 vdd vss 0.2399p
+C2305 a_21308_590# vss 0.27446f
+C2306 a_20308_590# vss 0.27446f
+C2307 a_19308_590# vss 0.27446f
+C2308 a_18308_590# vss 0.27446f
+C2309 a_17308_590# vss 0.27446f
+C2310 a_16308_590# vss 0.27446f
+C2311 a_15308_590# vss 0.27446f
+C2312 a_14308_590# vss 0.27446f
+C2313 a_13308_590# vss 0.27446f
+C2314 a_12308_590# vss 0.27446f
+C2315 a_11308_590# vss 0.27446f
+C2316 a_10308_590# vss 0.27446f
+C2317 a_9308_590# vss 0.27446f
+C2318 a_8308_590# vss 0.27446f
+C2319 a_7308_590# vss 0.27446f
+C2320 a_6308_590# vss 0.27453f
+C2321 a_5708_590# vss 0.27453f
+C2322 a_5108_590# vss 0.27453f
+C2323 a_4508_590# vss 0.27453f
+C2324 a_3908_590# vss 0.27453f
+C2325 a_3308_590# vss 0.27453f
+C2326 a_2708_590# vss 0.27453f
+C2327 a_2108_590# vss 0.27453f
+C2328 a_1508_590# vss 0.27453f
+C2329 a_21620_590# vss 0.89846f
+C2330 a_20626_95# vss 1.12665f
+C2331 a_20620_590# vss 0.89365f
+C2332 a_19626_255# vss 1.08267f
+C2333 a_19620_590# vss 0.85673f
+C2334 a_18626_95# vss 1.12118f
+C2335 a_18620_590# vss 0.85383f
+C2336 a_17626_255# vss 1.05994f
+C2337 a_17620_590# vss 0.85f
+C2338 a_16626_95# vss 1.10932f
+C2339 a_16620_590# vss 0.84689f
+C2340 a_15626_255# vss 1.06071f
+C2341 a_15620_590# vss 0.84688f
+C2342 a_14626_95# vss 1.10472f
+C2343 a_14620_590# vss 0.84703f
+C2344 a_13626_255# vss 1.05667f
+C2345 a_13620_590# vss 0.84695f
+C2346 a_12626_95# vss 1.10606f
+C2347 a_12620_590# vss 0.84384f
+C2348 a_11626_255# vss 1.05745f
+C2349 a_11620_590# vss 0.84383f
+C2350 a_10626_95# vss 1.10147f
+C2351 a_10620_590# vss 0.84398f
+C2352 a_9626_255# vss 1.05342f
+C2353 a_9620_590# vss 0.8439f
+C2354 a_8626_95# vss 1.10282f
+C2355 a_8620_590# vss 0.84079f
+C2356 a_7626_255# vss 1.07649f
+C2357 a_7620_590# vss 0.84079f
+C2358 a_6620_590# vss 0.84488f
+C2359 a_21220_590# vss 1.13398f
+C2360 a_20220_590# vss 0.84123f
+C2361 a_19220_590# vss 0.83593f
+C2362 a_18220_590# vss 0.82407f
+C2363 a_6020_590# vss 2.42707f
+C2364 a_17220_590# vss 0.82265f
+C2365 a_16220_590# vss 0.82036f
+C2366 a_15220_590# vss 0.82036f
+C2367 a_14220_590# vss 0.8207f
+C2368 a_5420_590# vss 2.19493f
+C2369 a_13220_590# vss 0.81941f
+C2370 a_12220_590# vss 0.81712f
+C2371 a_11220_590# vss 0.81712f
+C2372 a_10220_590# vss 0.81747f
+C2373 a_4820_590# vss 2.00453f
+C2374 a_9220_590# vss 0.81617f
+C2375 a_3620_590# vss 3.83307f
+C2376 a_8220_590# vss 0.81389f
+C2377 a_3020_590# vss 2.63759f
+C2378 a_7220_590# vss 0.81389f
+C2379 a_2420_590# vss 2.4971f
+C2380 a_6220_590# vss 0.89031f
+C2381 a_1820_590# vss 2.22936f
+C2382 a_4220_590# vss 1.79432f
+C2383 a_5620_590# vss 0.64341f
+C2384 a_5020_590# vss 0.63818f
+C2385 a_4420_590# vss 0.63975f
+C2386 a_3820_590# vss 0.64558f
+C2387 a_1020_590# vss 1.18414f
+C2388 a_1220_590# vss 1.07758f
+C2389 a_3220_590# vss 0.63957f
+C2390 a_2620_590# vss 0.63413f
+C2391 a_2020_590# vss 0.63596f
+C2392 a_1420_590# vss 0.6661f
+C2393 a_620_590# vss 1.3378f
+C2394 a_820_590# vss 1.00008f
+C2395 a_21308_4030# vss 0.27446f
+C2396 a_20308_4030# vss 0.27446f
+C2397 a_19308_4030# vss 0.27446f
+C2398 a_18308_4030# vss 0.27446f
+C2399 a_17308_4030# vss 0.27446f
+C2400 a_16308_4030# vss 0.27446f
+C2401 a_15308_4030# vss 0.27446f
+C2402 a_14308_4030# vss 0.276f
+C2403 a_13308_4030# vss 0.276f
+C2404 a_12308_4030# vss 0.27446f
+C2405 a_11308_4030# vss 0.27446f
+C2406 a_10308_4030# vss 0.27446f
+C2407 a_9308_4030# vss 0.27446f
+C2408 a_8308_4030# vss 0.27446f
+C2409 a_7308_4030# vss 0.27446f
+C2410 a_6308_4030# vss 0.27453f
+C2411 a_5708_4030# vss 0.27453f
+C2412 a_5108_4030# vss 0.27453f
+C2413 a_4508_4030# vss 0.27453f
+C2414 a_3908_4030# vss 0.27453f
+C2415 a_3308_4030# vss 0.27453f
+C2416 a_2708_4030# vss 0.27453f
+C2417 a_2108_4030# vss 0.27453f
+C2418 a_1508_4030# vss 0.27453f
+C2419 a_21620_2610# vss 1.0863f
+C2420 a_21220_2610# vss 0.84095f
+C2421 a_20620_2610# vss 0.96898f
+C2422 a_20220_2610# vss 0.7145f
+C2423 a_19620_2610# vss 0.92735f
+C2424 a_19220_2610# vss 0.71008f
+C2425 a_18620_2610# vss 0.9218f
+C2426 a_18220_2610# vss 0.69825f
+C2427 a_6020_2610# vss 2.60685f
+C2428 a_17620_2610# vss 0.91864f
+C2429 a_17220_2610# vss 0.69898f
+C2430 a_16620_2610# vss 0.91507f
+C2431 a_16220_2610# vss 0.69638f
+C2432 a_15620_2610# vss 0.91538f
+C2433 a_15220_2610# vss 0.69744f
+C2434 a_14620_2610# vss 0.91403f
+C2435 a_14220_2610# vss 0.69539f
+C2436 a_5420_2610# vss 2.32933f
+C2437 a_13620_2610# vss 0.91481f
+C2438 a_13220_2610# vss 0.69479f
+C2439 a_12620_2610# vss 0.91339f
+C2440 a_12220_2610# vss 0.68896f
+C2441 a_11620_2610# vss 0.89804f
+C2442 a_11220_2610# vss 0.67452f
+C2443 a_10620_2610# vss 0.89713f
+C2444 a_10220_2610# vss 0.6778f
+C2445 a_4820_2610# vss 2.13965f
+C2446 a_9620_2610# vss 0.89667f
+C2447 a_9220_2610# vss 0.6754f
+C2448 a_3620_2610# vss 2.03474f
+C2449 a_8620_2610# vss 0.8938f
+C2450 a_8220_2610# vss 0.67225f
+C2451 a_3020_2610# vss 2.67353f
+C2452 a_7620_2610# vss 0.8934f
+C2453 a_7220_2610# vss 0.67266f
+C2454 a_2420_2610# vss 2.53541f
+C2455 a_6620_2610# vss 0.89931f
+C2456 a_6220_2610# vss 0.7458f
+C2457 a_1820_2610# vss 3.74463f
+C2458 a_4220_2610# vss 1.88926f
+C2459 a_5620_2610# vss 0.62104f
+C2460 a_5020_2610# vss 0.616f
+C2461 a_4420_2610# vss 0.61762f
+C2462 a_3820_2610# vss 0.62341f
+C2463 a_1020_2610# vss 1.19292f
+C2464 a_1220_2610# vss 1.09122f
+C2465 a_3220_2610# vss 0.62521f
+C2466 a_2620_2610# vss 0.62011f
+C2467 a_2020_2610# vss 0.62293f
+C2468 a_1420_2610# vss 0.67667f
+C2469 a_620_2610# vss 1.33453f
+C2470 a_820_2610# vss 0.99937f
+C2471 a_20445_4695# vss 1.30612f
+C2472 a_19445_4855# vss 1.32958f
+C2473 a_18445_4695# vss 1.22481f
+C2474 a_17445_4855# vss 1.26742f
+C2475 a_16445_4695# vss 1.24414f
+C2476 a_15445_4855# vss 1.2891f
+C2477 a_14445_4695# vss 1.20094f
+C2478 a_13445_4855# vss 1.31316f
+C2479 a_12445_4695# vss 1.25495f
+C2480 a_11445_4855# vss 1.13095f
+C2481 a_10445_4695# vss 1.08225f
+C2482 a_9445_4855# vss 1.11241f
+C2483 a_8445_4695# vss 1.06904f
+C2484 a_7445_4855# vss 1.13759f
+C2485 a_6626_95# vss 7.54867f
+C2486 a_18582_5385# vss 0.53216f
+C2487 a_14828_5385# vss 0.77195f
+C2488 a_21768_5605# vss 0.51735f
+C2489 a_18014_5605# vss 0.45992f
+C2490 a_18582_5825# vss 0.45939f
+C2491 a_6445_4695# vss 4.47819f
+C2492 a_14828_5825# vss 0.72234f
+C2493 a_21768_6045# vss 0.51736f
+C2494 a_18582_6265# vss 0.42729f
+C2495 a_14828_6265# vss 0.832f
+C2496 a_21768_6485# vss 0.65504f
+C2497 a_18014_6265# vss 0.66522f
+C2498 a_18014_6485# vss 0.55653f
+C2499 a_8552_6760# vss 0.27506f
+C2500 a_7952_6760# vss 0.27506f
+C2501 a_6520_5240# vss 0.88482f
+C2502 a_5332_6760# vss 0.27506f
+C2503 a_4732_6760# vss 0.27506f
+C2504 a_2828_5240# vss 0.70416f
+C2505 a_1908_6760# vss 0.27506f
+C2506 a_1508_6760# vss 0.27506f
+C2507 a_1108_6760# vss 0.27528f
+C2508 a_11684_5240# vss 1.79085f
+C2509 a_11484_5240# vss 2.34817f
+C2510 a_11284_5240# vss 2.98232f
+C2511 a_11084_5240# vss 1.51689f
+C2512 a_10884_5240# vss 1.88102f
+C2513 a_10484_5240# vss 0.63267f
+C2514 a_9356_5240# vss 1.6025f
+C2515 a_9064_5240# vss 0.86935f
+C2516 a_8864_5240# vss 0.98214f
+C2517 a_8264_5240# vss 0.92323f
+C2518 a_8464_5240# vss 1.02901f
+C2519 a_7664_5240# vss 0.67216f
+C2520 a_7864_5240# vss 0.91557f
+C2521 a_7264_5240# vss 0.63253f
+C2522 a_6136_5240# vss 1.55319f
+C2523 a_5844_5240# vss 0.81644f
+C2524 a_5644_5240# vss 0.96846f
+C2525 a_5044_5240# vss 0.9043f
+C2526 a_5244_5240# vss 1.02763f
+C2527 a_4444_5240# vss 0.65738f
+C2528 a_4644_5240# vss 1.0275f
+C2529 a_3280_6960# vss 1.95946f
+C2530 a_3028_5240# vss 0.89189f
+C2531 a_3561_5671# vss 2.22934f
+C2532 a_3068_5671# vss 3.71726f
+C2533 a_2272_6960# vss 1.05081f
+C2534 a_1820_5240# vss 1.68916f
+C2535 a_1420_5240# vss 0.71915f
+C2536 a_1020_5240# vss 0.7358f
+C2537 a_620_5240# vss 0.99193f
+C2538 a_820_5240# vss 0.75068f
+C2539 a_15416_7360# vss 0.80975f
+C2540 a_9732_7360# vss 3.32234f
+C2541 a_1154_7360# vss 0.70197f
+C2542 a_6912_590# vss 8.6292f
+C2543 a_2246_7334# vss 10.9819f
+C2544 a_21620_7360# vss 0.94518f
+C2545 a_17934_8580# vss 1.53214f
+C2546 a_16158_8580# vss 2.02403f
+C2547 a_14382_8580# vss 2.74067f
+C2548 a_13738_7360# vss 1.0764f
+C2549 a_6324_7360# vss 2.37476f
+C2550 a_3222_7360# vss 4.66722f
+C2551 a_120_8580# vss 4.81357f
+.ends
+

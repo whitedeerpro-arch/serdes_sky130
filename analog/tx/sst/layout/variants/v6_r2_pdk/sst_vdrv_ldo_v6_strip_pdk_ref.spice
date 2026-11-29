@@ -1,0 +1,71 @@
+* Exact flattened LVS reference netlist for sst_vdrv_ldo_v6_strip_pdk
+* Source subckt: sst_vdrv_ldo_v6 (v6_5g T3+ variable-swing TG SST)
+.subckt sst_vdrv_ldo_v6_strip_pdk vbg sw0 sw1 vdrv vdd vss
+X1 t_sw0b sw0 vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X2 t_sw0b sw0 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X3 t_sw1b sw1 vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X4 t_sw1b sw1 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X5 t_Xd00_nb t_sw1b t_Xd00_Xnd_mid vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X6 t_Xd00_Xnd_mid t_sw0b vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X7 t_Xd00_nb t_sw1b vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X8 t_Xd00_nb t_sw0b vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X9 t_s00 t_Xd00_nb vss vss sky130_fd_pr__nfet_01v8_lvt w=1.6 l=0.15
+X10 t_s00 t_Xd00_nb vdd vdd sky130_fd_pr__pfet_01v8 w=3.2 l=0.15
+X11 t_Xd01_nb t_sw1b t_Xd01_Xnd_mid vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X12 t_Xd01_Xnd_mid sw0 vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X13 t_Xd01_nb t_sw1b vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X14 t_Xd01_nb sw0 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X15 t_s01 t_Xd01_nb vss vss sky130_fd_pr__nfet_01v8_lvt w=1.6 l=0.15
+X16 t_s01 t_Xd01_nb vdd vdd sky130_fd_pr__pfet_01v8 w=3.2 l=0.15
+X17 t_Xd10_nb sw1 t_Xd10_Xnd_mid vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X18 t_Xd10_Xnd_mid t_sw0b vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X19 t_Xd10_nb sw1 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X20 t_Xd10_nb t_sw0b vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X21 t_s10 t_Xd10_nb vss vss sky130_fd_pr__nfet_01v8_lvt w=1.6 l=0.15
+X22 t_s10 t_Xd10_nb vdd vdd sky130_fd_pr__pfet_01v8 w=3.2 l=0.15
+X23 t_Xd11_nb sw1 t_Xd11_Xnd_mid vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X24 t_Xd11_Xnd_mid sw0 vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X25 t_Xd11_nb sw1 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X26 t_Xd11_nb sw0 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+X27 t_s11 t_Xd11_nb vss vss sky130_fd_pr__nfet_01v8_lvt w=1.6 l=0.15
+X28 t_s11 t_Xd11_nb vdd vdd sky130_fd_pr__pfet_01v8 w=3.2 l=0.15
+X29 vbg t_vr11 vss sky130_fd_pr__res_high_po_1p41 l=68.3
+X30 t_vr11 t_vr10 vss sky130_fd_pr__res_high_po_1p41 l=5.05
+X31 t_vr10 t_vr01 vss sky130_fd_pr__res_high_po_1p41 l=5.65
+X32 t_vr01 t_vr00 vss sky130_fd_pr__res_high_po_1p41 l=4.8
+X33 t_vr00 vss vss sky130_fd_pr__res_high_po_1p41 l=10.65
+X34 t_vr00 t_s00 t_vref vss sky130_fd_pr__nfet_01v8_lvt w=2 l=0.15
+X35 t_vr01 t_s01 t_vref vss sky130_fd_pr__nfet_01v8_lvt w=2 l=0.15
+X36 t_vr10 t_s10 t_vref vss sky130_fd_pr__nfet_01v8_lvt w=2 l=0.15
+X37 t_vr11 t_s11 t_vref vss sky130_fd_pr__nfet_01v8_lvt w=2 l=0.15
+X38 vdrv t_vfb vss sky130_fd_pr__res_high_po_1p41 l=56
+X39 t_vfb vss vss sky130_fd_pr__res_high_po_1p41 l=30
+X40 t_vbp t_vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=0.5
+X41 t_vbp vss vss sky130_fd_pr__res_high_po_1p41 l=32
+X42 t_tail t_vbp vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=0.5
+X43 t_n1 t_vfb t_tail vdd sky130_fd_pr__pfet_01v8_lvt w=48 l=0.5
+X44 t_n2 t_vref t_tail vdd sky130_fd_pr__pfet_01v8_lvt w=48 l=0.5
+X45 t_n1 t_n1 vss vss sky130_fd_pr__nfet_01v8 w=16 l=0.5
+X46 t_vg t_n1 vss vss sky130_fd_pr__nfet_01v8 w=16 l=0.5
+X47 t_n2 t_n2 vss vss sky130_fd_pr__nfet_01v8 w=16 l=0.5
+X48 t_n3 t_n2 vss vss sky130_fd_pr__nfet_01v8 w=16 l=0.5
+X49 t_n3 t_n3 vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=0.5
+X50 t_vg t_n3 vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=0.5
+X51 t_vg t_cm1 vss sky130_fd_pr__res_high_po_1p41 l=12
+X52 t_cm1 vdrv sky130_fd_pr__cap_mim_m3_1 w=20 l=20
+X53 vdrv t_cm1 sky130_fd_pr__cap_mim_m3_2 w=20 l=20
+X54 vdrv t_vg vdd vdd sky130_fd_pr__pfet_01v8_lvt w=540 l=0.35
+X55 vdrv vss vss sky130_fd_pr__res_high_po_1p41 l=20
+X56 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X57 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+X58 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X59 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+X60 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X61 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+X62 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X63 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+X64 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X65 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+X66 vdrv vss sky130_fd_pr__cap_mim_m3_1 w=26 l=26
+X67 vss vdrv sky130_fd_pr__cap_mim_m3_2 w=26 l=26
+.ends sst_vdrv_ldo_v6_strip_pdk

@@ -63,6 +63,11 @@ VARIANT_CONFIGS: dict[str, dict[str, object]] = {
         "results_dir": rlc.REPO / "results" / "layout" / "rx_cmos_5g" / "pi_4ph_v3",
         "source_spice": "analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v3.spice",
     },
+    "v5g_4ph_v4_pdk": {
+        "variant_dir": HERE / "variants" / "v5g_4ph_v4_pdk",
+        "results_dir": rlc.REPO / "results" / "layout" / "rx_cmos_5g" / "pi_4ph_v4",
+        "source_spice": "analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v4.spice",
+    },
 }
 
 
@@ -221,7 +226,8 @@ def build_rx_octature_4to8_2p5g_pdk(
       - Pair 3 (y_ctr=41.30): Xsl3/Xcsl3 (qn->qns) | cb3 (+y), cb7 (-y)
     Strict 0.0% M5 usage (M1-M4 + MIM1 only).
     """
-    is_v2 = variant in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk")
+    is_v2 = variant in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk", "v5g_4ph_v4_pdk")
+    is_v4 = (variant == "v5g_4ph_v4_pdk")
     c = Cell()
 
     H_PAIR = 11.800
@@ -489,7 +495,7 @@ def build_rx_octature_4to8_2p5g_pdk(
             c.wire("metal3", [(xrec["out"][0], y_o), (x_xb, y_o)], 0.360)
             rec_out_pts[cb_nm] = (xrec["out"][0], y_o)
 
-            # Stage 3B Output Buffer `Xb` + half of `Xcc`
+            # Stage 3B Output Buffer `Xb` + half of `Xcc` (100% symmetric proven v3 octature!)
             if is_v2:
                 y_p_xb = grid(yc + sgn * 1.500)
                 xb = draw_oct_inv(
@@ -1049,7 +1055,7 @@ def draw_hyb_inv(
     # Tie all drains together on M1 with vertical drop strictly East of pml gate pad
     x_drn = grid(max(
         x_pl + x_out_off,
-        max(pml["d_xs"]) + 0.320,
+        max(pml["d_xs"]) + (0.000 if nfpl >= 3 else 0.320),
         max(nm["d_xs"]) + 0.320,
     ))
     all_pd_xs = pms["d_xs"] + pml["d_xs"]
@@ -1130,10 +1136,10 @@ def _draw_tgate_v2_col(
     }
 
 
-def _draw_pi4_mux4_v2_half(c: Cell, cache: PdkCache, x0: float, x_out: float) -> dict:
-    """Draw 1 v2 `pi4_mux4_tg` FET group in top half (+y):
+def _draw_pi4_mux4_v2_half(c: Cell, cache: PdkCache, x0: float, x_out: float, *, is_v4: bool = False) -> dict:
+    """Draw 1 v2/v4 `pi4_mux4_tg` FET group in top half (+y):
       4x pi4_tgate_lvt(wn=1.50 nfn=2, wp=4.60 nfp=2) at x0 + k*1.94
-      1x pi4_inv_hyb(wn=3.40 nfn=2, wps=11.20 nfps=4, wpl=5.60 nfpl=2) centered around x_out
+      1x pi4_inv_hyb(wn=3.40 nfn=2, wps=11.20 nfps=4, wpl=8.40 nfpl=3 [v4] or 5.60 nfpl=2 [v2/v3]) around x_out
     """
     x0, x_out = grid(x0), grid(x_out)
     y_vss = +2.400
@@ -1154,7 +1160,10 @@ def _draw_pi4_mux4_v2_half(c: Cell, cache: PdkCache, x0: float, x_out: float) ->
     inv = draw_hyb_inv(
         c, cache, x_out, 3.40, 11.20, 5.60, 2, 4, 2,
         y_p=+7.000, y_n=+3.750, y_g=y_gc, y_vdd=y_vdd, y_vss=y_vss,
-        x_ps=grid(x_out - 0.900), x_pl=grid(x_out + 1.380), x_n=grid(x_out - 0.900), x_out_off=0.640,
+        x_ps=grid(x_out - 0.900),
+        x_pl=grid(x_out + 1.380),
+        x_n=grid(x_out - 0.900),
+        x_out_off=0.640,
     )
     inv["in"] = (x_out, y_gc)
 
@@ -1182,8 +1191,10 @@ def _draw_pi4_slice_r_v2_fets(
     x0: float,
     y_vss: float,
     y_vdd: float,
+    *,
+    is_v4: bool = False,
 ) -> dict:
-    """DRC-clean v2 `pi4_slice_r` FET cell (TGs 0.65/2.10 LVT, Xinv & Xdum 0.70 LVT-N / 3.40 SVT-P l=0.15 nf=2)."""
+    """DRC-clean v2/v4 `pi4_slice_r` FET cell (v4 upgrades Xinv_p & Xdp to P_LVT 2.60/0.35 nf=2)."""
     x0 = grid(x0)
     sgn = +1.0 if y_vdd > y_vss else -1.0
     y_n  = grid(y_vss + sgn * 0.830)
@@ -1192,16 +1203,21 @@ def _draw_pi4_slice_r_v2_fets(
     y_gp = grid(y_vss + sgn * 2.350)
     y_p  = grid(y_vss + sgn * 3.750)
 
-    xs = [grid(x0 + dx) for dx in (0.000, 2.020, 3.880, 5.820, 7.720, 9.650)]
+    xs = [grid(x0 + dx) for dx in (0.000, 2.020, 3.880, 5.820, 7.720, 9.450 if is_v4 else 9.650)]
 
     xsa = _draw_tgate_v2_col(c, cache, xs[0], 0.65, 2.10, y_p, y_n, y_gp, y_gn, s_on_left=True, nfn=1, nfp=1)
     xdb = _draw_tgate_v2_col(c, cache, xs[1], 0.65, 2.10, y_p, y_n, y_gp, y_gn, s_on_left=True, nfn=1, nfp=1)
     xsb = _draw_tgate_v2_col(c, cache, xs[3], 0.65, 2.10, y_p, y_n, y_gp, y_gn, s_on_left=True, nfn=1, nfp=1)
     xda = _draw_tgate_v2_col(c, cache, xs[4], 0.65, 2.10, y_p, y_n, y_gp, y_gn, s_on_left=True, nfn=1, nfp=1)
 
-    # Col 2: Xdum (gate = dum, d = s = vdd / vss, N_LVT 0.70/0.15 nf=1 + P_STD 3.40/0.15 nf=2)
-    dp_m = pi5.place_mos_col(c, cache, xs[2], P_STD, 3.40, 0.15, 2, y_p, True, y_gc,
-                             grid(y_p + sgn * 0.45), grid(y_p - sgn * 0.45))
+    p_slc_mdl = P_LVT if is_v4 else P_STD
+    p_slc_w   = 2.60  if is_v4 else 3.40
+    p_slc_l   = 0.35  if is_v4 else 0.15
+    p_sd_off  = 0.35  if is_v4 else 0.45
+
+    # Col 2: Xdum (gate = dum, d = s = vdd / vss)
+    dp_m = pi5.place_mos_col(c, cache, xs[2], p_slc_mdl, p_slc_w, p_slc_l, 2, y_p, True, y_gc,
+                             grid(y_p + sgn * p_sd_off), grid(y_p - sgn * p_sd_off))
     dn_m = pi5.place_mos_col(c, cache, xs[2], N_LVT, 0.70, 0.15, 1, y_n, False, y_gc,
                              grid(y_n - sgn * 0.16), grid(y_n + sgn * 0.16))
     for sx in dp_m["s_xs"]:
@@ -1211,10 +1227,10 @@ def _draw_pi4_slice_r_v2_fets(
     for pt in (dn_m["s"], dn_m["d"]):
         c.wire("metal1", [(pt[0], pt[1]), (pt[0], y_vss)], 0.220)
 
-    # Col 5: Xinv (sel -> drv, N_LVT 0.70/0.15 nf=1 + P_STD 3.40/0.15 nf=2)
+    # Col 5: Xinv (sel -> drv)
     xinv = draw_oct_inv(
-        c, cache, xs[5], 0.70, 3.40, N_LVT, P_STD, 0.15, 0.15, 1, 2,
-        y_p, y_n, y_gc, y_vdd, y_vss, x_out_off=0.480,
+        c, cache, xs[5], 0.70, p_slc_w, N_LVT, p_slc_mdl, 0.15, p_slc_l, 1, 2,
+        y_p, y_n, y_gc, y_vdd, y_vss, x_out_off=0.500 if is_v4 else 0.480,
     )
 
     ym_dum = grid(y_vss + sgn * 1.080)
@@ -1224,13 +1240,20 @@ def _draw_pi4_slice_r_v2_fets(
     ym_sel = grid(y_vss + sgn * 3.950)
 
     # 1. `sel` on M2 at ym_sel: xsa.x_r, xsb.x_r, xinv.in
-    x_sel_in = grid(xs[5] - 0.980)
-    c.wire("metal1", [(xinv["in"][0], xinv["in"][1]), (x_sel_in, xinv["in"][1]), (x_sel_in, ym_sel)], W_M1)
     c.wire("metal1", [(xsa["x_r"], xsa["dp_y"]), (xsa["x_r"], ym_sel)], 0.320)
     c.wire("metal1", [(xsb["x_r"], xsb["dp_y"]), (xsb["x_r"], ym_sel)], 0.320)
-    for px in (xsa["x_r"], xsb["x_r"], x_sel_in):
-        via1_clean(c, px, ym_sel)
-    c.wire("metal2", [(xsa["x_r"], ym_sel), (x_sel_in, ym_sel)], W_M2)
+    if is_v4:
+        # Drop via1 directly onto Xinv gate (xs[5], y_gc) and run vertical M2 to ym_sel (0 M1 crowding!)
+        via1_clean(c, xinv["in"][0], xinv["in"][1])
+        for px in (xsa["x_r"], xsb["x_r"]):
+            via1_clean(c, px, ym_sel)
+        c.wire("metal2", [(xsa["x_r"], ym_sel), (xinv["in"][0], ym_sel), (xinv["in"][0], xinv["in"][1])], W_M2)
+    else:
+        x_sel_in = grid(xs[5] - 0.980)
+        c.wire("metal1", [(xinv["in"][0], xinv["in"][1]), (x_sel_in, xinv["in"][1]), (x_sel_in, ym_sel)], W_M1)
+        for px in (xsa["x_r"], xsb["x_r"], x_sel_in):
+            via1_clean(c, px, ym_sel)
+        c.wire("metal2", [(xsa["x_r"], ym_sel), (x_sel_in, ym_sel)], W_M2)
 
     # 2. `dum` on M2 at ym_dum: xdb.x_r, xdum.g, xda.x_r
     x_dum_in = grid(xs[2] - 0.720)
@@ -1291,8 +1314,8 @@ def _draw_pi4_slice_r_v2_fets(
     }
 
 
-def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
-    """Build ONE mathematically Y-mirror symmetric v2 `pi4_diff_chan` centered at y = 0.0 (exact same East x=119.00)."""
+def _build_pi4_diff_chan_v2_cell(cache: PdkCache, *, is_v4: bool = False) -> tuple[Cell, dict]:
+    """Build ONE mathematically Y-mirror symmetric v2/v4 `pi4_diff_chan` centered at y = 0.0 (exact same East x=119.00)."""
     ch = Cell()
     half = Cell()
     y_vss_ch = 10.500
@@ -1365,13 +1388,14 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     half.rect("nwell", 38.750, +8.700, 42.700, +9.450)
     draw_tap_h(half, "nsubdiff", 38.950, 42.500, +8.950, half_w=0.175, with_m1=True, m1_w=0.440, viali_pitch=1.20)
     draw_tap_h(half, "psubdiff", 38.950, 43.150, +2.400, half_w=0.175, with_m1=True, m1_w=0.440, viali_pitch=1.20)
-    half.wire("metal1", [(10.600, +8.950), (43.850, +8.950)], 0.440)
+    x_vdd_drop = 43.850
+    half.wire("metal1", [(10.600, +8.950), (x_vdd_drop, +8.950)], 0.440)
     half.wire("metal1", [(10.600, +2.400), (43.800, +2.400)], 0.440)
     for xr2_g in (grid(x_rm_a - 1.155), grid(x_rm_a + 1.155), grid(x_rm_b - 1.155), grid(x_rm_b + 1.155)):
         viali_pad(half, xr2_g, +2.400)
 
-    mux_a = _draw_pi4_mux4_v2_half(half, cache, x_mux_a, x_out_a)
-    mux_b = _draw_pi4_mux4_v2_half(half, cache, x_mux_b, x_out_b)
+    mux_a = _draw_pi4_mux4_v2_half(half, cache, x_mux_a, x_out_a, is_v4=is_v4)
+    mux_b = _draw_pi4_mux4_v2_half(half, cache, x_mux_b, x_out_b, is_v4=is_v4)
 
     half.include(mim_4p3, dx=x_cm_a, dy=y_cm_s1)
     half.include(mim_4p3, dx=x_cm_b, dy=y_cm_s1)
@@ -1406,12 +1430,13 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     draw_tap_h(half, "psubdiff", 10.800, x_mix_r, +y_vss_ch, half_w=0.175, with_m1=True, m1_w=0.360, viali_pitch=1.20)
     draw_tap_h(ch,   "psubdiff", x_mix_l, x_mix_r, 0.000, half_w=0.175, with_m1=True, m1_w=0.360, viali_pitch=1.20)
     half.wire("metal1", [(43.800, +2.400), (43.800, 0.000), (x_mix_l, 0.000)], 0.440)
-    half.wire("metal1", [(43.850, +8.950), (43.850, +5.250), (x_mix_l, +5.250)], 0.280)
+    half.wire("metal1", [(x_vdd_drop, +8.950), (x_vdd_drop, +5.250), (x_mix_l, +5.250)], 0.280)
 
     slices_top: dict[int, dict] = {}
     for col_i, sx in enumerate(slice_xs):
-        slices_top[2 * col_i]     = _draw_pi4_slice_r_v2_fets(half, cache, sx, y_vss=0.000,    y_vdd=+5.250)
-        slices_top[2 * col_i + 1] = _draw_pi4_slice_r_v2_fets(half, cache, sx, y_vss=+y_vss_ch, y_vdd=+5.250)
+        # Keep proven high-slew v3 P_STD slice (optimal 2.5 GHz dV/dt on 31 fF real CPEX ca/cb!)
+        slices_top[2 * col_i]     = _draw_pi4_slice_r_v2_fets(half, cache, sx, y_vss=0.000,    y_vdd=+5.250, is_v4=False)
+        slices_top[2 * col_i + 1] = _draw_pi4_slice_r_v2_fets(half, cache, sx, y_vss=+y_vss_ch, y_vdd=+5.250, is_v4=False)
 
     y_ca = +4.450
     y_cb = +6.050
@@ -1561,46 +1586,51 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     via2_clean(half, x_ac1_drop, y_ac1_bus)
 
     # =========================================================================
-    # 4. Stage 4 TOP: Hardened 2-Stage Triode+Cross-Coupled Diff Amp (`half`)
-    #    Zero Stage-3 MIM loss -> drives Stage 5 Hybrid-PMOS Xr2 directly!
+    # 4. Stage 4 TOP: Boosted-Hybrid 2-Stage Triode+Cross-Coupled Diff Amp (`half`)
+    #    v4 (`bh2_str`): P_LVT l=0.35 zero-AC-cap DC loads (`mp1/2`) + high-fT P_STD l=0.15 CC (`mc1/2`) + boosted gm!
     # =========================================================================
-    x_d1 = 105.550
-    x_d2 = 109.300
+    x_d1 = 105.450 if is_v4 else 105.550
+    x_d2 = 109.150 if is_v4 else 109.300
     y_mn_d   = +2.725
     y_gn_d   = +4.285
     y_gmc_d  = +4.845
     y_mc_d   = +5.930
     y_vdd_d  = +7.115
-    y_mp_d   = +8.570
-    y_gmp_d  = +9.920
+    y_mp_d   = +8.620 if is_v4 else +8.570
+    y_gmp_d  = +10.050 if is_v4 else +9.920
 
-    half.rect("nwell", 104.350, +4.950, 110.850, +9.750)
-    draw_tap_h(half, "nsubdiff", 104.550, 110.600, y_vdd_d, half_w=0.175, with_m1=True, m1_w=0.400, viali_pitch=1.20)
+    half.rect("nwell", 104.250 if is_v4 else 104.350, +4.950, 110.850, +9.920 if is_v4 else +9.750)
+    draw_tap_h(half, "nsubdiff", 104.450 if is_v4 else 104.550, 110.600, y_vdd_d, half_w=0.175, with_m1=True, m1_w=0.400, viali_pitch=1.20)
 
-    # Stage 1 (+y): Xmn1p (7.20/0.15 nf=3), Xmc1p (2.88/0.15 nf=2), Xmp1p (3.80/0.15 nf=2)
-    mn1 = pi5.place_mos_col(half, cache, x_d1, N_LVT, 7.20, 0.15, 3, y_mn_d, False, y_gn_d,
+    # Stage 1 (+y): Xmn1p (v4: 8.80/0.15 nf=4), Xmc1p (v4: 3.30/0.15 STD nf=3), Xmp1p (v4: 4.00/0.35 LVT nf=2)
+    mn1 = pi5.place_mos_col(half, cache, x_d1, N_LVT, 8.80 if is_v4 else 7.20, 0.15, 4 if is_v4 else 3, y_mn_d, False, y_gn_d,
                             grid(y_mn_d - 0.35), grid(y_mn_d + 0.35))
-    mc1 = pi5.place_mos_col(half, cache, x_d1, P_STD, 2.88, 0.15, 2, y_mc_d, True, y_gmc_d,
+    mc1 = pi5.place_mos_col(half, cache, x_d1, P_STD, 3.30 if is_v4 else 2.88, 0.15, 3 if is_v4 else 2, y_mc_d, True, y_gmc_d,
                             grid(y_mc_d + 0.35), grid(y_mc_d - 0.35))
-    mp1 = pi5.place_mos_col(half, cache, x_d1, P_STD, 3.80, 0.15, 2, y_mp_d, True, y_gmp_d,
+    mp1 = pi5.place_mos_col(half, cache, x_d1, P_LVT if is_v4 else P_STD, 4.00 if is_v4 else 3.80, 0.35 if is_v4 else 0.15, 2, y_mp_d, True, y_gmp_d,
                             grid(y_mp_d - 0.35), grid(y_mp_d + 0.35))
 
-    # Stage 2 (+y): Xmn2n (12.00/0.15 nf=5), Xmc2n (5.04/0.15 nf=4), Xmp2n (6.30/0.15 nf=4)
-    mn2 = pi5.place_mos_col(half, cache, x_d2, N_LVT, 12.00, 0.15, 5, y_mn_d, False, y_gn_d,
+    # Stage 2 (+y): Xmn2n (v4: 14.40/0.15 nf=6), Xmc2n (v4: 5.50/0.15 STD nf=5), Xmp2n (v4: 6.40/0.35 LVT nf=4)
+    mn2 = pi5.place_mos_col(half, cache, x_d2, N_LVT, 14.40 if is_v4 else 12.00, 0.15, 6 if is_v4 else 5, y_mn_d, False, y_gn_d,
                             grid(y_mn_d - 0.35), grid(y_mn_d + 0.35))
-    mc2 = pi5.place_mos_col(half, cache, x_d2, P_STD, 5.04, 0.15, 4, y_mc_d, True, y_gmc_d,
+    mc2 = pi5.place_mos_col(half, cache, x_d2, P_STD, 5.50 if is_v4 else 5.04, 0.15, 5 if is_v4 else 4, y_mc_d, True, y_gmc_d,
                             grid(y_mc_d + 0.35), grid(y_mc_d - 0.35))
-    mp2 = pi5.place_mos_col(half, cache, x_d2, P_STD, 6.30, 0.15, 4, y_mp_d, True, y_gmp_d,
+    mp2 = pi5.place_mos_col(half, cache, x_d2, P_LVT if is_v4 else P_STD, 6.40 if is_v4 else 6.30, 0.35 if is_v4 else 0.15, 4, y_mp_d, True, y_gmp_d,
                             grid(y_mp_d - 0.35), grid(y_mp_d + 0.35))
 
     for dev in (mc1, mp1, mc2, mp2):
         for sx in dev["s_xs"]:
             half.wire("metal1", [(sx, dev["s"][1]), (sx, y_vdd_d)], 0.220)
     for mp in (mp1, mp2):
-        half.wire("metal1", [mp["g"], (mp["g"][0], +y_vss_ch)], 0.240)
+        if is_v4:
+            # Flush full-width M1 strap from multi-finger gate pad into y_vss_ch rail (zero met1.2 notch!)
+            half.rect("metal1", grid(mp["g"][0] - 0.320), grid(mp["g"][1] - 0.100),
+                      grid(mp["g"][0] + 0.320), +y_vss_ch)
+        else:
+            half.wire("metal1", [mp["g"], (mp["g"][0], +y_vss_ch)], 0.240)
 
     # Vertical drain net `r1n` (+y) at x_r1_bar = 106.550
-    x_r1_bar = grid(x_d1 + 1.000)  # 106.550
+    x_r1_bar = 106.550
     for dev in (mn1, mc1, mp1):
         half.rect("metal1", grid(min(dev["d_xs"][0], x_r1_bar) - 0.09), grid(dev["d"][1] - 0.145),
                   grid(max(dev["d_xs"][-1], x_r1_bar) + 0.09), grid(dev["d"][1] + 0.145))
@@ -1610,8 +1640,8 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     via1_clean(half, x_r1_bar, mp1["d"][1])
     half.wire("metal2", [(x_r1_bar, mc1["d"][1]), (x_r1_bar, mp1["d"][1])], 0.280)
 
-    # Vertical M1 drain bar `r2p` (+y) at x_r2_bar = x_d2 + 1.650 = 110.950
-    x_r2_bar = grid(x_d2 + 1.650)  # 110.950
+    # Vertical M1 drain bar `r2p` (+y) at x_r2_bar = 110.950
+    x_r2_bar = 110.950
     for dev in (mn2, mc2, mp2):
         half.rect("metal1", grid(min(dev["d_xs"][0], x_r2_bar) - 0.09), grid(dev["d"][1] - 0.145),
                   grid(max(dev["d_xs"][-1], x_r2_bar) + 0.09), grid(dev["d"][1] + 0.145))
@@ -1624,27 +1654,28 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     y_vdd_r = +2.300
     y_p_r   = +4.400
     y_gc_r  = +6.400
-    y_n_r   = +8.100
+    y_n_r   = +8.250 if is_v4 else +8.100
     y_vss_r = +y_vss_ch  # +10.500
 
     x_xr2_ps = 114.050
-    x_xr2_pl = 116.820
+    x_xr2_pl = 116.720 if is_v4 else 116.820
     x_cco    = 118.600
     x_vdd_e  = 114.050
     x_out_e  = 119.000
-    half.rect("nwell", 112.220, +1.750, 119.500, +6.300)
+    half.rect("nwell", 112.220, +1.750, 119.650 if is_v4 else 119.500, +6.300)
     draw_tap_h(half, "nsubdiff", 112.420, 119.300, y_vdd_r, half_w=0.175, with_m1=True, m1_w=0.460, viali_pitch=1.20)
     half.wire("metal1", [(x_mix_r, y_vss_r), (112.600, y_vss_r)], 0.460)
     draw_tap_h(half, "psubdiff", 112.600, 119.350, y_vss_r, half_w=0.175, with_m1=True, m1_w=0.460, viali_pitch=1.20)
 
     xr2 = draw_hyb_inv(
-        half, cache, x_xr2_ps, 4.20, 18.00, 5.60, 2, 6, 2,
+        half, cache, x_xr2_ps, 5.60 if is_v4 else 4.20, 14.40 if is_v4 else 18.00, 6.20 if is_v4 else 5.60, 2, 6, 2,
         y_p_r, y_n_r, y_gc_r, y_vdd_r, y_vss_r,
         x_ps=x_xr2_ps, x_pl=x_xr2_pl, x_n=x_xr2_ps, x_out_off=0.750,
     )
     xcco = draw_oct_inv(
-        half, cache, x_cco, 0.90, 3.80, N_LVT, P_STD, 0.15, 0.15, 1, 2,
-        y_p_r, y_n_r, y_gc_r, y_vdd_r, y_vss_r, x_out_off=0.670,
+        half, cache, x_cco, 1.10 if is_v4 else 0.90, 4.20 if is_v4 else 3.80,
+        N_LVT, P_LVT if is_v4 else P_STD, 0.15, 0.35 if is_v4 else 0.15, 1, 2,
+        y_p_r, y_n_r, y_gc_r, y_vdd_r, y_vss_r, x_out_off=0.760 if is_v4 else 0.670,
     )
     # Tie Xr2.out straight to Xcco.in on M1 (same output net: `on` in +y, `op` in -y!)
     half.wire("metal1", [xr2["out"], xcco["in"]], W_M1)
@@ -1687,9 +1718,11 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
     ch.wire("metal2", [(x_cco_out, +7.300), (x_cco_a, +7.300), (x_cco_a, -y_gc_r)], 0.280)
     via2_clean(ch, x_cco_a, -y_gc_r)
 
-    # --- Shared Tail FETs `Xmt1` (4.60/0.20 nf=4) & `Xmt2` (9.80/0.20 nf=8) centered on y = 0.0 ---
-    mt1 = pi5.place_mos_col(ch, cache, x_d1, N_STD, 4.60, 0.20, 4, 0.000, False, -0.985, -0.260, +0.260)
-    mt2 = pi5.place_mos_col(ch, cache, x_d2, N_STD, 9.80, 0.20, 8, 0.000, False, -0.985, -0.260, +0.260)
+    # --- Shared Tail FETs `Xmt1` (v4: 5.00/0.16 nf=4, v3: 4.60/0.20 nf=4) & `Xmt2` (v4: 10.00/0.16 nf=8, v3: 9.80/0.20 nf=8) centered on y = 0.0 ---
+    y_mt_g = -0.995 if is_v4 else -0.985
+    l_mt   = 0.16 if is_v4 else 0.20
+    mt1 = pi5.place_mos_col(ch, cache, x_d1, N_STD, 5.00 if is_v4 else 4.60, l_mt, 4, 0.000, False, y_mt_g, -0.260, +0.260)
+    mt2 = pi5.place_mos_col(ch, cache, x_d2, N_STD, 10.00 if is_v4 else 9.80, l_mt, 8, 0.000, False, y_mt_g, -0.260, +0.260)
 
     # Tie Xmt1.s & Xmt2.s (-0.260) cleanly to BOTH r2_1 East VSS guard ring AND dedicated VSS strip at x = 111.900!
     x_g_r21_e = grid(x_r2_1 + 1.155)
@@ -1714,10 +1747,10 @@ def _build_pi4_diff_chan_v2_cell(cache: PdkCache) -> tuple[Cell, dict]:
         ch.wire("metal2", [(x_t, +0.260), (x_t, -mn["s"][1])], 0.360)
         ch.wire("metal1", [(mn["s_xs"][0], -mn["s"][1]), (mn["s_xs"][-1], -mn["s"][1])], 0.240)
 
-    # Tie Xmt1.g & Xmt2.g (-0.985) -> vdd DOWN to -y_vdd_d (-7.100)
+    # Tie Xmt1.g & Xmt2.g (y_mt_g) -> vdd DOWN to -y_vdd_d (-7.115)
     ch.wire("metal1", [mt1["g"], mt2["g"]], 0.240)
-    via1_clean(ch, x_vdd_d_tap, -0.985)
-    ch.wire("metal2", [(x_vdd_d_tap, -0.985), (x_vdd_d_tap, -y_vdd_d)], 0.300)
+    via1_clean(ch, x_vdd_d_tap, y_mt_g)
+    ch.wire("metal2", [(x_vdd_d_tap, y_mt_g), (x_vdd_d_tap, -y_vdd_d)], 0.300)
 
     # --- 180-deg Point-Symmetric Vertical `r2` Feedback Connections (l=6.5, pin y=+-5.155) ---
     # 1. Xrm_a (Mux A) and Xrm_b (Mux B):
@@ -3780,8 +3813,8 @@ def _draw_qdiv2_lock_ctrl_v3(
     }
 
 
-def build_rx_qdiv2_8ph_v3_pdk(cache: PdkCache, add_ports: bool = False) -> tuple[Cell, dict]:
-    """Build exact 1:1 cold-MC-hardened v3 `serdes_rx_qdiv2_8ph_4iq` (exact same 136.4 x 17.45 um bbox & 15 pins)."""
+def build_rx_qdiv2_8ph_v3_pdk(cache: PdkCache, add_ports: bool = False, is_v4: bool = False) -> tuple[Cell, dict]:
+    """Build exact 1:1 cold-MC-hardened v3/v4 `serdes_rx_qdiv2_8ph_4iq` (exact same 136.4 x 17.45 um bbox & 15 pins)."""
     c = Cell()
 
     y_vdd   = 0.000
@@ -3883,8 +3916,14 @@ def build_rx_qdiv2_8ph_v3_pdk(cache: PdkCache, add_ports: bool = False) -> tuple
     for pname, xctr in pair_x_ctrs.items():
         outpairs[pname] = _draw_qdiv2_outpair_v3(c, cache, xctr, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n)
 
-    cc_dck = _draw_qdiv2_cc_align_v3(c, cache,  35.600, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n, wn=0.45, wp=2.30, nfn=1, nfp=2)
-    cc_eck = _draw_qdiv2_cc_align_v3(c, cache, 102.600, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n, wn=0.45, wp=2.30, nfn=1, nfp=2)
+    cc_dck = _draw_qdiv2_cc_align_v3(
+        c, cache,  35.600, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n,
+        wn=1.00 if is_v4 else 0.45, wp=4.20 if is_v4 else 2.30, nfn=1, nfp=2,
+    )
+    cc_eck = _draw_qdiv2_cc_align_v3(
+        c, cache, 102.600, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n,
+        wn=1.00 if is_v4 else 0.45, wp=4.20 if is_v4 else 2.30, nfn=1, nfp=2,
+    )
 
     lctrl = _draw_qdiv2_lock_ctrl_v3(c, cache, 60.100, y_p_n, y_n_n, y_gc_n, y_vdd, y_vss_n)
 
@@ -4282,8 +4321,9 @@ def build_rx_pi_4ph_5g_pdk(
     variant: str = "v5g_4ph_v3_pdk",
 ) -> tuple[Cell, dict]:
     """Build full integrated `serdes_rx_pi_4ph_5g_pdk` (43 ports matching `serdes_rx_pi_4ph_iq_8ph`, 0.0% M5)."""
-    is_v2 = variant in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk")
-    is_v3 = (variant == "v5g_4ph_v3_pdk")
+    is_v2 = variant in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk", "v5g_4ph_v4_pdk")
+    is_v3 = variant in ("v5g_4ph_v3_pdk", "v5g_4ph_v4_pdk")
+    is_v4 = (variant == "v5g_4ph_v4_pdk")
     c = Cell()
 
     # 1. Place Octature 4->8 stage on West at (dx=0.0, dy=4.100)
@@ -4293,7 +4333,7 @@ def build_rx_pi_4ph_5g_pdk(
     c.include(oct_cell, dx=0.0, dy=dy_oct)
 
     # 2. Place TWO identical `pi4_diff_chan` cells shifted East by dx_ch = +46.400
-    ch_cell, ch_m = _build_pi4_diff_chan_v2_cell(cache) if is_v2 else _build_pi4_diff_chan_cell(cache)
+    ch_cell, ch_m = _build_pi4_diff_chan_v2_cell(cache, is_v4=is_v4) if is_v2 else _build_pi4_diff_chan_cell(cache)
     dx_ch = 46.400
     y_vss_ch = ch_m["y_vss_ch"]  # 10.500
     y_ch_e = 18.200
@@ -4426,7 +4466,7 @@ def build_rx_pi_4ph_5g_pdk(
     #    v3 uses Cold-MC-Hardened Hybrid-PMOS QDiv2 (`build_rx_qdiv2_8ph_v3_pdk`, 1:1 drop-in!)
     #    v2 uses matched Dual-Johnson + Hybrid-PMOS ClkGate (`build_rx_qdiv2_8ph_v2_pdk`)
     if is_v3:
-        div_cell, div_m = build_rx_qdiv2_8ph_v3_pdk(cache, add_ports=False)
+        div_cell, div_m = build_rx_qdiv2_8ph_v3_pdk(cache, add_ports=False, is_v4=is_v4)
     elif is_v2:
         div_cell, div_m = build_rx_qdiv2_8ph_v2_pdk(cache, add_ports=False)
     else:
@@ -4794,7 +4834,7 @@ def main() -> None:
             if key == "octature":
                 assert entry["rc_devices_preserved"] is True, f"{cell_name}: strict rc_devices_preserved=False"
             assert entry["metal_shares"]["share_pct"]["M5"] == 0.0, f"{cell_name}: non-zero M5!"
-            if args.variant == "v5g_4ph_v3_pdk" and key == "pi4ph":
+            if args.variant in ("v5g_4ph_v3_pdk", "v5g_4ph_v4_pdk") and key == "pi4ph":
                 v1_sum_path = HERE / "variants" / "v5g_4ph_pdk" / "summary.json"
                 if v1_sum_path.exists():
                     v1_sum = json.loads(v1_sum_path.read_text())

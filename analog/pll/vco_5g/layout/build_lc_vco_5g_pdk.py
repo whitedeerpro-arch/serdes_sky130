@@ -994,18 +994,46 @@ def build_hierarchical_top(
             for dy in (-1.0, +1.0):
                 top.pad("via4", xa, grid(29.0 + dy), 1.18)
 
-    # 3. Tie inductor P+ guard ring cleanly on M3 -> active VSS_L/R (+-114.5, +22)
-    # Octagonal stepped guard ring has vertical 2 um M1 bar at x = +-116.0, y_local in [-96..-68] (y_world [+71..+99])
+    # 3. Tie inductor P+ guard ring cleanly to active VSS_L/R (+-114.5, +22):
+    #    - In `oct`, the stepped guard ring has vertical 2 um M1 bars at x = +-116.0, y_world in [+71..+99].
+    #      CRITICAL: `act0` has a horizontal M3 VDD rail at Y_TOP=+32.0 spanning x in [-118.9..+118.9] and
+    #      vertical M4 rails at VDD |x| in [116.9..119.1] and VSS |x| in [113.4..115.6]. Running the parent
+    #      guard tie on M3 at |x|=116.0 would short act0/vdd to act0/vss & ind0/sub!
+    #      Instead, hop M1->M2->M3->M4 at (xg, yg_tie) (with redundant via stack at yg_tie-1.20) and bridge
+    #      cleanly OVER act0's M3 VDD rail on a 0.44 um M4 track centered in the M4 alley at |x|=116.25
+    #      (|x| in [116.03..116.47], 0.43 um >= 0.30 um met4.2 clear of act0 M4 VDD @ 116.90!), turning
+    #      directly onto act0's M4 VSS rail at y=22.0.
     xg_abs = 116.0 if is_oct else 123.0
     yg_tie = 76.0 if is_oct else 38.0
     for sgn in (-1.0, +1.0):
         xg = sgn * xg_abs
         xv = sgn * 114.5
-        via1_clean(top, xg, yg_tie)
-        via2_clean(top, xg, yg_tie)
-        top.wire("metal3", [(xg, yg_tie), (xg, 22.0), (xv, 22.0)], 1.20)
-        via3_pad(top, xv, 22.0)
-        via3_pad(top, grid(xv + sgn * 0.70), 22.0)
+        if is_oct:
+            x_m4 = grid(sgn * 116.25)
+            for yv in (yg_tie, grid(yg_tie - 1.20)):
+                via1_clean(top, xg, yv)
+                via2_clean(top, xg, yv)
+                via3_pad(top, xg, yv)
+            top.wire("metal4", [(xg, yg_tie), (x_m4, yg_tie), (x_m4, 22.0), (xv, 22.0)], 0.44)
+            top.wire("metal4", [(xg, grid(yg_tie - 1.20)), (x_m4, grid(yg_tie - 1.20))], 0.44)
+        else:
+            via1_clean(top, xg, yg_tie)
+            via2_clean(top, xg, yg_tie)
+            top.wire("metal3", [(xg, yg_tie), (xg, 22.0), (xv, 22.0)], 1.20)
+            via3_pad(top, xv, 22.0)
+            via3_pad(top, grid(xv + sgn * 0.70), 22.0)
+
+    # 4. Parent-level port landing metal strictly inside act0's existing port bars so Magic hierarchical
+    #    extraction cleanly binds every top-level port node to its corresponding `act0/*` net without
+    #    altering the macro bbox or protruding past act0 metal.
+    if is_oct:
+        for _, (px, py) in meta["iq_ports"].items():
+            top.rect("metal4", grid(px - 0.28), grid(py - 0.28), grid(px + 0.28), grid(py + 0.28))
+        top.rect("metal4", -118.40, -0.40, -117.60, +0.40)  # vdd landing pad inside act0 M4 rail [-119.1..-116.9]
+        top.rect("metal4", -114.90, -0.40, -114.10, +0.40)  # vss landing pad inside act0 M4 rail [-115.6..-113.4]
+        top.rect("metal2", -111.15, grid(meta["vctrl_xy"][1] - 0.15), -110.85, grid(meta["vctrl_xy"][1] + 0.15))
+        for _, yb in meta["bits_y"].items():
+            top.rect("metal2", -111.15, grid(yb - 0.15), -110.85, grid(yb + 0.15))
 
     top.port("vp", "metal5", -16.0, 35.0)
     top.port("vn", "metal5", +16.0, 35.0)
@@ -1093,6 +1121,117 @@ def run_full_drc_and_gds(mag_path: Path, work: Path, *, export_gds: bool = False
         else:
             kl_info = {"status": f"rc={kp.returncode}", "total_items": -1}
     return total, rules, kl_info
+
+
+def run_hierarchical_extract_audit(mag_path: Path, work: Path) -> dict:
+    """Run Magic hierarchical `extract all; ext2spice lvs` on top macro and verify power/signal isolation."""
+    cell_name = mag_path.stem
+    tcl = work / f"ext_{cell_name}.tcl"
+    lvs_spice = work / f"{cell_name}_lvs.spice"
+    tcl.write_text(
+        "drc off\n"
+        f"cd {work}\n"
+        f"addpath {work}\n"
+        f"load {cell_name}\n"
+        "select top cell\n"
+        "extract all\n"
+        "ext2spice lvs\n"
+        f"ext2spice -o {lvs_spice.name}\n"
+        "quit -noprompt\n"
+    )
+    res = rlc.run_magic_bounded(tcl, work, timeout_s=240)
+    (work / f"ext_{cell_name}.log").write_text(res.log)
+    ext_path = work / f"{cell_name}.ext"
+    if not ext_path.exists() or not lvs_spice.exists():
+        return {"passed": False, "error": "missing .ext or _lvs.spice"}
+
+    # Build Union-Find over `.ext` merge statements (exact hierarchical equivalence classes)
+    parent: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            return
+        # Prefer canonical short/top port names as root
+        if rb in ("VSUBS", "vdd", "vss", "vp", "vn", "ip", "in", "qp", "qn", "vctrl", "b0", "b1", "b2", "b3"):
+            parent[ra] = rb
+        else:
+            parent[rb] = ra
+
+    for ln in ext_path.read_text().splitlines():
+        if ln.startswith("merge "):
+            toks = [t.strip('"') for t in ln.split()[1:3]]
+            if len(toks) == 2:
+                union(toks[0], toks[1])
+        elif ln.startswith("node ") or ln.startswith("port ") or ln.startswith("substrate "):
+            tok = ln.split()[1].strip('"')
+            find(tok)
+
+    key_nodes = [
+        "vdd", "vss", "act0/vdd", "act0/vss", "ind0/sub",
+        "ip", "act0/ip", "in", "act0/in", "qp", "act0/qp", "qn", "act0/qn",
+        "vctrl", "act0/vctrl", "b0", "act0/b0", "b1", "act0/b1", "b2", "act0/b2", "b3", "act0/b3",
+        "vp", "act0/vp", "vn", "act0/vn",
+    ]
+    roots = {k: find(k) for k in key_nodes}
+
+    # Parse extracted top subckt `Xact0` pin binding from `_lvs.spice`
+    act_ports_map: dict[str, str] = {}
+    sp_lines = lvs_spice.read_text().splitlines()
+    sub_ports: dict[str, list[str]] = {}
+    in_top = False
+    for raw in sp_lines:
+        s = raw.strip()
+        if not s or s.startswith("*"):
+            continue
+        low = s.lower()
+        if low.startswith(".subckt "):
+            toks = s.split()
+            sub_ports[toks[1]] = toks[2:]
+            in_top = (toks[1] == cell_name)
+        elif low.startswith(".ends"):
+            in_top = False
+        elif in_top and s.startswith("Xact0 "):
+            toks = s.split()
+            cname = toks[-1]
+            nets = toks[1:-1]
+            pnames = sub_ports.get(cname, [])
+            if len(pnames) == len(nets):
+                act_ports_map = dict(zip(pnames, nets))
+
+    checks = {
+        "vdd_connects_act0_vdd": roots["vdd"] == roots["act0/vdd"],
+        "vss_connects_act0_vss": roots["vss"] == roots["act0/vss"],
+        "vss_connects_ind0_sub": roots["vss"] == roots["ind0/sub"],
+        "vdd_distinct_from_vss": roots["vdd"] != roots["vss"],
+        "act0_vdd_distinct_from_act0_vss": roots["act0/vdd"] != roots["act0/vss"],
+        "act0_vdd_distinct_from_ind0_sub": roots["act0/vdd"] != roots["ind0/sub"],
+        "lvs_xact0_vdd_is_vdd": act_ports_map.get("vdd") == "vdd",
+        "lvs_xact0_vss_is_vss": act_ports_map.get("vss") == "vss",
+        "lvs_xact0_vdd_ne_vss": bool(act_ports_map.get("vdd") and act_ports_map.get("vdd") != act_ports_map.get("vss")),
+    }
+    signal_ports = ["ip", "in", "qp", "qn", "vctrl", "b0", "b1", "b2", "b3"]
+    for p in signal_ports:
+        checks[f"port_{p}_connects_act0"] = (roots[p] == roots[f"act0/{p}"])
+    distinct_ports = ["vdd", "vss", *signal_ports]
+    distinct_roots = {roots[p] for p in distinct_ports}
+    checks["all_11_non_tank_ports_mutually_distinct"] = (len(distinct_roots) == len(distinct_ports))
+    checks["tank_ports_connect_act0"] = (roots["vp"] == roots["act0/vp"] and roots["vn"] == roots["act0/vn"])
+    passed = all(checks.values())
+    return {
+        "passed": passed,
+        "roots": {k: roots[k] for k in ("vdd", "vss", "act0/vdd", "act0/vss", "ind0/sub")},
+        "lvs_xact0_ports": act_ports_map,
+        "checks": checks,
+        "lvs_spice": str(lvs_spice),
+    }
 
 
 def render_hierarchical_png(
@@ -1266,12 +1405,15 @@ def main() -> None:
             if any(k in ln for k in ("DRC_TOTAL", " | ", "LVS_", "Circuit 1", "Result:", "mismatch", "Property")):
                 print("       ", ln, flush=True)
 
-    print(f"[3/4] Assembling hierarchical `{top_name}` & running full-hierarchy Magic DRC{' + KLayout DRC' if is_oct else ''}...", flush=True)
+    print(f"[3/4] Assembling hierarchical `{top_name}` & running full-hierarchy Magic DRC{' + KLayout DRC' if is_oct else ''} + hierarchical extraction audit...", flush=True)
     top_mag, geom = build_hierarchical_top(work, active_mag, meta, variant=v)
     top_drc, top_rules, kl_info = run_full_drc_and_gds(top_mag, work, export_gds=is_oct)
-    print(f"      Top `{top_name}` full-hierarchy Magic DRC = {top_drc} | KLayout = {kl_info}", flush=True)
+    hier_audit = run_hierarchical_extract_audit(top_mag, work)
+    print(f"      Top `{top_name}` full-hierarchy Magic DRC = {top_drc} | KLayout = {kl_info} | HierExtAudit = {hier_audit['passed']} (roots={hier_audit.get('roots')})", flush=True)
     for r in top_rules[:15]:
         print("       ", r, flush=True)
+    if not hier_audit["passed"]:
+        print("      FAILED HIER CHECKS:", {k: val for k, val in hier_audit.get("checks", {}).items() if not val}, flush=True)
 
     top_h = round(geom["top_y_max"] - ab[1], 2)
     top_w = geom["top_w"]
@@ -1329,12 +1471,13 @@ def main() -> None:
             "drc_total": top_drc,
             "drc_rules": top_rules,
             "klayout_drc": kl_info,
+            "hierarchical_extract_audit": hier_audit,
         },
     }
     (work / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(f"Summary written to {work / 'summary.json'}", flush=True)
 
-    if args.install and drc_tot == 0 and lvs_ok and not lvs_prop_err and top_drc == 0:
+    if args.install and drc_tot == 0 and lvs_ok and not lvs_prop_err and top_drc == 0 and hier_audit["passed"]:
         variant_dir.mkdir(parents=True, exist_ok=True)
         for src, dst_name in [
             (active_mag, f"{active_name}.mag"),
@@ -1342,6 +1485,7 @@ def main() -> None:
             (active_png, f"{active_name}.png"),
             (top_mag, f"{top_name}.mag"),
             (work / f"{top_name}.gds", f"{top_name}.gds"),
+            (work / f"{top_name}_lvs.spice", f"{top_name}_lvs.spice"),
             (top_png, f"{top_name}.png"),
             (work / "summary.json", "summary.json"),
         ]:

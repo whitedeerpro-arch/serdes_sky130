@@ -1,4 +1,4 @@
-* LVS reference netlist for serdes_rx_cmos_top_5g_pdk (inductor_open=False, pi_dir=v5g_4ph_v3_pdk)
+* LVS reference netlist for serdes_rx_cmos_top_5g_pdk (inductor_open=False, pi_dir=v5g_4ph_v4_pdk)
 * Exact flattened LVS reference netlist for serdes_rx_term_pdk
 * Source subckt: serdes_rx_term_pdk (frozen analog/rx/cmos_rx/spice/*.spice)
 .subckt serdes_rx_term_pdk inp inn vcm vss
@@ -40,7 +40,7 @@ X20 t_cap1 t_eq1_b t_sp vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
 .ends serdes_rx_ctle_shunt_5g_dc
 
 * Exact flattened LVS reference netlist for serdes_rx_pi_4ph_5g_pdk
-* Source subckt: serdes_rx_pi_4ph_iq_8ph (analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v3.spice)
+* Source subckt: serdes_rx_pi_4ph_iq_8ph (analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v4.spice)
 .subckt serdes_rx_pi_4ph_5g_pdk ip qp in qn a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 f0 f1 f2 f3 f4 f5 f6 f7 rst_n dp dn ep en ckd0 ckd1 ckd2 ckd3 cke0 cke1 cke2 cke3 vdd vss
 X1 t_ab0 a0 vss vss sky130_fd_pr__nfet_01v8 w=0.45 l=0.18
 X2 t_ab0 a0 vdd vdd sky130_fd_pr__pfet_01v8 w=0.9 l=0.18
@@ -480,30 +480,30 @@ X435 t_Xch_d_Xrec_ac1p t_Xch_d_mixp sky130_fd_pr__cap_mim_m3_1 w=4.8 l=4.8
 X436 t_Xch_d_Xrec_ac1n t_Xch_d_mixn sky130_fd_pr__cap_mim_m3_1 w=4.8 l=4.8
 X437 t_Xch_d_Xrec_ac1p t_Xch_d_Xrec_r1n vss sky130_fd_pr__res_high_po_0p35 l=6.5
 X438 t_Xch_d_Xrec_ac1n t_Xch_d_Xrec_r1p vss sky130_fd_pr__res_high_po_0p35 l=6.5
-X439 t_Xch_d_Xrec_r1n t_Xch_d_Xrec_ac1p t_Xch_d_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=7.2 l=0.15
-X440 t_Xch_d_Xrec_r1p t_Xch_d_Xrec_ac1n t_Xch_d_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=7.2 l=0.15
-X441 t_Xch_d_Xrec_tail1 vdd vss vss sky130_fd_pr__nfet_01v8 w=4.6 l=0.2
-X442 t_Xch_d_Xrec_r1n vss vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X443 t_Xch_d_Xrec_r1p vss vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X444 t_Xch_d_Xrec_r1n t_Xch_d_Xrec_r1p vdd vdd sky130_fd_pr__pfet_01v8 w=2.88 l=0.15
-X445 t_Xch_d_Xrec_r1p t_Xch_d_Xrec_r1n vdd vdd sky130_fd_pr__pfet_01v8 w=2.88 l=0.15
-X446 t_Xch_d_Xrec_r2n t_Xch_d_Xrec_r1p t_Xch_d_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=12 l=0.15
-X447 t_Xch_d_Xrec_r2p t_Xch_d_Xrec_r1n t_Xch_d_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=12 l=0.15
-X448 t_Xch_d_Xrec_tail2 vdd vss vss sky130_fd_pr__nfet_01v8 w=9.8 l=0.2
-X449 t_Xch_d_Xrec_r2n vss vdd vdd sky130_fd_pr__pfet_01v8 w=6.3 l=0.15
-X450 t_Xch_d_Xrec_r2p vss vdd vdd sky130_fd_pr__pfet_01v8 w=6.3 l=0.15
-X451 t_Xch_d_Xrec_r2n t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=5.04 l=0.15
-X452 t_Xch_d_Xrec_r2p t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=5.04 l=0.15
-X453 dp t_Xch_d_Xrec_r2n vss vss sky130_fd_pr__nfet_01v8_lvt w=4.2 l=0.15
-X454 dp t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=0.15
-X455 dp t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8_lvt w=5.6 l=0.35
-X456 dn t_Xch_d_Xrec_r2p vss vss sky130_fd_pr__nfet_01v8_lvt w=4.2 l=0.15
-X457 dn t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=0.15
-X458 dn t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8_lvt w=5.6 l=0.35
-X459 dn dp vss vss sky130_fd_pr__nfet_01v8_lvt w=0.9 l=0.15
-X460 dn dp vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X461 dp dn vss vss sky130_fd_pr__nfet_01v8_lvt w=0.9 l=0.15
-X462 dp dn vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
+X439 t_Xch_d_Xrec_r1n t_Xch_d_Xrec_ac1p t_Xch_d_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=8.8 l=0.15
+X440 t_Xch_d_Xrec_r1p t_Xch_d_Xrec_ac1n t_Xch_d_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=8.8 l=0.15
+X441 t_Xch_d_Xrec_tail1 vdd vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.16
+X442 t_Xch_d_Xrec_r1n vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=0.35
+X443 t_Xch_d_Xrec_r1p vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=0.35
+X444 t_Xch_d_Xrec_r1n t_Xch_d_Xrec_r1p vdd vdd sky130_fd_pr__pfet_01v8 w=3.3 l=0.15
+X445 t_Xch_d_Xrec_r1p t_Xch_d_Xrec_r1n vdd vdd sky130_fd_pr__pfet_01v8 w=3.3 l=0.15
+X446 t_Xch_d_Xrec_r2n t_Xch_d_Xrec_r1p t_Xch_d_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=14.4 l=0.15
+X447 t_Xch_d_Xrec_r2p t_Xch_d_Xrec_r1n t_Xch_d_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=14.4 l=0.15
+X448 t_Xch_d_Xrec_tail2 vdd vss vss sky130_fd_pr__nfet_01v8 w=10 l=0.16
+X449 t_Xch_d_Xrec_r2n vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.4 l=0.35
+X450 t_Xch_d_Xrec_r2p vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.4 l=0.35
+X451 t_Xch_d_Xrec_r2n t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=5.5 l=0.15
+X452 t_Xch_d_Xrec_r2p t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=5.5 l=0.15
+X453 dp t_Xch_d_Xrec_r2n vss vss sky130_fd_pr__nfet_01v8_lvt w=5.6 l=0.15
+X454 dp t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=14.4 l=0.15
+X455 dp t_Xch_d_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.2 l=0.35
+X456 dn t_Xch_d_Xrec_r2p vss vss sky130_fd_pr__nfet_01v8_lvt w=5.6 l=0.15
+X457 dn t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=14.4 l=0.15
+X458 dn t_Xch_d_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.2 l=0.35
+X459 dn dp vss vss sky130_fd_pr__nfet_01v8_lvt w=1.1 l=0.15
+X460 dn dp vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
+X461 dp dn vss vss sky130_fd_pr__nfet_01v8_lvt w=1.1 l=0.15
+X462 dp dn vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
 X463 t_cb2 a0 t_Xch_e_Xmap_m vss sky130_fd_pr__nfet_01v8_lvt w=1.5 l=0.15
 X464 t_cb2 t_ab0 t_Xch_e_Xmap_m vdd sky130_fd_pr__pfet_01v8_lvt w=4.6 l=0.35
 X465 t_cb4 a2 t_Xch_e_Xmap_m vss sky130_fd_pr__nfet_01v8_lvt w=1.5 l=0.15
@@ -770,30 +770,30 @@ X725 t_Xch_e_Xrec_ac1p t_Xch_e_mixp sky130_fd_pr__cap_mim_m3_1 w=4.8 l=4.8
 X726 t_Xch_e_Xrec_ac1n t_Xch_e_mixn sky130_fd_pr__cap_mim_m3_1 w=4.8 l=4.8
 X727 t_Xch_e_Xrec_ac1p t_Xch_e_Xrec_r1n vss sky130_fd_pr__res_high_po_0p35 l=6.5
 X728 t_Xch_e_Xrec_ac1n t_Xch_e_Xrec_r1p vss sky130_fd_pr__res_high_po_0p35 l=6.5
-X729 t_Xch_e_Xrec_r1n t_Xch_e_Xrec_ac1p t_Xch_e_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=7.2 l=0.15
-X730 t_Xch_e_Xrec_r1p t_Xch_e_Xrec_ac1n t_Xch_e_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=7.2 l=0.15
-X731 t_Xch_e_Xrec_tail1 vdd vss vss sky130_fd_pr__nfet_01v8 w=4.6 l=0.2
-X732 t_Xch_e_Xrec_r1n vss vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X733 t_Xch_e_Xrec_r1p vss vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X734 t_Xch_e_Xrec_r1n t_Xch_e_Xrec_r1p vdd vdd sky130_fd_pr__pfet_01v8 w=2.88 l=0.15
-X735 t_Xch_e_Xrec_r1p t_Xch_e_Xrec_r1n vdd vdd sky130_fd_pr__pfet_01v8 w=2.88 l=0.15
-X736 t_Xch_e_Xrec_r2n t_Xch_e_Xrec_r1p t_Xch_e_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=12 l=0.15
-X737 t_Xch_e_Xrec_r2p t_Xch_e_Xrec_r1n t_Xch_e_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=12 l=0.15
-X738 t_Xch_e_Xrec_tail2 vdd vss vss sky130_fd_pr__nfet_01v8 w=9.8 l=0.2
-X739 t_Xch_e_Xrec_r2n vss vdd vdd sky130_fd_pr__pfet_01v8 w=6.3 l=0.15
-X740 t_Xch_e_Xrec_r2p vss vdd vdd sky130_fd_pr__pfet_01v8 w=6.3 l=0.15
-X741 t_Xch_e_Xrec_r2n t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=5.04 l=0.15
-X742 t_Xch_e_Xrec_r2p t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=5.04 l=0.15
-X743 ep t_Xch_e_Xrec_r2n vss vss sky130_fd_pr__nfet_01v8_lvt w=4.2 l=0.15
-X744 ep t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=0.15
-X745 ep t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8_lvt w=5.6 l=0.35
-X746 en t_Xch_e_Xrec_r2p vss vss sky130_fd_pr__nfet_01v8_lvt w=4.2 l=0.15
-X747 en t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=0.15
-X748 en t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8_lvt w=5.6 l=0.35
-X749 en ep vss vss sky130_fd_pr__nfet_01v8_lvt w=0.9 l=0.15
-X750 en ep vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
-X751 ep en vss vss sky130_fd_pr__nfet_01v8_lvt w=0.9 l=0.15
-X752 ep en vdd vdd sky130_fd_pr__pfet_01v8 w=3.8 l=0.15
+X729 t_Xch_e_Xrec_r1n t_Xch_e_Xrec_ac1p t_Xch_e_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=8.8 l=0.15
+X730 t_Xch_e_Xrec_r1p t_Xch_e_Xrec_ac1n t_Xch_e_Xrec_tail1 vss sky130_fd_pr__nfet_01v8_lvt w=8.8 l=0.15
+X731 t_Xch_e_Xrec_tail1 vdd vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.16
+X732 t_Xch_e_Xrec_r1n vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=0.35
+X733 t_Xch_e_Xrec_r1p vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=0.35
+X734 t_Xch_e_Xrec_r1n t_Xch_e_Xrec_r1p vdd vdd sky130_fd_pr__pfet_01v8 w=3.3 l=0.15
+X735 t_Xch_e_Xrec_r1p t_Xch_e_Xrec_r1n vdd vdd sky130_fd_pr__pfet_01v8 w=3.3 l=0.15
+X736 t_Xch_e_Xrec_r2n t_Xch_e_Xrec_r1p t_Xch_e_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=14.4 l=0.15
+X737 t_Xch_e_Xrec_r2p t_Xch_e_Xrec_r1n t_Xch_e_Xrec_tail2 vss sky130_fd_pr__nfet_01v8_lvt w=14.4 l=0.15
+X738 t_Xch_e_Xrec_tail2 vdd vss vss sky130_fd_pr__nfet_01v8 w=10 l=0.16
+X739 t_Xch_e_Xrec_r2n vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.4 l=0.35
+X740 t_Xch_e_Xrec_r2p vss vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.4 l=0.35
+X741 t_Xch_e_Xrec_r2n t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=5.5 l=0.15
+X742 t_Xch_e_Xrec_r2p t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=5.5 l=0.15
+X743 ep t_Xch_e_Xrec_r2n vss vss sky130_fd_pr__nfet_01v8_lvt w=5.6 l=0.15
+X744 ep t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8 w=14.4 l=0.15
+X745 ep t_Xch_e_Xrec_r2n vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.2 l=0.35
+X746 en t_Xch_e_Xrec_r2p vss vss sky130_fd_pr__nfet_01v8_lvt w=5.6 l=0.15
+X747 en t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8 w=14.4 l=0.15
+X748 en t_Xch_e_Xrec_r2p vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6.2 l=0.35
+X749 en ep vss vss sky130_fd_pr__nfet_01v8_lvt w=1.1 l=0.15
+X750 en ep vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
+X751 ep en vss vss sky130_fd_pr__nfet_01v8_lvt w=1.1 l=0.15
+X752 ep en vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
 X753 t_Xdiv_rst rst_n vss vss sky130_fd_pr__nfet_01v8_lvt w=2 l=0.15
 X754 t_Xdiv_rst rst_n vdd vdd sky130_fd_pr__pfet_01v8_lvt w=6 l=0.35
 X755 t_Xdiv_rst_n_lat t_Xdiv_rst vss vss sky130_fd_pr__nfet_01v8 w=0.65 l=0.35
@@ -848,14 +848,14 @@ X803 t_Xdiv_ep_ck t_Xdiv_ep_ckb vdd vdd sky130_fd_pr__pfet_01v8_lvt w=3.5 l=0.35
 X804 t_Xdiv_en_ck t_Xdiv_en_ckb vss vss sky130_fd_pr__nfet_01v8_lvt w=3.5 l=0.15
 X805 t_Xdiv_en_ck t_Xdiv_en_ckb vdd vdd sky130_fd_pr__pfet_01v8 w=14 l=0.15
 X806 t_Xdiv_en_ck t_Xdiv_en_ckb vdd vdd sky130_fd_pr__pfet_01v8_lvt w=3.5 l=0.35
-X807 t_Xdiv_dn_ck t_Xdiv_dp_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=0.45 l=0.15
-X808 t_Xdiv_dn_ck t_Xdiv_dp_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=2.3 l=0.35
-X809 t_Xdiv_dp_ck t_Xdiv_dn_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=0.45 l=0.15
-X810 t_Xdiv_dp_ck t_Xdiv_dn_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=2.3 l=0.35
-X811 t_Xdiv_en_ck t_Xdiv_ep_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=0.45 l=0.15
-X812 t_Xdiv_en_ck t_Xdiv_ep_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=2.3 l=0.35
-X813 t_Xdiv_ep_ck t_Xdiv_en_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=0.45 l=0.15
-X814 t_Xdiv_ep_ck t_Xdiv_en_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=2.3 l=0.35
+X807 t_Xdiv_dn_ck t_Xdiv_dp_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X808 t_Xdiv_dn_ck t_Xdiv_dp_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
+X809 t_Xdiv_dp_ck t_Xdiv_dn_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X810 t_Xdiv_dp_ck t_Xdiv_dn_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
+X811 t_Xdiv_en_ck t_Xdiv_ep_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X812 t_Xdiv_en_ck t_Xdiv_ep_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
+X813 t_Xdiv_ep_ck t_Xdiv_en_ck vss vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.15
+X814 t_Xdiv_ep_ck t_Xdiv_en_ck vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4.2 l=0.35
 X815 t_Xdiv_d3 t_Xdiv_dp_ck t_Xdiv_Xld0_int_p vss sky130_fd_pr__nfet_01v8_lvt w=2.9 l=0.15
 X816 t_Xdiv_d3 t_Xdiv_dn_ck t_Xdiv_Xld0_int_p vdd sky130_fd_pr__pfet_01v8 w=5.6 l=0.15
 X817 t_Xdiv_d3 t_Xdiv_dn_ck t_Xdiv_Xld0_int_p vdd sky130_fd_pr__pfet_01v8_lvt w=2.25 l=0.35

@@ -1,0 +1,2 @@
+set argv [list lvs {/home/host/Desktop/workspace/simple_serdes_fork1/analog/pll/sspd/layout/variants/sspd_5g_pdk/sspd_5g_pdk_lvs.spice sspd_5g_pdk} {/home/host/Desktop/workspace/simple_serdes_fork1/analog/pll/sspd/layout/variants/sspd_5g_pdk/sspd_5g_pdk_ref.spice sspd_5g_pdk} /home/host/.volare/sky130A/libs.tech/netgen/sky130A_setup.tcl /home/host/Desktop/workspace/simple_serdes_fork1/analog/pll/sspd/layout/variants/sspd_5g_pdk/sspd_5g_pdk_lvs.log]
+source /home/host/Desktop/workspace/simple_serdes_fork1/analog/pll/sspd/layout/variants/sspd_5g_pdk/_netgen_local.tcl

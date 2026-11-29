@@ -1,0 +1,664 @@
+{
+  "generated_at": "2026-11-28T07:03:00+08:00",
+  "scope": "SKY130A 1.8 V Dual-Rate 4/5 Gb/s Plan-C v2 SerDes — Upgraded 5-Macro PLL/SSPD Core, LC-VCO M4 Guard Fix + openEMS 3D EM Hardening, Low-ESR Decap v2 + True Distributed-RC PDN, and Dual-Plan Pareto VAR Full-Chip Signoff",
+  "status": "SIGNED_OFF",
+  "adopted_mainline_plan": "v2_roomy",
+  "builder": "verification/layout/build_chip_top_5g_pdk.py",
+  "ir_em_analyzer": "verification/layout/analyze_chip_5g_ir_em.py",
+  "renderer": "verification/layout/plot_chip_top_5g_pdk.py",
+  "chip_top_5g_v2_roomy": {
+    "cell": "serdes_5g_top_pdk",
+    "layout_plan": "v2_roomy",
+    "core_um": [
+      936.0,
+      684.0
+    ],
+    "core_area_mm2": 0.6402,
+    "aspect_ratio": 1.37,
+    "active_macro_count": 14,
+    "active_macro_density_pct": 68.4,
+    "decap_version": "v2_20261127",
+    "decap_tiles_total": 139,
+    "decap_tiles_breakdown": {
+      "direct_1v8": 54,
+      "damped_1v8": 73,
+      "hv33_direct": 4,
+      "hv33_damped_16p5ohm": 8
+    },
+    "decap_top_cap_pf": 163.91,
+    "decap_area_pct": 9.4,
+    "em_hardening": {
+      "west_m5_vss_slit_y_um": [
+        480.0,
+        530.0
+      ],
+      "west_m5_vss_slit_width_um": 50.0,
+      "vco_vss_east_bridge_y_um": [
+        532.0,
+        552.0
+      ],
+      "coil_north_keepout_um": 61.0,
+      "coil_south_keepout_um": 72.3,
+      "closed_m5_loops_around_inductor": 0,
+      "guard_moat_decap_vss_ties": 0
+    },
+    "routed_metrics": {
+      "rx_data_33b": {
+        "nets": 33,
+        "crossings": 0,
+        "max_dx_um": 0.23,
+        "total_wl_um": 937.3,
+        "layer_mode": "2L_M4_straight_0via"
+      },
+      "tx_data_17b": {
+        "nets": 17,
+        "total_wl_um": 1658.7,
+        "avg_wl_um": 97.6
+      },
+      "clk_2p5g_vco_to_host": {
+        "nets": 4,
+        "total_wl_um": 444.6,
+        "avg_hop_um": 111.1
+      },
+      "clk_2p5g_host_to_rx": {
+        "nets": 4,
+        "total_wl_um": 1463.7,
+        "avg_hop_um": 365.9
+      },
+      "clk_1p25g_qdiv_to_tx": {
+        "nets": 4,
+        "total_wl_um": 289.4,
+        "avg_hop_um": 72.3
+      },
+      "pll_loop": {
+        "cp_to_lf_vctrl_cp_um": 40.8,
+        "lf_to_vco_vctrl_um": 94.1,
+        "div_to_pfd_fb250_um": 212.9
+      },
+      "rx_pi_ctrl_24b": {
+        "nets": 24,
+        "total_wl_um": 11435.2,
+        "avg_wl_um": 476.5
+      }
+    },
+    "top_python_audit": {
+      "signals_checked": 120,
+      "opens": 0,
+      "shorts": 0,
+      "power_domains_distinct": 8,
+      "macro_pwr_ties": "30/30",
+      "decap_banks_tied": "8/8",
+      "top_spacing_viols": 0
+    },
+    "magic_signoff": {
+      "drc_full_total": 0,
+      "drc_rules": 0,
+      "mag_sha256": "6c8e6583b93b6e09b98c96a42bfc926622201bf3fa074116b737060ec096e2ea",
+      "lvs_spice_sha256": "c637c25533dd0f2b7510e2f87083006639fe30e8c8d6954f0c4cfdb260b461f8",
+      "ext2spice_ok": true,
+      "hier_audit_ok": true,
+      "vco_guard_ring_unshorted_ok": true,
+      "vco_act0_vdd": "vdd",
+      "vco_act0_vss": "vss",
+      "must_connect": "65/65",
+      "must_differ": "50/50",
+      "gds_bytes": 61726172,
+      "gds_sha256": "bb2657bd73e3bffd5e72d30981fae403262263604a6c12bca39dda5a91f14972"
+    },
+    "ir_em_5g_fvm": {
+      "summary": "results/layout/chip_top_5g_20261128/ir_em_v2_roomy/summary.json",
+      "before_rx_fix_summary": "results/layout/chip_top_5g_20261128/ir_em_v2_roomy_before_rx_fix/summary.json",
+      "all_8_domains_ir_pass": true,
+      "all_8_domains_em_pass": true,
+      "vss_pads_distributed": 4,
+      "chip_i_tt_ma": 84.93,
+      "chip_i_peak_ma": 113.05,
+      "chip_p_tt_mw": 165.46,
+      "chip_p_peak_mw": 236.35,
+      "vdd_hv33_peak_tot_mv": 27.24,
+      "vdd_bias_peak_tot_mv": 10.12,
+      "vdd_q_peak_tot_mv": 23.95,
+      "vdd_a_peak_tot_mv": 29.46,
+      "vdd_d_peak_tot_mv": 27.85,
+      "vdd_tx_peak_tot_mv": 26.79,
+      "vdd_rx_peak_tot_mv": 33.52,
+      "vdd_rx_metal_em_pct": 72.8,
+      "vdd_rx_via_em_pct": 80.0,
+      "vss_4pad_peak_bounce_mv": 14.86,
+      "worst_metal_em_pct": 89.3,
+      "worst_via_em_pct": 80.0
+    }
+  },
+  "chip_top_5g_v2_compact_var": {
+    "cell": "serdes_5g_top_pdk",
+    "layout_plan": "v2_compact",
+    "core_um": [
+      936.0,
+      650.0
+    ],
+    "core_area_mm2": 0.6084,
+    "aspect_ratio": 1.44,
+    "active_macro_count": 14,
+    "active_macro_density_pct": 71.9,
+    "decap_version": "v2_20261127",
+    "decap_tiles_total": 127,
+    "decap_tiles_breakdown": {
+      "direct_1v8": 50,
+      "damped_1v8": 65,
+      "hv33_direct": 4,
+      "hv33_damped_16p5ohm": 8
+    },
+    "decap_top_cap_pf": 149.66,
+    "decap_area_pct": 9.1,
+    "em_hardening": {
+      "west_m5_vss_slit_y_um": [
+        464.0,
+        514.0
+      ],
+      "west_m5_vss_slit_width_um": 50.0,
+      "vco_vss_east_bridge_y_um": [
+        502.0,
+        520.0
+      ],
+      "coil_north_keepout_um": 45.0,
+      "coil_south_keepout_um": 60.3,
+      "closed_m5_loops_around_inductor": 0,
+      "guard_moat_decap_vss_ties": 0
+    },
+    "routed_metrics": {
+      "rx_data_33b": {
+        "nets": 33,
+        "crossings": 0,
+        "max_dx_um": 0.23,
+        "total_wl_um": 937.3,
+        "layer_mode": "2L_M4_straight_0via"
+      },
+      "tx_data_17b": {
+        "nets": 17,
+        "total_wl_um": 1658.7,
+        "avg_wl_um": 97.6
+      },
+      "clk_2p5g_vco_to_host": {
+        "nets": 4,
+        "total_wl_um": 398.2,
+        "avg_hop_um": 99.5
+      },
+      "clk_2p5g_host_to_rx": {
+        "nets": 4,
+        "total_wl_um": 1463.7,
+        "avg_hop_um": 365.9
+      },
+      "clk_1p25g_qdiv_to_tx": {
+        "nets": 4,
+        "total_wl_um": 289.4,
+        "avg_hop_um": 72.3
+      },
+      "pll_loop": {
+        "cp_to_lf_vctrl_cp_um": 32.8,
+        "lf_to_vco_vctrl_um": 82.1,
+        "div_to_pfd_fb250_um": 212.9
+      },
+      "rx_pi_ctrl_24b": {
+        "nets": 24,
+        "total_wl_um": 11435.2,
+        "avg_wl_um": 476.5
+      }
+    },
+    "top_python_audit": {
+      "signals_checked": 120,
+      "opens": 0,
+      "shorts": 0,
+      "power_domains_distinct": 8,
+      "macro_pwr_ties": "30/30",
+      "decap_banks_tied": "8/8",
+      "top_spacing_viols": 0
+    },
+    "magic_signoff": {
+      "drc_full_total": 0,
+      "drc_rules": 0,
+      "mag_sha256": "5c21fc4f1da83fc2f4f268304321b02067d99a38d89099cdef943370e789edd7",
+      "lvs_spice_sha256": "fa4f4d547433c216835cd1183ae3333cfba78150ac771fd339bd33c57fb575cd",
+      "ext2spice_ok": true,
+      "hier_audit_ok": true,
+      "vco_guard_ring_unshorted_ok": true,
+      "vco_act0_vdd": "vdd",
+      "vco_act0_vss": "vss",
+      "must_connect": "65/65",
+      "must_differ": "50/50"
+    },
+    "ir_em_5g_fvm": {
+      "summary": "results/layout/chip_top_5g_20261128/ir_em_v2_compact/summary.json",
+      "all_8_domains_ir_pass": true,
+      "all_8_domains_em_pass": true,
+      "vss_pads_distributed": 4,
+      "chip_i_tt_ma": 68.75,
+      "chip_i_peak_ma": 89.86,
+      "chip_p_tt_mw": 136.34,
+      "chip_p_peak_mw": 191.13,
+      "vdd_hv33_peak_tot_mv": 27.33,
+      "vdd_bias_peak_tot_mv": 10.05,
+      "vdd_q_peak_tot_mv": 23.45,
+      "vdd_a_peak_tot_mv": 27.97,
+      "vdd_d_peak_tot_mv": 26.62,
+      "vdd_tx_peak_tot_mv": 26.66,
+      "vdd_rx_peak_tot_mv": 25.1,
+      "vss_4pad_peak_bounce_mv": 14.73,
+      "worst_metal_em_pct": 89.3,
+      "worst_via_em_pct": 75.3
+    }
+  },
+  "var_pareto_comparison": {
+    "v1_plan_c_baseline": {
+      "core_um": [
+        936.0,
+        650.0
+      ],
+      "area_mm2": 0.6084,
+      "macros": 13,
+      "coil_ns_keepout_um": [
+        26.0,
+        58.0
+      ],
+      "closed_m5_eddy_loops": 1,
+      "guard_moat_decap_ties": 8,
+      "decap_tiles": 131,
+      "decap_real_tt_pf": 112.91,
+      "decap_claimed_pf": 147.03,
+      "vdd_a_2p5g_droop_mv": 56.11,
+      "vdd_q_250m_droop_mv": 26.87,
+      "vco_guard_unshorted": false,
+      "drc": 0,
+      "hier_lvs": "28/28 & 41/41 (top-port only)"
+    },
+    "v2_compact": {
+      "core_um": [
+        936.0,
+        650.0
+      ],
+      "area_mm2": 0.6084,
+      "area_delta_vs_v1_pct": 0.0,
+      "macros": 14,
+      "coil_ns_keepout_um": [
+        45.0,
+        60.3
+      ],
+      "closed_m5_eddy_loops": 0,
+      "guard_moat_decap_ties": 0,
+      "decap_tiles": 127,
+      "decap_real_tt_pf": 149.66,
+      "vdd_a_zpk_ohm": 30.483,
+      "vdd_a_2p5g_droop_mv": 48.22,
+      "vdd_q_250m_droop_mv": 15.25,
+      "worst_ir_mv": 27.97,
+      "vco_guard_unshorted": true,
+      "drc": 0,
+      "hier_lvs": "vco_int=True, 65/65 & 50/50"
+    },
+    "v2_roomy_recommended": {
+      "core_um": [
+        936.0,
+        684.0
+      ],
+      "area_mm2": 0.6402,
+      "area_delta_vs_v1_pct": 5.2,
+      "macros": 14,
+      "coil_ns_keepout_um": [
+        61.0,
+        72.3
+      ],
+      "closed_m5_eddy_loops": 0,
+      "guard_moat_decap_ties": 0,
+      "decap_tiles": 139,
+      "decap_real_tt_pf": 163.91,
+      "vdd_a_zpk_ohm": 20.923,
+      "vdd_a_2p5g_droop_mv": 29.21,
+      "vdd_q_250m_droop_mv": 15.25,
+      "vdd_hv33_asbuilt_16p5ohm_zpk_ohm": 38.012,
+      "worst_ir_mv": 29.52,
+      "vco_guard_unshorted": true,
+      "drc": 0,
+      "hier_lvs": "vco_int=True, 65/65 & 50/50"
+    },
+    "selection_rationale": "v2_roomy (+5.2% core height, fixed 936 um width) delivers +16/+12 um extra LC-coil N/S EM keepout (61/72 um vs 45/60 um) and 2x DEC_A capacitance (28.49 vs 14.24 pF), cutting VDD_A 1.5 nH anti-resonance -31.4% (30.48 -> 20.92 Ohm) and 2.5 GHz switching droop -39.4% (48.22 -> 29.21 mV) while passing 8/8 IR, 8/8 EM, Magic DRC=0, and full hierarchical LVS (65/65 & 50/50)."
+  },
+  "phase1_upgraded_macros": {
+    "lc_vco_5g_oct_pdk_repaired": {
+      "dir": "analog/pll/vco_5g/layout/variants/lc_vco_5g_oct_pdk",
+      "mag_sha256": "a0916a674d88c28c92c141511ed7497b20f641f55143528f1122e89e05836316",
+      "gds_sha256": "68d05cfb6f694ee700b625694efae84ba32c567c83363280504961ff720d6020",
+      "drc": 0,
+      "klayout_drc": 0,
+      "hier_vdd_vss_unshorted": true,
+      "openems_3d_fdtd_summary": "results/em/vco_5g_openems_20261127/summary.json",
+      "openems_rules": "NW M5 VSS slit >= 20 um (50 um as-built) -> 100% L recovery, Q +5.4%, Rp +11.2%; keepout knee >= 45 um (61/72 um as-built); fb250 East-only -> -23.1 dB coupling; vctrl/LF >= 65 um -> -31.5 dB coupling"
+    },
+    "lf_5g_prog_pdk": {
+      "dir": "analog/pll/loop_filter/layout/variants/prog_5g_pdk",
+      "size_um": [
+        94.8,
+        62.7
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "mag_sha256": "6b7d2fbc29c0de6e0e31e364c7bde6626e7c0888f15250c32d20b3e77646f5b1",
+      "gds_sha256": "74f40423718c80d3b6e17d00b1772204eba1227c7d8a12b1e1406e29ccb7eff3",
+      "notes": "100% VSS-referenced 3rd-order R3/C3 + 4-step Rz (7.58/11.33/16.96/22.57 kOhm TT), VDD_Q->Vctrl <= -41.5 dB @ 250 MHz"
+    },
+    "pfd_5g_prog_pdk": {
+      "dir": "analog/pll/pfd/layout/variants/prog_5g_pdk",
+      "size_um": [
+        39.57,
+        29.98
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "mag_sha256": "2ad234e88b6d4db0388682b5c79e8434bb06e486d85e695de47fb25ab9030919",
+      "gds_sha256": "20d72b55f82d5848a1e6c4e5b4bba12eb22c6ee0d2765baed65bc7ca9ac09574",
+      "notes": "Isolated VDD_A domain; 4-step monotonic reset pulse; A/B cuts VDD_Q ripple 4.20x (23.12->5.50 mVpp) & VCO 250 MHz FM spur +12.72 dB (-41.55 -> -54.27 dBc)"
+    },
+    "cp_5g_prog_pdk": {
+      "dir": "analog/pll/cp/layout/variants/v5_prog_pdk",
+      "size_um": [
+        54.35,
+        44.8
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "mag_sha256": "cbac69aba748aa71e8e583ec5bf78929655ca8d89fe29d1bb972d986a2a89a78",
+      "gds_sha256": "163ff7ad6aee7765d4fc13b65b60ad519638ca6bab2c605b742ac910ea52debe",
+      "notes": "Self-contained 50 uA bias, 100/200/300/400 uA gear-shift, 5-corner UP/DN mismatch <= 0.38%, cp_en=0 Hi-Z leak 0.02 nA"
+    },
+    "pll_mon_5g_pdk_v2": {
+      "dir": "analog/common/monitor/layout/variants/pll_mon_5g_pdk",
+      "size_um": [
+        120.3,
+        53.4
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "mag_sha256": "bdf00b6e2df451957634dbd355de31f0eed877a54d404118d9ddc63cea8d9a31",
+      "gds_sha256": "1cebd53bb9296119ac0ee2f76ab3aee72a87e98c60838a37756606b6ff897637",
+      "notes": "Low-profile v2 (-58.2% area vs v1), ABBA common-centroid comparators, 21/21 perimeter ports, isolated VDD_A"
+    },
+    "sspd_5g_pdk": {
+      "dir": "analog/pll/sspd/layout/variants/sspd_5g_pdk",
+      "size_um": [
+        63.7,
+        52.49
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "mag_sha256": "d2425edfc5573a7db308724d6486f6f4eb9b2a6a126e0c1043c62c065e8e3507",
+      "gds_sha256": "8a87e339ebc041355ca13aad199ab85d8fc84ae2ddcbf39787ed3b28fd40d11e",
+      "cpex_tt_jitter_fs_rms": [
+        57.74,
+        75.0
+      ],
+      "ref_spur_250mhz_dbc": -102.82,
+      "fallback_latency_ns": 0.707,
+      "notes": "Switchable low-jitter SSPD (<80 fs TT target met: 57.74-75.00 fs vs 221-246 fs Type-II); honest SS nominal-10uA boundary 186-254 fs documented"
+    }
+  },
+  "decap_5g_v2_and_pdn": {
+    "builder": "verification/layout/decap_5g_tiles_v2.py",
+    "pdn_benchmark": "results/verification/pdn_5g_dist_rc_20261127/summary.json",
+    "pdn_assembled_audit": "results/layout/chip_top_5g_20261128/pdn_assembled_audit/summary.json",
+    "pitch_um": [
+      20.8,
+      17.2
+    ],
+    "tile_m5_pct": 0.0,
+    "all_unit_drc_clean": true,
+    "direct_1v8": {
+      "c_tt_pf": 1.395,
+      "esr_25c_ohm": 4.81,
+      "esr_100c_ohm": 6.15
+    },
+    "damped_1v8": {
+      "c_tt_pf": 1.083,
+      "r_damp_tt_ohm": 95.4
+    },
+    "hv33": {
+      "c_tt_pf": 0.794,
+      "subbank_damper_cell": "decap_5g_v2_hv33_rdamp15",
+      "r_subbank_tt_ohm": 16.52,
+      "drc": 0
+    },
+    "assembled_pdn_100c_wc": {
+      "VDD_Q_v2_32t_24D8R": {
+        "c_bank_pf": 42.14,
+        "r_bank_100c_ohm": 0.986,
+        "z_peak_ohm": 37.939,
+        "f_peak_mhz": 63.1,
+        "z_at_freq_ohm": {
+          "69MHz": 36.953,
+          "250MHz": 9.199,
+          "1.25GHz": 1.959,
+          "2.50GHz": 1.049,
+          "5.00GHz": 1.469
+        },
+        "peak_droop_mv": 15.25,
+        "peak_overshoot_mv": 38.06
+      },
+      "VDD_A_roomy_24t_8D16R": {
+        "c_bank_pf": 28.49,
+        "r_bank_100c_ohm": 0.8078,
+        "z_peak_ohm": 20.923,
+        "f_peak_mhz": 631.0,
+        "z_at_freq_ohm": {
+          "69MHz": 0.705,
+          "250MHz": 2.807,
+          "1.25GHz": 4.778,
+          "2.50GHz": 2.231,
+          "5.00GHz": 1.249
+        },
+        "peak_droop_mv": 29.21,
+        "peak_overshoot_mv": 48.54
+      },
+      "VDD_A_compact_12t_4D8R": {
+        "c_bank_pf": 14.24,
+        "r_bank_100c_ohm": 0.8269,
+        "z_peak_ohm": 30.483,
+        "f_peak_mhz": 771.8,
+        "z_at_freq_ohm": {
+          "69MHz": 0.702,
+          "250MHz": 2.65,
+          "1.25GHz": 8.158,
+          "2.50GHz": 3.133,
+          "5.00GHz": 1.601
+        },
+        "peak_droop_mv": 48.22,
+        "peak_overshoot_mv": 64.07
+      },
+      "VDD_HV33_asbuilt_16p5ohm": {
+        "c_bank_pf": 9.53,
+        "r_bank_100c_ohm": 0.5393,
+        "z_peak_ohm": 38.012,
+        "f_peak_mhz": 1122.0,
+        "z_at_freq_ohm": {
+          "69MHz": 0.719,
+          "250MHz": 2.508,
+          "1.25GHz": 32.526,
+          "2.50GHz": 7.607,
+          "5.00GHz": 3.454
+        },
+        "peak_droop_mv": 87.69,
+        "peak_overshoot_mv": 83.67
+      }
+    }
+  },
+  "carried_forward_signed_macros": {
+    "digital_top_5g_v4p1": {
+      "builder": "digital/pnr/run_v4p1_5g_coopt_pnr.py",
+      "dir": "digital/pnr/variants/hd_pnr_v4p1_5g_coopt/serdes_digital_top_v4",
+      "size_um": [
+        385.9,
+        353.6
+      ],
+      "area_um2": 136454.2,
+      "area_vs_v4_pct": -7.2,
+      "util_pct": 75.0,
+      "builtin_decap_pf": 88.93,
+      "sta_6corner_ocv_min_setup_ns": 0.059,
+      "sta_6corner_ocv_min_hold_ns": 0.073,
+      "cdc_sync1_fanout1": "26/26",
+      "drc": 0,
+      "lvs": "MATCH"
+    },
+    "div_ab_5g_v2_pdk": {
+      "dir": "analog/pll/divider/layout/variants/div_ab_5g_v2_pdk",
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "pvt_cpex": "6/6 (12/12 /8 & /10) PASS (SS -40C H=206.5 / S=131.4 ps)",
+      "mc_ss_n40": "50/50 (100%), |diff_sk| <= 4.77 ps"
+    },
+    "ldo_hv18_v2_cur_kelvin_pdk": {
+      "dir": "analog/ldo/layout/variants/v2_cur_kelvin_pdk",
+      "drc": 0,
+      "lvs": "MATCH",
+      "pvt_rcx": "5/5 + SF/FF cold skew PASS (PSRR >= 28.7 dB, R_eff -92.9%)",
+      "mc_rcx": "100x intrinsic 3sigma = 8.70..10.76 mV"
+    },
+    "tx_vdrv_ldo_v4p5_pdk": {
+      "dir": "analog/tx/sst/layout/variants/v4p5_pdk",
+      "drc": 0,
+      "lvs": "MATCH",
+      "pvt_cpex": "3/3 skew PASS (PM 71.1..85.2 deg)",
+      "mc_cpex": "200x TT/SS 85C vdrv 3sigma <= 15.60 mV"
+    },
+    "tx_sst_5g_v5_pdk": {
+      "dir": "analog/tx/sst/layout/variants/v5_pdk",
+      "size_um": [
+        256.8,
+        169.58
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "ports": 38,
+      "pvt_cpex": "16/16 PASS (12/12 5G + 4/4 4G, spread 0.006..0.145 UI, Vdrv_rip <= 44.3 mVpp, margin 100.1..226.7 mV)"
+    },
+    "ctle_shunt_5g_w3_pdk": {
+      "dir": "analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk",
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "pvt_cpex": "45/45 AC + loaded 5G eyes PASS (C2 no-FFE & C3+FFE)",
+      "mc_cpex": "400x TT/SS 85C Vos 3sigma <= 20.28 mV"
+    },
+    "slicer_5g_pdk": {
+      "dir": "analog/rx/cmos_rx/layout/variants/slicer_5g_pdk",
+      "size_um": [
+        29.6,
+        31.54
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "pvt_cpex": "6/6 PASS (99..259 ps @ +/-10 mV, hyst <= 0.50 mV, C_in -4.4..-10.4%)",
+      "mc_cpex": "250/250 (100%) sigma=6.09..6.77 mV (3sigma <= 20.30 mV, >= 8.05sigma trim)"
+    },
+    "pi_4ph_5g_v3_pdk": {
+      "dir": "analog/rx/cmos_rx/layout/variants/v5g_4ph_v3_pdk",
+      "size_um": [
+        173.38,
+        72.72
+      ],
+      "drc": 0,
+      "lvs": "MATCH",
+      "m5_pct": 0.0,
+      "ports": 43,
+      "pvt_cpex": "6/6 (24/24 code x reset) ALL_OK=True (3.00..10.66 ps, Hi-Z <= 4.5 mV)",
+      "mc_ss_n40": "24x: 0/24 180-deg flips, 0/24 dead, 22/24 locked 0-deg, 20/24 < 30 ps (2x v2)"
+    },
+    "rx_cmos_top_5g_pdk": {
+      "dir": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk",
+      "size_um": [
+        312.1,
+        199.4
+      ],
+      "drc": 0,
+      "fp": 0,
+      "dc_lvs": "MATCH",
+      "open_lvs": "MATCH",
+      "ports_closed": 72,
+      "ports_open": 74,
+      "m5_comb_spines_um": 6.0,
+      "deser16_m5_rows_filled": "12/12",
+      "ctle_p_n_fF": [
+        57.398,
+        57.671
+      ]
+    }
+  },
+  "figures": [
+    "docs/figures/layout/serdes_5g_top_pdk_20261128.png",
+    "docs/figures/layout/serdes_5g_top_pdk_20261128_light.png",
+    "docs/figures/layout/serdes_5g_ir_em_20261128.png",
+    "docs/figures/layout/serdes_5g_chip_top_v2_roomy_20261128.png"
+  ],
+  "workspace_skills_extracted": [
+    ".agents/skills/sky130-analog-layout/SKILL.md",
+    ".agents/skills/sky130-rf-em-openems/SKILL.md",
+    ".agents/skills/sky130-decap-pdn-audit/SKILL.md"
+  ],
+  "research_reports": [
+    "results/preview_20261127/analog_layout_methodology_survey_20261128.md",
+    "results/preview_20261127/phase2_submodule_top_conflict_audit_20261128.md",
+    "results/preview_20261127/pi_cdr_large_ppm_research_20261128.md"
+  ],
+  "updated_at": "2026-11-29T00:52:00+08:00",
+  "rx_pi_v4_and_power_audit_20261128": {
+    "pi_variant": "v5g_4ph_v4_pdk",
+    "pi_layout_summary": "analog/rx/cmos_rx/layout/variants/v5g_4ph_v4_pdk/summary.json",
+    "pi_cpex_signoff": "results/layout/rx_cmos_5g/pi_4ph_v4/signoff_summary.json",
+    "pi_bbox_um": [
+      -1.9,
+      -0.5,
+      171.48,
+      72.22
+    ],
+    "pi_drc_total": 0,
+    "pi_lvs_match": true,
+    "pi_pvt6_all_ok": true,
+    "pi_tt_8ph_err_ps": 4.58,
+    "pi_tt_inl_5pt_ps": 1.91,
+    "pi_dyn_rot_all_ok": true,
+    "pi_cold_mc24_yields": {
+      "lock_1p25g": "24/24",
+      "phase_0deg_lock": "24/24",
+      "flipped_180deg": "0/24",
+      "inj_hiz_off": "24/24",
+      "err8ph_lt_12ps": "6/24",
+      "err8ph_lt_15ps": "10/24",
+      "err8ph_lt_20ps": "17/24",
+      "err8ph_lt_30ps_0p15ui": "23/24",
+      "all_spec_gates_ok": "23/24"
+    },
+    "pi_cold_mc24_8ph_stats_ps": {
+      "n": 24,
+      "min": 8.12,
+      "mean": 16.598,
+      "std": 6.092,
+      "p95": 25.563,
+      "max": 30.51
+    },
+    "rx_top_5g_layout_summary": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/summary.json",
+    "rx_top_5g_mag_sha256": "f8005c56e51f34d1c3fd6db562c2b3136c1b846b10d1c2de8ee9d35ea37b2ae2",
+    "rx_top_5g_drc_total": 0,
+    "rx_top_5g_dc_lvs_match": true,
+    "rx_top_5g_open_lvs_match": true,
+    "rx_top_5g_power_audit": "results/layout/rx_cmos_5g/pi_4ph_v4/rx_top_5g_power_audit_20261128.json",
+    "rx_top_5g_i_tt_ma": 40.08,
+    "rx_top_5g_i_peak_ma": 51.66,
+    "cdr_tier1_rtl": "results/digital/cdr_tier1_20261128/cdr_phase_frequency_tier1.sv",
+    "cdr_tier2_ssc_rtl": "results/digital/cdr_tier2_ssc_20261128/cdr_tier2_ssc.sv",
+    "vco_1p5v_research_report": "results/preview_20261127/vco_1p5v_quiet_supply_research_20261128.md",
+    "pi_v4_signoff_report": "results/preview_20261127/pi_v4_signoff_and_high_ppm_20261128.md"
+  }
+}

@@ -1,31 +1,31 @@
 # 架构与接口
 
-> **2026-11-26 收敛架构**：主推 **5.0 Gb/s 双速（4/5 Gb/s）LC-PLL + CMOS/SST SerDes（`serdes_5g_top_pdk`，Plan-C）**，由 5 GHz 八边形 LC-VCO+正交 ÷2、双速 A/B 分频（÷8/÷10）、HV18 Kelvin LDO + BIAS v2、CMOS/SST TX `v5`、W3 峰化 CTLE + `4→8` I/Q PI v3 + 5G Double-Tail RX 及 32-bit 降频双速数字顶层 `v4p1` 组成；同时保留 **4.0 Gb/s 无电感环振基线（`v1.0` / `full_v8`）** 作无电感参照。
+> **2026-11-28 收敛架构**：主推 **5.0 Gb/s LC-PLL + CMOS/SST SerDes（`serdes_5g_top_pdk`，Plan-C v2 `v2_roomy`）**，由 5 GHz 八边形 LC-VCO+正交 ÷2（护环修复版）、可编程 3 阶 LF / `VDD_A` 上的可编程 PFD / 可切档 CP / PLL 监控宏 / 可切换 SSPD、A/B 反馈分频、HV18 Kelvin LDO + BIAS v2、CMOS/SST TX `v5`、W3 峰化 CTLE + `4→8` I/Q PI v3 + 5G Double-Tail RX 及 32-bit 降频数字顶层 `v4p1` 组成；同时保留 **4.0 Gb/s 无电感环振基线（`v1.0` / `full_v8`）** 作无电感参照。2026-11-28 起 4 Gb/s 不再作为 Plan-C 的独立工作点，派生速率按[下一版路线](../status/next_iteration.md#2-时钟与速率架构)走分频/过采样；下表 4 Gb/s 列保留为既有设计记录。
 
-当前采用状态与实测验证边界统一见 **[current.md](../status/current.md)**，片级物理装配与 2026-11-26 实装复核见 **[chip_floorplan_20261123.md](../layout/chip_floorplan_20261123.md)**，模块设计入口见 **[docs/design/README.md](../design/README.md)**。
+当前采用状态与实测验证边界统一见 **[current.md](../status/current.md)**，片级物理装配与 Plan-C v2 签核见 **[chip_floorplan_20261123.md 第 14 节](../layout/chip_floorplan_20261123.md#14-50-gbs-plan-c-v2-架构升级电磁低-esr-pdn-加固与多预算-var-全片签核2026-11-28)**，模块设计入口见 **[docs/design/README.md](../design/README.md)**。
 
 ---
 
-## 1. 主推 5.0 Gb/s 双速（4/5 Gb/s）Plan-C 系统总览与时钟域
+## 1. 主推 5.0 Gb/s Plan-C v2 系统总览与时钟域
 
-![5G SerDes Plan-C 全片物理架构与实装版图（Magic DRC = 0）](../figures/layout/serdes_5g_top_pdk_20261126.png)
+![5G SerDes Plan-C v2 全片物理架构与实装版图（v2_roomy，Magic DRC = 0）](../figures/layout/serdes_5g_top_pdk_20261128.png)
 
 | 时钟域 | 5 Gb/s 模式（UI = 200 ps） | 4 Gb/s 模式（UI = 250 ps） | 来源与驱动边界 |
 |---|---|---|---|
-| **参考时钟 (`ref_clk`)** | `250 MHz` / `4.0 ns` | `250 MHz` / `4.0 ns` | 外部参考，驱动 `pll_pfd_sc_dly` 与 `pll_control_top`（内部同步 ÷4 至 `62.5 MHz` 监督粗搜/启动） |
+| **参考时钟 (`ref_clk`)** | `250 MHz` / `4.0 ns` | `250 MHz` / `4.0 ns` | 外部参考，驱动 `pfd_5g_prog`、`sspd_5g` 与 `pll_control_top`（内部同步 ÷4 至 `62.5 MHz` 监督粗搜/启动）；规划改为独立参考接收器 + 常开辅助时钟 |
 | **LC-VCO 与首级 I/Q** | `5.0 GHz` 振荡 → `2.5 GHz` 四相 I/Q | `4.0 GHz` 振荡 → `2.0 GHz` 四相 I/Q | 八边形 LC-VCO + 正交 ÷2（`lc_vco_5g_oct_pdk`），经 `5G I/Q 时钟组宏`（2× `r5` CML→CMOS + 侧置偏置）输出满摆幅 CMOS I/Q |
-| **PLL 反馈 (`fb_clk`)** | `250 MHz`（`2.5 GHz ÷ 10`） | `250 MHz`（`2.0 GHz ÷ 8`） | 双速 A/B 反馈分频器 `div_ab_5g_v2_pdk` 回接 `pll_pfd_sc_dly` |
+| **PLL 反馈 (`fb_clk`)** | `250 MHz`（`2.5 GHz ÷ 10`） | `250 MHz`（`2.0 GHz ÷ 8`） | 双速 A/B 反馈分频器 `div_ab_5g_v2_pdk` 回接 `pfd_5g_prog`；规划改为可编程整数 `N`（`100 MHz` 参考对应 `÷25`） |
 | **TX 4 相与字时钟** | `1.25 GHz` 四相 / `312.5 MHz` 16-bit 边界 → `156.25 MHz` 内部 32-bit | `1.0 GHz` 四相 / `250 MHz` 16-bit 边界 → `125 MHz` 内部 32-bit | `tx_qdiv2_5g` 将 CMOS I/Q 转为四分之一速四相，驱动 `TX SST v5` 16:4 串化器并回传 `tx_word_clk` 至数字 `v4p1` |
 | **RX 恢复 8 相与字时钟** | `1.25 GHz` 八相 / `312.5 MHz` 16-bit 边界 → `156.25 MHz` 内部 32-bit | `1.0 GHz` 八相 / `250 MHz` 16-bit 边界 → `125 MHz` 内部 32-bit | `4→8` I/Q CMOS PI v3 + 8 相正交 ÷2 驱动 8 路 5G Double-Tail 采样器（4 Data + 4 Edge）与解串器；经 33-bit 零交叉总线进数字 `v4p1` 对齐、32-UI BBPD CDR 与异步 FIFO |
-| **宿主时钟 (`host_clk`)** | `160 MHz × 32-bit`（峰值 `5.12 Gb/s`） | `160 MHz × 32-bit`（弹性降速） | 外部异步宿主域，经 `8×32` 格雷码异步 FIFO 与线侧时钟域解耦，在 SKY130A 1.65 V 冷角下彻底闭合 6 角 ±5% OCV 时序 |
+| **宿主时钟 (`host_clk`)** | `160 MHz × 32-bit`（峰值 `5.12 Gb/s`；STA 按 `180 MHz` 闭合） | `160 MHz × 32-bit`（弹性降速） | 外部异步宿主域，经 `8×32` 格雷码异步 FIFO 与线侧时钟域解耦，在 SKY130A 1.65 V 冷角下闭合 6 角 ±5% OCV 时序 |
 
 ---
 
-## 2. 5.0 Gb/s Plan-C 关键信号链结构
+## 2. 5.0 Gb/s Plan-C v2 关键信号链结构
 
-### 2.1 LC-PLL、双速分频与安静供电
-- **环路组成**：`pll_pfd_sc_dly` → 200 µA 宽摆幅电荷泵 `CP v4` → 6 站点堆叠 MIM 融合二阶无源滤波器 `LF v2`（`Rz = 4.13 kΩ, Ci = 18 pF`）→ 八边形 LC-VCO + 正交 ÷2（`lc_vco_5g_oct_pdk`，中心化尾管、4-bit MIM 粗调 + LVT 变容管，跨 `125 °C` 单码冻锁）→ 侧置偏置 5G I/Q 时钟组宏（`clk_host_5g`）→ 双速 A/B 分频器 `div_ab_5g_v2_pdk`（÷8/÷10）。
-- **供电与偏置**：HV18 Native-NMOS Kelvin 回流 LDO（`v2_cur_kelvin_pdk`，负载侧取样电阻降 `-92.9%`）提供独立安静供电轨 `VDD_Q`；`BIAS v2` 提供 `Vbg / Vcm / Ibias` 全片偏置分配；全片共 8 组紧缩 Direct/Damped/HV33 混合去耦阵（131 块瓦片、`147.03 pF` 顶层 + 宏内置共 `~331 pF`）与双 P+ 衬底隔离沟。
+### 2.1 LC-PLL、反馈分频与安静供电
+- **环路组成**：`pfd_5g_prog`（4 档复位脉宽，置于 `VDD_A`）→ `cp_5g_prog`（`100–400 µA` 四档，`cp_en` 高阻）→ `lf_5g_prog`（100% 接地参考 3 阶 RC，4 档 `Rz`）→ 八边形 LC-VCO + 正交 ÷2（`lc_vco_5g_oct_pdk`，护环 M4 跨越修复，4-bit MIM 粗调 + LVT 变容管）→ 5G I/Q 时钟组宏（`clk_host_5g`）→ A/B 反馈分频器 `div_ab_5g_v2_pdk`。并联可切换低抖动 `sspd_5g`（锁定后接管、失锁回退 Type-II），`pll_mon_5g` 监测 `Vctrl` 窗口与鉴相脉宽。
+- **供电与偏置**：HV18 Native-NMOS Kelvin 回流 LDO（`v2_cur_kelvin_pdk`）提供独立安静供电轨 `VDD_Q`；`BIAS v2` 提供 `Vbg / Vcm / Ibias` 全片偏置分配；全片 8 组低 ESR v2 Direct/Damped/HV33 去耦阵（`v2_roomy` 139 块瓦片、`163.91 pF`，`DEC_HV33` 含 `16.5 Ω` 阻尼分阵）、双 P+ 衬底隔离沟与西北 `50 µm` M5 VSS 断环。
 
 ### 2.2 TX CMOS/SST v5（16:1，4/5 Gb/s）
 - **前端串化与切片驱动**：全静态 CMOS 16:4 多路选择树 + 四相交错重定时，驱动 28 个并联 N-over-N 源端串联端接（SST）切片（23 Main + 5 Post-1 FFE），由压紧加固版 `1.8 V → 0.44 V` `V_drv` 子稳压器（`v4p5_pdk` / `v5_pdk`）供电，消除冷角直通并直接匹配 `100 Ω` 差分阻抗与 `400 mVpp` 标称摆幅；在 Plan-C 中 `R270_MX` 摆放、正南直出 `TX_PAD_P/N`。

@@ -13,11 +13,11 @@
 | 接下来做什么、首片 DFT 与流片验收顺序 | [执行计划](status/prelayout_plan.md) | 一个任务交付、遇到阻塞或主线调整后 |
 | 模块在哪里、该找哪份设计说明 | [模块地图](overview/development_map.md)、[工作台](../web/design/index.html) | 模块或资料归属改变 |
 | 该电路的原理、约束、取舍和局部证据 | [模块设计索引](design/README.md)；物理实现见 [版图入口](layout/README.md) | 该模块的一次迭代产生可复核结果 |
-| 采用的源码路径、面积与证据索引 | [版本与基线](overview/revisions.md)、[芯片面积](overview/area.md)、[5G 签核台账](../results/catalog/serdes_5g_signoff_20261126.json)、[主线工作修订](../config/mainline_working_revision.toml) | 电路或参数被采用时 |
+| 采用的源码路径、面积与证据索引 | [版本与基线](overview/revisions.md)、[芯片面积](overview/area.md)、[5G v2 签核台账](../results/catalog/serdes_5g_signoff_20261128.json)、[主线工作修订](../config/mainline_working_revision.toml) | 电路或参数被采用时 |
 | 本轮如何执行、如何判断与接手 | [工作流](status/workflow.md)、[验证方法](verification/methods.md)、[测量定义](verification/measurement_conventions.md) | 方法或接口约定变化 |
 | 谁正在改什么、可用仿真名额与交接 | [协作与接手](work_packages/collaboration.md) | 开工、资源交接或停止时 |
 | 某问题为什么仍未关闭 | [问题登记](status/open_issues.md) | 问题边界或关闭依据改变；编号保留 |
-| 延后或下一代候选项 | [下一版候选](status/next_iteration.md) | 范围升降级时 |
+| 延后或下一代候选、功耗/PPA 阶梯、PCIe/USB 与 I/O 路线 | [下一版路线](status/next_iteration.md) | 范围升降级或路线调整时 |
 | 历史路线怎么演进过来的、有哪些踩坑经验 | [演进笔记与改动备忘](status/evolution_notes.md) | 路线大切换或阶段收口时随手补记 |
 | 图、指标和原始/退役结果索引 | [图目录](figures/README.md)、[小数据](data/)、[结果索引](../results/catalog/README.md) | 发布结果或退役产物时 |
 

@@ -1,0 +1,35 @@
+* ==============================================================================
+* SKY130A 5.0 Gb/s HS I/O Stacked M5/M4 Bridged T-Coil — 3D openEMS Fitted Model
+* ==============================================================================
+* Winner Pareto geometry : tcoil_52_m43_refined (52 x 52 um M5 / 44 x 44 um M4)
+* M5 La (HBM surge path) : W = 6.0 um, S = 2.0 um, N = 2.50 turns
+* M4 Lb (core signal)    : W = 4.0 um, S = 2.0 um, N = 2.50 turns (CW aiding)
+* Extracted @ 2.5 GHz    : La=0.2334 nH, Lb=0.2500 nH, M=0.1366 nH,
+*                          k=0.5655, Ltot=0.7566 nH, Q_tot=2.86,
+*                          Ra=1.906 Ohm, Rb=2.245 Ohm, Csub=15.20 fF
+* EM vs SPICE match      : max |dS21|(0.5-10G) = 0.182 dB,
+*                          max |dS11|(0.5-5G)  = 0.195 dB
+* Ports: pad (M5 West) | core (M4 East) | tap (M3 South -> ESD) | sub (VSS)
+* Note: Explicit MIM bridge cap Cb_mim is instantiated externally or via cb_mim param.
+* ==============================================================================
+
+.subckt hs_tcoil_m5m4_em pad core tap sub cb_mim=40.00f
+* Series windings (aiding mutual coupling: dot on pad of La and dot on tap of Lb!)
+Ra pad n_la 1.9060
+La n_la tap 0.23340n
+Rb tap n_lb 2.2450
+Lb n_lb core 0.25000n
+K_ab La Lb 0.56550
+
+* Intrinsic M5-to-M4 inter-winding bridge capacitance + explicit MIM bridge cap
+Cab_par pad core 9.000f
+Cb_ext  pad core {cb_mim}
+
+* Substrate oxide/lossy-Si RC networks extracted from 3-port openEMS Y-matrix
+Csub_p pad  n_sp 6.080f
+Rsub_p n_sp sub  120.0
+Csub_c core n_sc 6.080f
+Rsub_c n_sc sub  120.0
+Csub_t tap  n_st 3.040f
+Rsub_t n_st sub  120.0
+.ends hs_tcoil_m5m4_em

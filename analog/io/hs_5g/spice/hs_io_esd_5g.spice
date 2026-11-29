@@ -1,0 +1,91 @@
+* ==============================================================================
+* SKY130A 5.0 Gb/s HS I/O Cell, Low-C Dual-Diode ESD & Baseline Reference Models
+* ==============================================================================
+* Verified SKY130A ngspice-47 diode units (without .option scale):
+*   `area` in um^2, `pj` in um (confirmed: 1x50 um^2 pair = 79.49 fF @ TT 0.9V)
+*
+* ESD Protection Tiers (dual-diode pw2nd_11v0 + pd2nw_11v0):
+*   - 500 V HBM : 2 x (1 x 40 um) -> area=80  um^2, pj=164 um (~127 fF TT)
+*   - 1.0 kV HBM: 3 x (1 x 50 um) -> area=150 um^2, pj=306 um (~238 fF TT)
+*   - 2.0 kV HBM: 4 x (1 x 50 um) -> area=200 um^2, pj=408 um (~318 fF TT)
+*
+* Includes BOTH:
+*   1. Standard SKY130A PDK diode model (`sky130_fd_pr__diode_{pw2nd,pd2nw}_11v0`,
+*      conservative low-injection rs=981/600 -> 4.91/3.00 Ohm @ 200 um^2)
+*   2. High-injection TLP R_on diode model (`*_11v0__no_rs` + SkyWater
+*      `esd_rf_diode_*_11v0_200` R_on = 0.979 / 0.870 Ohm scaled by 200/area,
+*      preserving exact 318 fF junction C of our 4x(1x50 um) layout!)
+* ==============================================================================
+
+.include "hs_esd_clamp_1v8.spice"
+
+* --- 60x60 um Octagonal M5-Only Low-C Bondpad (glass 54x54 um, fillblock underneath) ---
+* Area_oct = 0.8284 * 60^2 = 2982 um^2; C_m5_sub ~ 9.2 aF/um^2 + fringing -> ~32 fF
+.subckt hs_pad_oct60 pad vss cpad=32f rsub=120
+Cpad pad n_psub {cpad}
+Rsub n_psub vss {rsub}
+.ends hs_pad_oct60
+
+* --- Standard SKY130A GPIO Pad Baseline (~2.5 pF total C_pad + ESD + output buffer) ---
+.subckt hs_io_gpio_baseline pad core vdd vss
+* Represents standard sky130_fd_io GPIO pad (~2.5 pF shunt + ~5 Ohm ESD/pad route)
+Rpad pad core 5.0
+Cgpio core vss 2.5p
+.ends hs_io_gpio_baseline
+
+* --- Dual-Diode Low-C ESD Pair: Standard PDK Model (100% LVS-matching primitive) ---
+* Anode of pw2nd_11v0 = vss (pwell), Cathode = node (ndiff)
+* Anode of pd2nw_11v0 = node (pdiff), Cathode = vdd (nwell)
+.subckt hs_esd_diode_pair_std node vdd vss d_area=200 d_pj=408
+Dn vss  node sky130_fd_pr__diode_pw2nd_11v0 area={d_area} pj={d_pj}
+Dp node vdd  sky130_fd_pr__diode_pd2nw_11v0 area={d_area} pj={d_pj}
+.ends hs_esd_diode_pair_std
+
+* --- Dual-Diode Low-C ESD Pair: Realistic High-Injection TLP R_on Model ---
+* Exact junction C of `d_area`/`d_pj` + SkyWater `esd_rf_diode_11v0_200` R_on (0.979 / 0.870 Ohm @ 200 um^2)
+.subckt hs_esd_diode_pair_hi node vdd vss d_area=200 d_pj=408
+Rn_on vss  n_an {0.97922 * 200.0 / d_area}
+Dn    n_an node sky130_fd_pr__diode_pw2nd_11v0__no_rs area={d_area} pj={d_pj}
+Rp_on node p_an {0.86977 * 200.0 / d_area}
+Dp    p_an vdd  sky130_fd_pr__diode_pd2nw_11v0__no_rs area={d_area} pj={d_pj}
+.ends hs_esd_diode_pair_hi
+
+* --- Optional Secondary RX CDM Clamp (1x 1x16 um = 16 um^2 -> ~25 fF pair) ---
+.subckt hs_esd_cdm_rx core vdd vss
+Dn_cdm vss  core sky130_fd_pr__diode_pw2nd_11v0 area=16 pj=34
+Dp_cdm core vdd  sky130_fd_pr__diode_pd2nw_11v0 area=16 pj=34
+.ends hs_esd_cdm_rx
+
+* --- Custom HS I/O WITHOUT T-Coil (Pad + Dual-Diode ESD directly on pin) ---
+.subckt hs_io_5g_notcoil pad core vdd vss d_area=200 d_pj=408 cpad=32f
+Xpad pad vss hs_pad_oct60 cpad={cpad}
+Rroute pad core 0.4
+Xesd core vdd vss hs_esd_diode_pair_std d_area={d_area} d_pj={d_pj}
+.ends hs_io_5g_notcoil
+
+* --- Complete 5.0 Gb/s HS I/O Cell WITH openEMS Stacked M5/M4 Bridged T-Coil ---
+* Mode: std_rs (standard PDK diode rs)
+.subckt hs_io_5g_tcoil_std pad core vdd vss d_area=200 d_pj=408 cb_mim=20f cpad=32f
+Xpad   pad vss hs_pad_oct60 cpad={cpad}
+Xtcoil pad core tap vss hs_tcoil_m5m4_em cb_mim={cb_mim}
+Xesd   tap vdd vss hs_esd_diode_pair_std d_area={d_area} d_pj={d_pj}
+.ends hs_io_5g_tcoil_std
+
+* Mode: hi_ron (realistic SkyWater high-injection TLP R_on = 0.979 / 0.870 Ohm @ 200 um^2)
+.subckt hs_io_5g_tcoil_hi pad core vdd vss d_area=200 d_pj=408 cb_mim=20f cpad=32f
+Xpad   pad vss hs_pad_oct60 cpad={cpad}
+Xtcoil pad core tap vss hs_tcoil_m5m4_em cb_mim={cb_mim}
+Xesd   tap vdd vss hs_esd_diode_pair_hi d_area={d_area} d_pj={d_pj}
+.ends hs_io_5g_tcoil_hi
+
+* --- JEDEC JS-001 2.0 kV HBM Pulse Source (100 pF, 1.5 kOhm, 4.5 uH -> t_r ~ 5 ns, I_pk ~ 1.33 A) ---
+* Positive zap: V_hbm = +2000 V; Negative zap: V_hbm = -2000 V
+.subckt hbm_source_2kv out ref v_zap=2000
+Chbm n_cap ref 100p ic={v_zap}
+Ssw  n_cap n_sw n_ctrl ref sw_hbm
+Vctrl n_ctrl ref pulse(0 5 1n 0.2n 0.2n 1u 2u)
+Rhbm n_sw n_l 1500
+Lhbm n_l out 4.5u
+Cpar out ref 1p
+.model sw_hbm sw(vt=2.5 vh=0.1 ron=0.1 roff=1e9)
+.ends hbm_source_2kv

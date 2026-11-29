@@ -1,0 +1,232 @@
+{
+  "variant": "v6_pdk",
+  "pdk": "sky130A",
+  "cells": {
+    "sst_slice_unit_v6_pdk": {
+      "cell": "sst_slice_unit_v6_pdk",
+      "source_subckt": "sst_slice_unit_5g_v6",
+      "mag": "analog/tx/sst/layout/variants/v6_pdk/sst_slice_unit_v6_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_pdk/sst_slice_unit_v6_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_pdk/sst_slice_unit_v6_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_pdk/review/sst_slice_unit_v6_pdk/sst_slice_unit_v6_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_pdk/review/sst_slice_unit_v6_pdk/sst_slice_unit_v6_pdk_rcx.spice",
+      "width_um": 15.6,
+      "height_um": 55.755,
+      "area_um2": 869.78,
+      "expected_port_count": 9,
+      "exported_port_count": 9,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "pad_p": {
+          "to_substrate_fF": 1.496,
+          "coupling_sum_fF": 0.672,
+          "total_node_fF": 2.168
+        },
+        "pad_n": {
+          "to_substrate_fF": 1.745,
+          "coupling_sum_fF": 0.647,
+          "total_node_fF": 2.392
+        },
+        "vdrv": {
+          "to_substrate_fF": 14.081,
+          "coupling_sum_fF": 8.564,
+          "total_node_fF": 22.645
+        },
+        "din_p": {
+          "to_substrate_fF": 3.081,
+          "coupling_sum_fF": 7.386,
+          "total_node_fF": 10.467
+        },
+        "din_n": {
+          "to_substrate_fF": 4.004,
+          "coupling_sum_fF": 6.421,
+          "total_node_fF": 10.425
+        },
+        "vdd": {
+          "to_substrate_fF": 26.868,
+          "coupling_sum_fF": 14.66,
+          "total_node_fF": 41.528
+        }
+      },
+      "merged_device_count": 44,
+      "net_count": 29
+    },
+    "sst_vdrv_ldo_v6_pdk": {
+      "cell": "sst_vdrv_ldo_v6_pdk",
+      "source_subckt": "sst_vdrv_ldo_v6",
+      "mag": "analog/tx/sst/layout/variants/v6_pdk/sst_vdrv_ldo_v6_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_pdk/sst_vdrv_ldo_v6_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_pdk/sst_vdrv_ldo_v6_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_pdk/review/sst_vdrv_ldo_v6_pdk/sst_vdrv_ldo_v6_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_pdk/review/sst_vdrv_ldo_v6_pdk/sst_vdrv_ldo_v6_pdk_rcx.spice",
+      "width_um": 126.22,
+      "height_um": 93.56,
+      "area_um2": 11809.14,
+      "expected_port_count": 6,
+      "exported_port_count": 6,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "vdrv": {
+          "to_substrate_fF": 750.85,
+          "coupling_sum_fF": 149.74,
+          "total_node_fF": 900.59
+        },
+        "vbg": {
+          "to_substrate_fF": 2.306,
+          "coupling_sum_fF": 0.156,
+          "total_node_fF": 2.462
+        },
+        "sw0": {
+          "to_substrate_fF": 3.881,
+          "coupling_sum_fF": 3.291,
+          "total_node_fF": 7.172
+        },
+        "sw1": {
+          "to_substrate_fF": 2.634,
+          "coupling_sum_fF": 3.724,
+          "total_node_fF": 6.358
+        },
+        "vdd": {
+          "to_substrate_fF": 146.99,
+          "coupling_sum_fF": 136.902,
+          "total_node_fF": 283.892
+        }
+      },
+      "merged_device_count": 57,
+      "net_count": 33
+    },
+    "serdes_tx_sst_driver_v6_pdk": {
+      "cell": "serdes_tx_sst_driver_v6_pdk",
+      "source_subckt": "serdes_tx_sst_driver_5g_v6",
+      "mag": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_driver_v6_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_driver_v6_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_driver_v6_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_pdk/review/serdes_tx_sst_driver_v6_pdk/serdes_tx_sst_driver_v6_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_pdk/review/serdes_tx_sst_driver_v6_pdk/serdes_tx_sst_driver_v6_pdk_rcx.spice",
+      "width_um": 400.97,
+      "height_um": 196.09,
+      "area_um2": 78626.21,
+      "expected_port_count": 30,
+      "exported_port_count": 30,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "pad_p": {
+          "to_substrate_fF": 44.646,
+          "coupling_sum_fF": 24.316,
+          "total_node_fF": 68.962
+        },
+        "pad_n": {
+          "to_substrate_fF": 34.622,
+          "coupling_sum_fF": 22.997,
+          "total_node_fF": 57.619
+        },
+        "vdrv": {
+          "to_substrate_fF": 1199.79,
+          "coupling_sum_fF": 428.856,
+          "total_node_fF": 1628.646
+        },
+        "vdd": {
+          "to_substrate_fF": 1548.21,
+          "coupling_sum_fF": 1060.764,
+          "total_node_fF": 2608.975
+        },
+        "phi0": {
+          "to_substrate_fF": 2.024,
+          "coupling_sum_fF": 1.104,
+          "total_node_fF": 3.128
+        },
+        "sw0": {
+          "to_substrate_fF": 3.879,
+          "coupling_sum_fF": 3.292,
+          "total_node_fF": 7.171
+        },
+        "sw1": {
+          "to_substrate_fF": 16.981,
+          "coupling_sum_fF": 5.704,
+          "total_node_fF": 22.686
+        },
+        "tx_ei": {
+          "to_substrate_fF": 11.986,
+          "coupling_sum_fF": 9.798,
+          "total_node_fF": 21.785
+        }
+      },
+      "merged_device_count": 1737,
+      "net_count": 829
+    },
+    "serdes_tx_sst_top_v6_pdk": {
+      "cell": "serdes_tx_sst_top_v6_pdk",
+      "source_subckt": "serdes_tx_sst_top_5g_v6",
+      "mag": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_top_v6_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_top_v6_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_pdk/serdes_tx_sst_top_v6_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_pdk/review/serdes_tx_sst_top_v6_pdk/serdes_tx_sst_top_v6_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_pdk/review/serdes_tx_sst_top_v6_pdk/serdes_tx_sst_top_v6_pdk_rcx.spice",
+      "width_um": 400.97,
+      "height_um": 255.35,
+      "area_um2": 102387.69,
+      "expected_port_count": 41,
+      "exported_port_count": 41,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "pad_p": {
+          "to_substrate_fF": 44.646,
+          "coupling_sum_fF": 24.316,
+          "total_node_fF": 68.962
+        },
+        "pad_n": {
+          "to_substrate_fF": 34.622,
+          "coupling_sum_fF": 22.997,
+          "total_node_fF": 57.619
+        },
+        "vdrv": {
+          "to_substrate_fF": 1203.53,
+          "coupling_sum_fF": 429.938,
+          "total_node_fF": 1633.468
+        },
+        "vdd": {
+          "to_substrate_fF": 2263.06,
+          "coupling_sum_fF": 1539.086,
+          "total_node_fF": 3802.146
+        },
+        "phi0": {
+          "to_substrate_fF": 11.019,
+          "coupling_sum_fF": 21.713,
+          "total_node_fF": 32.732
+        },
+        "clk500_out": {
+          "to_substrate_fF": 2.065,
+          "coupling_sum_fF": 2.795,
+          "total_node_fF": 4.86
+        },
+        "clk250_out": {
+          "to_substrate_fF": 1.736,
+          "coupling_sum_fF": 3.002,
+          "total_node_fF": 4.738
+        }
+      },
+      "merged_device_count": 2981,
+      "net_count": 1368
+    }
+  }
+}

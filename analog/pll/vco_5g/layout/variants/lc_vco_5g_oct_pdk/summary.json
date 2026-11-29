@@ -162,6 +162,54 @@
       "status": "ok",
       "total_items": 0,
       "by_category": {}
+    },
+    "hierarchical_extract_audit": {
+      "passed": true,
+      "roots": {
+        "vdd": "vdd",
+        "vss": "VSUBS",
+        "act0/vdd": "vdd",
+        "act0/vss": "VSUBS",
+        "ind0/sub": "VSUBS"
+      },
+      "lvs_xact0_ports": {
+        "vp": "vp",
+        "vn": "vp",
+        "ip": "ip",
+        "in": "in",
+        "qp": "qp",
+        "qn": "qn",
+        "vctrl": "vctrl",
+        "b0": "b0",
+        "b1": "b1",
+        "b2": "b2",
+        "b3": "b3",
+        "vdd": "vdd",
+        "vss": "vss"
+      },
+      "checks": {
+        "vdd_connects_act0_vdd": true,
+        "vss_connects_act0_vss": true,
+        "vss_connects_ind0_sub": true,
+        "vdd_distinct_from_vss": true,
+        "act0_vdd_distinct_from_act0_vss": true,
+        "act0_vdd_distinct_from_ind0_sub": true,
+        "lvs_xact0_vdd_is_vdd": true,
+        "lvs_xact0_vss_is_vss": true,
+        "lvs_xact0_vdd_ne_vss": true,
+        "port_ip_connects_act0": true,
+        "port_in_connects_act0": true,
+        "port_qp_connects_act0": true,
+        "port_qn_connects_act0": true,
+        "port_vctrl_connects_act0": true,
+        "port_b0_connects_act0": true,
+        "port_b1_connects_act0": true,
+        "port_b2_connects_act0": true,
+        "port_b3_connects_act0": true,
+        "all_11_non_tank_ports_mutually_distinct": true,
+        "tank_ports_connect_act0": true
+      },
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/em/vco_5g_openems_20261127/vco_rebuild/vco5g_lc_div2_oct_pdk_lvs.spice"
     }
   }
 }

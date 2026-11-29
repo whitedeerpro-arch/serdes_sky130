@@ -4,7 +4,7 @@
   "cell": "serdes_rx_cmos_top_5g_pdk",
   "source_spice": "analog/rx/cmos_rx/spice/rx_cmos_top_5g_pdk.spice",
   "mag": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/serdes_rx_cmos_top_5g_pdk.mag",
-  "mag_sha256": "1a2f0cb686ec7857539609d2db90f383bd6d4a6bfd204b861ca1d11955042fd3",
+  "mag_sha256": "f8005c56e51f34d1c3fd6db562c2b3136c1b846b10d1c2de8ee9d35ea37b2ae2",
   "ref_spice": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/serdes_rx_cmos_top_5g_pdk_ref.spice",
   "png": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/serdes_rx_cmos_top_5g_pdk.png",
   "pex_spice": "results/layout/rx_cmos_5g/top/top_verify/serdes_rx_cmos_top_5g_pdk_pex.spice",
@@ -75,13 +75,13 @@
   "inductor_open_lvs_property_errors": false,
   "metal_shares": {
     "area_um2": {
-      "M1": 7657.515,
-      "M2": 5196.907,
-      "M3": 9621.522,
+      "M1": 7665.32,
+      "M2": 5197.156,
+      "M3": 9621.682,
       "M4": 5762.309,
       "M5": 10584.92
     },
-    "total_metal_um2": 38823.173,
+    "total_metal_um2": 38831.387,
     "share_pct": {
       "M1": 19.7,
       "M2": 13.4,
@@ -152,9 +152,9 @@
       "total_node_fF": 490.584
     },
     "vdd": {
-      "to_substrate_fF": 2333.61,
-      "coupling_sum_fF": 1564.039,
-      "total_node_fF": 3897.649
+      "to_substrate_fF": 2335.21,
+      "coupling_sum_fF": 1564.831,
+      "total_node_fF": 3900.041
     }
   },
   "inductor_open_ctle_caps_fF": {
@@ -190,7 +190,7 @@
     }
   },
   "submacros": {
-    "pi_4ph": "analog/rx/cmos_rx/layout/variants/v5g_4ph_v3_pdk/serdes_rx_pi_4ph_5g_pdk.mag",
+    "pi_4ph": "analog/rx/cmos_rx/layout/variants/v5g_4ph_v4_pdk/serdes_rx_pi_4ph_5g_pdk.mag",
     "ctle_shunt": "analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/serdes_rx_ctle_shunt_5g_w3_pdk.mag",
     "term": "analog/rx/cmos_rx/layout/variants/v2_pdk/serdes_rx_term_pdk.mag",
     "slicer": "analog/rx/cmos_rx/layout/variants/slicer_5g_pdk/serdes_rx_dt_slicer_5g_pdk.mag",

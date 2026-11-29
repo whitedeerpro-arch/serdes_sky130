@@ -1,0 +1,587 @@
+{
+  "variant": "v6_r2_core_pdk",
+  "pdk": "sky130A",
+  "design_intent": {
+    "variant": "v6_r2_core_pdk",
+    "signal_flow": "S->N data (din0..15 -> ser16 -> d/db -> Row1/2 MUX -> 2x15 SST array -> E pad_p/n); W->E 4-ph clocks",
+    "matching_tier": "RF_1D_MIRROR (verbatim 2x15 v6 TG slice array + double-spaced >=1.8 um pitch HS pre-driver tracks)",
+    "budget_um": {
+      "max_W": 276.0,
+      "max_H": 218.0
+    },
+    "north_seam": "Flat unobstructed y_north_edge exposing M5 vdrv (West), M5 vdd (West+East), M5 vss (East), M3 sw1 (NW)",
+    "verbatim_blocks": [
+      "build_tx_sst_v6_pdk.build_sst_slice_unit_v6",
+      "build_tx_sst_v6_pdk._build_mux4_5g_v6_row",
+      "build_tx_sst_v6_pdk._build_ctrl_row_v6",
+      "build_tx_sst_v5_pdk._build_pulsegen_5g_row",
+      "build_tx_sst_v5_pdk.build_sst_serializer16_5g"
+    ]
+  },
+  "cells": {
+    "serdes_tx_sst_driver_v6_core_pdk": {
+      "cell": "serdes_tx_sst_driver_v6_core_pdk",
+      "source_subckt": "serdes_tx_sst_driver_5g_v6 (minus Xldo)",
+      "mag": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_driver_v6_core_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_driver_v6_core_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_driver_v6_core_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_r2_pdk/tx_core/review/serdes_tx_sst_driver_v6_core_pdk/serdes_tx_sst_driver_v6_core_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_r2_pdk/tx_core/review/serdes_tx_sst_driver_v6_core_pdk/serdes_tx_sst_driver_v6_core_pdk_rcx.spice",
+      "bbox_um": [
+        0.0,
+        -0.76,
+        273.38,
+        161.3
+      ],
+      "width_um": 273.38,
+      "height_um": 162.06,
+      "area_um2": 44303.96,
+      "expected_port_count": 28,
+      "exported_port_count": 28,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "pad_p": {
+          "to_substrate_fF": 44.621,
+          "coupling_sum_fF": 24.189,
+          "total_node_fF": 68.81
+        },
+        "pad_n": {
+          "to_substrate_fF": 34.591,
+          "coupling_sum_fF": 22.879,
+          "total_node_fF": 57.471
+        },
+        "vdrv": {
+          "to_substrate_fF": 448.71,
+          "coupling_sum_fF": 283.097,
+          "total_node_fF": 731.807
+        },
+        "vdd": {
+          "to_substrate_fF": 1289.96,
+          "coupling_sum_fF": 904.422,
+          "total_node_fF": 2194.382
+        },
+        "phi0": {
+          "to_substrate_fF": 1.797,
+          "coupling_sum_fF": 1.312,
+          "total_node_fF": 3.109
+        },
+        "sw1": {
+          "to_substrate_fF": 21.566,
+          "coupling_sum_fF": 21.946,
+          "total_node_fF": 43.512
+        },
+        "tx_ei": {
+          "to_substrate_fF": 2.524,
+          "coupling_sum_fF": 2.889,
+          "total_node_fF": 5.413
+        }
+      },
+      "merged_device_count": 1680,
+      "net_count": 800,
+      "north_power_seam": {
+        "y_north_edge": 161.3,
+        "sw1": {
+          "layer": "metal3",
+          "x": 0.6,
+          "y": 161.3,
+          "w": 0.38
+        },
+        "vdrv_west": {
+          "layer": "metal5",
+          "x": 1.5,
+          "y": 161.3,
+          "w": 2.2
+        },
+        "vdd_west": {
+          "layer": "metal5",
+          "x": 5.4,
+          "y": 161.3,
+          "w": 2.2
+        },
+        "vss_east": {
+          "layer": "metal5",
+          "x": 266.2,
+          "y": 161.3,
+          "w": 2.4
+        },
+        "vdd_east": {
+          "layer": "metal5",
+          "x": 270.6,
+          "y": 161.3,
+          "w": 2.4
+        }
+      },
+      "assigned_hs_tracks": {
+        "p0": 21.15,
+        "p1": 23.45,
+        "p2": 19.35,
+        "p3": 25.25,
+        "mp_t": 37.15,
+        "mn_t": 33.55,
+        "mp_b": 35.35,
+        "mn_b": 31.2,
+        "fp": 29.4,
+        "fn": 26.4
+      },
+      "ports": {
+        "d0": [
+          "metal4",
+          198.5,
+          -0.5
+        ],
+        "d1": [
+          "metal4",
+          204.5,
+          -0.5
+        ],
+        "d2": [
+          "metal4",
+          210.5,
+          -0.5
+        ],
+        "d3": [
+          "metal4",
+          216.5,
+          -0.5
+        ],
+        "db0": [
+          "metal4",
+          94.5,
+          -0.5
+        ],
+        "db1": [
+          "metal4",
+          100.5,
+          -0.5
+        ],
+        "db2": [
+          "metal4",
+          106.5,
+          -0.5
+        ],
+        "db3": [
+          "metal4",
+          112.5,
+          -0.5
+        ],
+        "phi0": [
+          "metal4",
+          14.5,
+          -0.5
+        ],
+        "phi90": [
+          "metal4",
+          18.5,
+          -0.5
+        ],
+        "phi180": [
+          "metal4",
+          22.5,
+          -0.5
+        ],
+        "phi270": [
+          "metal4",
+          26.5,
+          -0.5
+        ],
+        "f2": [
+          "metal3",
+          273.2,
+          -0.3
+        ],
+        "f1": [
+          "metal3",
+          273.2,
+          1.5
+        ],
+        "f0": [
+          "metal3",
+          273.2,
+          3.3
+        ],
+        "m4": [
+          "metal3",
+          273.2,
+          5.1
+        ],
+        "m3": [
+          "metal3",
+          273.2,
+          9.8
+        ],
+        "m2": [
+          "metal3",
+          273.2,
+          13.2
+        ],
+        "m1": [
+          "metal3",
+          273.2,
+          15.0
+        ],
+        "ffe_en": [
+          "metal3",
+          273.2,
+          19.35
+        ],
+        "tx_ei": [
+          "metal3",
+          273.2,
+          21.15
+        ],
+        "m0": [
+          "metal3",
+          273.2,
+          28.2
+        ],
+        "sw1": [
+          "metal3",
+          0.6,
+          161.3
+        ],
+        "pad_p": [
+          "metal4",
+          273.2,
+          101.475
+        ],
+        "pad_n": [
+          "metal4",
+          273.2,
+          98.4
+        ],
+        "vdrv": [
+          "metal5",
+          1.5,
+          161.3
+        ],
+        "vdd": [
+          "metal5",
+          5.4,
+          161.3
+        ],
+        "vss": [
+          "metal5",
+          0.0,
+          0.5
+        ]
+      }
+    },
+    "serdes_tx_sst_top_v6_core_pdk": {
+      "cell": "serdes_tx_sst_top_v6_core_pdk",
+      "source_subckt": "serdes_tx_sst_top_5g_v6 (minus Xldo)",
+      "mag": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_top_v6_core_pdk.mag",
+      "ref_spice": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_top_v6_core_pdk_ref.spice",
+      "png": "analog/tx/sst/layout/variants/v6_r2_pdk/serdes_tx_sst_top_v6_core_pdk.png",
+      "pex_spice": "results/layout/tx_sst_v6_r2_pdk/tx_core/review/serdes_tx_sst_top_v6_core_pdk/serdes_tx_sst_top_v6_core_pdk_pex.spice",
+      "rcx_spice": "results/layout/tx_sst_v6_r2_pdk/tx_core/review/serdes_tx_sst_top_v6_core_pdk/serdes_tx_sst_top_v6_core_pdk_rcx.spice",
+      "bbox_um": [
+        0.0,
+        -56.31,
+        273.38,
+        161.3
+      ],
+      "width_um": 273.38,
+      "height_um": 217.61,
+      "area_um2": 59490.22,
+      "expected_port_count": 39,
+      "exported_port_count": 39,
+      "physical_passed": true,
+      "drc_total": 0,
+      "floating_poly": 0,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "rc_devices_preserved": true,
+      "key_port_caps_fF": {
+        "pad_p": {
+          "to_substrate_fF": 44.621,
+          "coupling_sum_fF": 24.189,
+          "total_node_fF": 68.81
+        },
+        "pad_n": {
+          "to_substrate_fF": 34.591,
+          "coupling_sum_fF": 22.879,
+          "total_node_fF": 57.471
+        },
+        "vdrv": {
+          "to_substrate_fF": 448.71,
+          "coupling_sum_fF": 283.097,
+          "total_node_fF": 731.807
+        },
+        "vdd": {
+          "to_substrate_fF": 2002.08,
+          "coupling_sum_fF": 1375.502,
+          "total_node_fF": 3377.582
+        },
+        "phi0": {
+          "to_substrate_fF": 4.328,
+          "coupling_sum_fF": 16.98,
+          "total_node_fF": 21.308
+        },
+        "sw1": {
+          "to_substrate_fF": 21.566,
+          "coupling_sum_fF": 21.946,
+          "total_node_fF": 43.512
+        },
+        "clk500_out": {
+          "to_substrate_fF": 1.938,
+          "coupling_sum_fF": 2.853,
+          "total_node_fF": 4.791
+        },
+        "clk250_out": {
+          "to_substrate_fF": 1.834,
+          "coupling_sum_fF": 2.596,
+          "total_node_fF": 4.43
+        }
+      },
+      "merged_device_count": 2924,
+      "net_count": 1339,
+      "north_power_seam": {
+        "y_north_edge": 161.3,
+        "sw1": {
+          "layer": "metal3",
+          "x": 0.6,
+          "y": 161.3,
+          "w": 0.38
+        },
+        "vdrv_west": {
+          "layer": "metal5",
+          "x": 1.5,
+          "y": 161.3,
+          "w": 2.2
+        },
+        "vdd_west": {
+          "layer": "metal5",
+          "x": 5.4,
+          "y": 161.3,
+          "w": 2.2
+        },
+        "vss_east": {
+          "layer": "metal5",
+          "x": 266.2,
+          "y": 161.3,
+          "w": 2.4
+        },
+        "vdd_east": {
+          "layer": "metal5",
+          "x": 270.6,
+          "y": 161.3,
+          "w": 2.4
+        }
+      },
+      "assigned_hs_tracks": {
+        "p0": 21.15,
+        "p1": 23.45,
+        "p2": 19.35,
+        "p3": 25.25,
+        "mp_t": 37.15,
+        "mn_t": 33.55,
+        "mp_b": 35.35,
+        "mn_b": 31.2,
+        "fp": 29.4,
+        "fn": 26.4
+      },
+      "ports": {
+        "din0": [
+          "metal4",
+          8.565,
+          -56.05
+        ],
+        "din1": [
+          "metal4",
+          9.765,
+          -56.05
+        ],
+        "din2": [
+          "metal4",
+          10.965,
+          -56.05
+        ],
+        "din3": [
+          "metal4",
+          12.165,
+          -56.05
+        ],
+        "din4": [
+          "metal4",
+          30.045,
+          -56.05
+        ],
+        "din5": [
+          "metal4",
+          31.245,
+          -56.05
+        ],
+        "din6": [
+          "metal4",
+          32.445,
+          -56.05
+        ],
+        "din7": [
+          "metal4",
+          33.645,
+          -56.05
+        ],
+        "din8": [
+          "metal4",
+          51.525,
+          -56.05
+        ],
+        "din9": [
+          "metal4",
+          52.725,
+          -56.05
+        ],
+        "din10": [
+          "metal4",
+          53.925,
+          -56.05
+        ],
+        "din11": [
+          "metal4",
+          55.125,
+          -56.05
+        ],
+        "din12": [
+          "metal4",
+          73.005,
+          -56.05
+        ],
+        "din13": [
+          "metal4",
+          74.205,
+          -56.05
+        ],
+        "din14": [
+          "metal4",
+          75.405,
+          -56.05
+        ],
+        "din15": [
+          "metal4",
+          76.605,
+          -56.05
+        ],
+        "phi0": [
+          "metal3",
+          0.0,
+          -4.25
+        ],
+        "phi90": [
+          "metal3",
+          0.0,
+          -3.4
+        ],
+        "phi180": [
+          "metal3",
+          0.0,
+          -2.55
+        ],
+        "phi270": [
+          "metal3",
+          0.0,
+          -1.7
+        ],
+        "rst_n": [
+          "metal4",
+          3.0,
+          -56.05
+        ],
+        "clk500_out": [
+          "metal4",
+          135.665,
+          -56.05
+        ],
+        "clk250_out": [
+          "metal4",
+          82.745,
+          -56.05
+        ],
+        "m0": [
+          "metal3",
+          273.2,
+          28.2
+        ],
+        "m1": [
+          "metal3",
+          273.2,
+          15.0
+        ],
+        "m2": [
+          "metal3",
+          273.2,
+          13.2
+        ],
+        "m3": [
+          "metal3",
+          273.2,
+          9.8
+        ],
+        "m4": [
+          "metal3",
+          273.2,
+          5.1
+        ],
+        "f0": [
+          "metal3",
+          273.2,
+          3.3
+        ],
+        "f1": [
+          "metal3",
+          273.2,
+          1.5
+        ],
+        "f2": [
+          "metal3",
+          273.2,
+          -0.3
+        ],
+        "ffe_en": [
+          "metal3",
+          273.2,
+          19.35
+        ],
+        "sw1": [
+          "metal3",
+          0.6,
+          161.3
+        ],
+        "tx_ei": [
+          "metal3",
+          273.2,
+          21.15
+        ],
+        "pad_p": [
+          "metal4",
+          273.2,
+          101.475
+        ],
+        "pad_n": [
+          "metal4",
+          273.2,
+          98.4
+        ],
+        "vdrv": [
+          "metal5",
+          1.5,
+          161.3
+        ],
+        "vdd": [
+          "metal5",
+          5.4,
+          161.3
+        ],
+        "vss": [
+          "metal5",
+          0.0,
+          0.5
+        ]
+      }
+    }
+  }
+}

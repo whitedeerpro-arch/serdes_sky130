@@ -1,0 +1,305 @@
+{
+  "generated_at": "2026-11-29T08:58:24+0800",
+  "em_winner": "tcoil_52_m43_refined",
+  "cb_mim_w_um": 4.285,
+  "all_drc_zero": true,
+  "all_lvs_ok": true,
+  "clamp_m5_zero": true,
+  "cells": {
+    "serdes_5g_hs_pad_esd_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        0.0,
+        -30.5,
+        103.5,
+        30.5
+      ],
+      "width_um": 103.5,
+      "height_um": 61.0,
+      "area_um2": 6313.5,
+      "m5_pct": 48.28,
+      "exported_ports": [
+        "pad",
+        "vss",
+        "vdd"
+      ],
+      "pex_caps_ff": {
+        "pad--vdd": 36.341,
+        "pad--vss": 79.075,
+        "vdd--vss": 99.482
+      },
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_hs_pad_esd_pdk_lvs.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "vss",
+          "vdd"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_hs_pad_esd_pdk_netgen.log"
+      },
+      "meta": {
+        "esd": {
+          "tap_x_lo": 70.78,
+          "tap_x_hi": 97.07,
+          "tap_y": -16.0,
+          "vss_x_w": 68.42,
+          "vss_y_s": -28.5,
+          "vss_y_n": 28.5,
+          "vdd_x_e": 101.5,
+          "dn_bbox": [
+            70.02,
+            -25.86,
+            81.98,
+            25.86
+          ],
+          "dp_bbox": [
+            85.14,
+            -26.89,
+            98.86,
+            26.89
+          ]
+        },
+        "pad_d_um": 60.0,
+        "glass_d_um": 54.0
+      },
+      "png": "results/preview_20261127/images/hs_io_5g_pad_esd_pdk.png",
+      "mag_sha256": "85e330e3fae1d438f97054ab0debccb70b06610eec69f989cbee1924546aa5e7"
+    },
+    "serdes_5g_tcoil_m5m4_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        -33.2,
+        -32.7,
+        33.2,
+        36.39
+      ],
+      "width_um": 66.4,
+      "height_um": 69.09,
+      "area_um2": 4587.58,
+      "m5_pct": 55.06,
+      "exported_ports": [
+        "tap",
+        "sub"
+      ],
+      "pex_caps_ff": {
+        "sub--tap": 71.757
+      },
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_tcoil_m5m4_pdk_lvs.spice",
+      "open_tap_cpex_caps_ff": {
+        "core--m3_n600_n6000#": 10.368,
+        "core--pad": 104.6,
+        "m3_n600_n6000#--pad": 2.419,
+        "a_n6640_n6540#--pad": 22.411,
+        "a_n6640_n6540#--core": 47.062,
+        "a_n6640_n6540#--m3_n600_n6000#": 4.586
+      },
+      "open_tap_lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "core"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_tcoil_m5m4_pdk_open_diag_netgen.log"
+      },
+      "meta": {
+        "pad_xy": [
+          -30.0,
+          0.0
+        ],
+        "core_xy": [
+          30.0,
+          0.0
+        ],
+        "tap_xy": [
+          0.0,
+          -30.0
+        ],
+        "sub_xy": [
+          -32.5,
+          -10.0
+        ],
+        "via4_center": 4,
+        "via3_center": 25,
+        "cb_w_um": 4.285,
+        "cb_est_ff": 39.98,
+        "y_top": 35.69,
+        "y_bot": -32.0,
+        "x_l": -32.5,
+        "x_r": 32.5
+      },
+      "png": "results/preview_20261127/images/hs_io_5g_tcoil_m5m4_pdk.png",
+      "mag_sha256": "2670fc7a612c21d9641fd30eea380af2e516e5b4a5cfab39dd6d627d8c6b7057"
+    },
+    "serdes_5g_esd_clamp_1v8_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        0.0,
+        -4.0,
+        99.0,
+        57.5
+      ],
+      "width_um": 99.0,
+      "height_um": 61.5,
+      "area_um2": 6088.5,
+      "m5_pct": 0.0,
+      "exported_ports": [
+        "vdd",
+        "vss"
+      ],
+      "pex_caps_ff": {
+        "a_5234_1400#--a_914_10224#": 0.014,
+        "a_4378_1600#--a_914_10224#": 0.235,
+        "a_4378_1600#--a_5234_1400#": 0.46,
+        "a_6458_3300#--vdd": 40.604,
+        "a_914_10224#--vdd": 2.019,
+        "a_5234_1400#--vdd": 3.998,
+        "a_4378_1600#--vdd": 1.367,
+        "a_582_10224#--a_914_10224#": 0.161,
+        "a_6458_3300#--a_914_10224#": 0.002,
+        "a_5234_1400#--a_6458_3300#": 1.325,
+        "a_582_10224#--vdd": 0.192,
+        "a_4378_1600#--a_6458_3300#": 0.0,
+        "a_416_224#--a_748_224#": 0.152,
+        "vdd--vss": 296.17,
+        "a_6458_3300#--vss": 57.568,
+        "a_4378_1600#--vss": 3.791,
+        "a_5234_1400#--vss": 5.828,
+        "a_914_10224#--vss": 117.55,
+        "a_748_224#--vss": 0.553,
+        "a_582_10224#--vss": 0.382,
+        "a_416_224#--vss": 0.553
+      },
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_esd_clamp_1v8_pdk_lvs.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "vdd",
+          "vss"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_esd_clamp_1v8_pdk_netgen.log"
+      },
+      "meta": {
+        "w_bigfet_tot_um": 1800.0,
+        "l_bigfet_um": 0.18,
+        "n_fingers_bigfet": 90,
+        "c_mim_timer_pf": 1.63
+      },
+      "png": "results/preview_20261127/images/hs_io_5g_esd_clamp_1v8_pdk.png",
+      "mag_sha256": "6fa9c99281b694e33e1f231484ccd536a944b8fff3d5a636e5ef068638134f7a"
+    },
+    "serdes_5g_hs_io_cell_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        0.0,
+        -37.0,
+        175.0,
+        41.0
+      ],
+      "width_um": 175.0,
+      "height_um": 78.0,
+      "area_um2": 13650.0,
+      "m5_pct": 38.45,
+      "exported_ports": [
+        "pad",
+        "vss",
+        "vdd"
+      ],
+      "pex_caps_ff": {
+        "pad--vdd": 38.911,
+        "pad--vss": 151.64,
+        "vdd--vss": 101.32
+      },
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_hs_io_cell_pdk_lvs.spice",
+      "open_coil_lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "core",
+          "vss",
+          "vdd",
+          "tap"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/hs_io_5g_20261129/layout_signoff/serdes_5g_hs_io_cell_pdk_lvs_open_netgen.log"
+      },
+      "open_coil_cpex_caps_ff": {
+        "core--vdd": 2.57,
+        "pad--tap": 3.715,
+        "core--pad": 105.27,
+        "tap--vdd": 36.341,
+        "core--tap": 12.757,
+        "pad--vss": 47.283,
+        "core--vss": 50.96,
+        "tap--vss": 56.766,
+        "vdd--vss": 101.32
+      },
+      "meta": {
+        "tcoil": {
+          "pad_xy": [
+            66.0,
+            -4.0
+          ],
+          "core_xy": [
+            126.0,
+            -4.0
+          ],
+          "tap_xy": [
+            96.0,
+            -34.0
+          ],
+          "sub_xy": [
+            63.5,
+            -14.0
+          ],
+          "via4_center": 4,
+          "via3_center": 25,
+          "cb_w_um": 4.285,
+          "cb_est_ff": 39.98,
+          "y_top": 31.69,
+          "y_bot": -36.0,
+          "x_l": 63.5,
+          "x_r": 128.5
+        },
+        "esd": {
+          "tap_x_lo": 136.78,
+          "tap_x_hi": 163.07,
+          "tap_y": -12.0,
+          "vss_x_w": 134.42,
+          "vss_y_s": -28.0,
+          "vss_y_n": 36.0,
+          "vdd_x_e": 167.5,
+          "dn_bbox": [
+            136.02,
+            -21.86,
+            147.98,
+            29.86
+          ],
+          "dp_bbox": [
+            151.14,
+            -22.89,
+            164.86,
+            30.89
+          ]
+        }
+      },
+      "png": "results/preview_20261127/images/hs_io_5g_cell_pdk.png",
+      "mag_sha256": "545ef11b5c52d3540a313098210a69c3cd40e94e3bb69bc91d6ce46bed623906"
+    }
+  }
+}

@@ -274,14 +274,13 @@ def build_5g_macro_loads(macros: list[b5g.MacroMeta]) -> tuple[list[PortLoad], l
         wx, wy, _ = by[inst].port_world(port)
         return [(wx, wy)]
 
-    # --- 1. Quiet regulated domain VDD_Q (sourced on-chip at ldo_kelvin.quiet) ---
+    # --- 1. Quiet regulated domain VDD_Q (sourced on-chip at ldo_kelvin.quiet; PFD moved OFF VDD_Q to VDD_A!) ---
     i_vco_tt, i_vco_pk = 5.88, 8.06     # vco_5g_oct_cpex_20261125 & vco_5g_oct_xtemp_20261126 (TT 5.883mA, FF 1.95V max 8.055mA)
-    i_cp_tt, i_cp_pk = 0.39, 0.55       # top_cosim_5g_20261124 (p_cp=0.71mW @1.8V=0.39mA; FF peak ~0.55mA)
-    i_pfd_tt, i_pfd_pk = 0.09, 0.15     # top_cosim_5g_20261124 (p_pfd=0.16mW @1.8V=0.09mA; FF peak ~0.15mA)
-    i_bcp_tt, i_bcp_pk = 0.05, 0.08     # bias/v2 postlayout (icp=50.2uA TT, ~80uA peak)
-    i_lf_tt, i_lf_pk = 0.01, 0.02       # passive loop filter steady-state leakage / precharge buffer idle
-    i_vddq_tt = round(i_vco_tt + i_cp_tt + i_pfd_tt + i_bcp_tt + i_lf_tt, 4)
-    i_vddq_pk = round(i_vco_pk + i_cp_pk + i_pfd_pk + i_bcp_pk + i_lf_pk, 4)
+    i_cp_tt, i_cp_pk = 0.40, 0.55       # cp_5g_prog_pdk CPEX (self-contained 50uA bias + 200uA steering CP; FF peak 0.55mA)
+    i_sspd_tt, i_sspd_pk = 1.94, 2.90   # sspd_5g_20261127 CPEX (p_active=3.499mW/1.8V=1.944mA TT, standby 54uA; FF85 active ~2.90mA)
+    i_lf_tt, i_lf_pk = 0.01, 0.02       # lf_5g_prog_pdk passive 3rd-order filter + CMOS Rz switch static leakage
+    i_vddq_tt = round(i_vco_tt + i_cp_tt + i_sspd_tt + i_lf_tt, 4)
+    i_vddq_pk = round(i_vco_pk + i_cp_pk + i_sspd_pk + i_lf_pk, 4)
 
     # --- 2. HV18 LDO (VDD_HV33 -> supplies VDD_Q + LDO Iq; host -> VDD_BIAS) ---
     i_ldo_iq_tt, i_ldo_iq_pk = 0.16, 0.25   # ldo_v2_cur_signoff_20261124 (iq=0.155mA TT, 0.244mA worst corner FS+85C)
@@ -292,67 +291,73 @@ def build_5g_macro_loads(macros: list[b5g.MacroMeta]) -> tuple[list[PortLoad], l
     # --- 3. BIAS Top v2 (VDD_BIAS) ---
     i_bias_tt, i_bias_pk = 0.78, 0.96   # bias/v2/20261120T145746Z_postlayout (TT 0.781mA, 135-corner max 0.955mA)
 
-    # --- 4. 5G Clock Bay (VDD_A) ---
-    i_clk_tt, i_clk_pk = 6.42, 8.80     # top_cosim_5g_20261124 2x r5 @2.5G (11.17mW/1.8V=6.21mA + 0.21mA icml); FF85 scaled by r5 v6 CPEX 1.373x -> 8.80mA
-    i_div_tt, i_div_pk = 3.17, 3.55     # div_ab_5g_v2 CPEX (5.698mW/1.8V=3.166mA TT; FF 6.513mW/1.95V=3.34mA * 1.061 hot -> 3.55mA)
-    i_txq_tt, i_txq_pk = 2.48, 3.20     # top_cosim_5g_20261124 (p_txq=4.47mW/1.8V=2.48mA TT); pi_5g_study FF div_run=3.19mA -> 3.20mA
+    # --- 4. 5G Clock Bay + Isolated VDD_A PLL/Monitor (VDD_A) ---
+    i_clk_tt, i_clk_pk = 6.42, 8.80     # top_cosim_5g_20261124 2x r5 @2.5G (11.17mW/1.8V=6.21mA + 0.21mA icml); FF85 -> 8.80mA
+    i_div_tt, i_div_pk = 3.17, 3.55     # div_ab_5g_v2 CPEX (5.698mW/1.8V=3.166mA TT; FF+85C -> 3.55mA)
+    i_txq_tt, i_txq_pk = 2.48, 3.20     # top_cosim_5g_20261124 (p_txq=4.47mW/1.8V=2.48mA TT); FF -> 3.20mA
+    i_pfd_tt, i_pfd_pk = 0.35, 0.55     # pll_5g_upgrade_20261127 pfd_5g_prog_pdk CPEX (353uA avg @ 250MHz TT; FF peak 0.55mA)
+    i_mon_tt, i_mon_pk = 0.30, 0.45     # pll_5g_upgrade_20261127 pll_mon_5g_pdk v2 (2x comp + DAC ladders + PW; FF peak 0.45mA)
 
     # --- 5. 5G TX SST v5 (VDD_TX) ---
-    i_tx_tt, i_tx_pk = 15.91, 17.50     # tx_sst_5g_v5_20261125 CPEX FFE3 (28.64mW/1.8V=15.91mA TT; FF 1.95V -40C 30.38mW=15.58mA, hot FF+85C 1.101x StageB -> 17.50mA)
+    i_tx_tt, i_tx_pk = 15.91, 17.50     # tx_sst_5g_v5_20261125 CPEX FFE3 (28.64mW/1.8V=15.91mA TT; FF+85C -> 17.50mA)
 
-    # --- 6. 5G RX Top (VDD_RX: W3 CTLE + 4->8 PI v3 + 8x 5G Slicers + Deser16) ---
-    # TT: W3 CTLE 1.08 + PI/QDiv2 14.02 + 8x Slicer CPEX 5.49 + Deser16 3.31 = 23.90 mA
-    # Peak FF 1.95V +85C: W3 CTLE 1.11 + PI 17.28 + 8x Slicer 6.25 + Deser16 3.83 = 28.47 mA
-    i_rx_tt, i_rx_pk = 23.90, 28.47
+    # --- 6. 5G RX Top (VDD_RX: W3 CTLE + 4->8 PI v4 + 8x 5G Slicers + Deser16) ---
+    # Direct integrated `serdes_rx_cmos_top_5g_pdk_open_pex.spice` + 8.204 nH coil CPEX audit
+    # (`results/layout/rx_cmos_5g/pi_4ph_v4/rx_top_5g_power_audit_20261128.json`, 50uA BIAS v2):
+    # TT 1.80V 27C = 40.08mA (72.15mW); FF 1.95V -40C = 48.83mA (95.22mW); FF 1.95V +85C = 51.66mA (100.74mW)
+    i_rx_tt, i_rx_pk = 40.08, 51.66
 
     # --- 7. 5G Digital Top v4p1 (VDD_D: 6,484 std cells, 191.3 mm wire, 312.5/160 MHz) ---
     i_dig_tt, i_dig_pk = 7.00, 14.50
 
     vdd_loads: list[PortLoad] = [
         PortLoad("ldo_kelvin", "vin", "VDD_HV33", "metal5", pt("ldo_kelvin", "vin"), i_hv33_tt, i_hv33_pk,
-                 "VDD_Q sum + LDO Iq (ldo_v2_cur_signoff_20261124: 0.155mA TT / 0.244mA peak)"),
+                 "VDD_Q sum (incl. active SSPD) + LDO Iq (ldo_v2_cur_signoff_20261124)"),
         PortLoad("ldo_kelvin", "host", "VDD_BIAS", "metal2", pt("ldo_kelvin", "host"), i_ldo_host_tt, i_ldo_host_pk,
                  "HV18 LDO 1.8V host enable/trim interface"),
         PortLoad("bias_top_v2", "vdd", "VDD_BIAS", "metal3", pt("bias_top_v2", "vdd"), i_bias_tt, i_bias_pk,
                  "bias/v2/20261120T145746Z_postlayout: 0.781mA TT, 0.955mA 135-corner max"),
         PortLoad("lc_vco_oct", "vdd", "VDD_Q", "metal4", pt("lc_vco_oct", "vdd"), i_vco_tt, i_vco_pk,
                  "vco_5g_oct_cpex_20261125 & vco_5g_oct_xtemp_20261126: 5.883mA TT, 8.055mA FF 1.95V max"),
-        PortLoad("cp_v4", "vdd", "VDD_Q", "metal3", pt("cp_v4", "vdd"), i_cp_tt, i_cp_pk,
-                 "top_cosim_5g_20261124 stage1_pll: p_cp=0.71mW @1.8V (0.39mA TT, 0.55mA peak)"),
-        PortLoad("pfd", "vdd", "VDD_Q", "metal1", pt("pfd", "vdd"), i_pfd_tt, i_pfd_pk,
-                 "top_cosim_5g_20261124 stage1_pll: p_pfd=0.16mW @1.8V (0.09mA TT, 0.15mA peak)"),
-        PortLoad("bias_cp", "vcp", "VDD_Q", "metal2", pt("bias_cp", "vcp"), i_bcp_tt, i_bcp_pk,
-                 "bias/v2 postlayout: icp=50.2uA TT, 80uA peak"),
-        PortLoad("lf_k4", "vdd", "VDD_Q", "metal3", pt("lf_k4", "vdd"), i_lf_tt, i_lf_pk,
-                 "Passive loop filter steady-state precharge switch leakage"),
+        PortLoad("cp_5g_prog", "vdd", "VDD_Q", "metal3", pt("cp_5g_prog", "vdd"), i_cp_tt, i_cp_pk,
+                 "pll_5g_upgrade_20261127 cp_5g_prog_pdk CPEX (self-contained 50uA bias + steering CP)"),
+        PortLoad("sspd_5g", "vdd", "VDD_Q", "metal3", pt("sspd_5g", "vdd"), i_sspd_tt, i_sspd_pk,
+                 "sspd_5g_20261127 CPEX: 3.499mW/1.8V=1.94mA active TT (54uA standby), 2.90mA FF active peak"),
+        PortLoad("lf_5g_prog", "vdd", "VDD_Q", "metal3", pt("lf_5g_prog", "vdd"), i_lf_tt, i_lf_pk,
+                 "lf_5g_prog_pdk passive 3rd-order loop filter + CMOS Rz switch leakage"),
         PortLoad("clk_host_5g", "vdd_clk", "VDD_A", "metal5", pt("clk_host_5g", "vdd_clk"), i_clk_tt, i_clk_pk,
-                 "top_cosim_5g_20261124 2x r5 (11.17mW/1.8V+icml=6.42mA TT) * r5 v6 CPEX FF85/TT 1.373x -> 8.80mA"),
+                 "top_cosim_5g_20261124 2x r5 (6.42mA TT) * FF85 1.373x -> 8.80mA"),
         PortLoad("div_ab_5g_v2", "vdd", "VDD_A", "metal4", pt("div_ab_5g_v2", "vdd"), i_div_tt, i_div_pk,
-                 "div_ab_5g_v2_hardening_20261125 CPEX 5G /10: 5.698mW/1.8V=3.17mA TT, 3.55mA FF+85C"),
+                 "div_ab_5g_v2_hardening_20261125 CPEX 5G /10: 3.17mA TT, 3.55mA FF+85C"),
         PortLoad("tx_qdiv2_5g", "vdd", "VDD_A", "metal3", pt("tx_qdiv2_5g", "vdd"), i_txq_tt, i_txq_pk,
-                 "top_cosim_5g_20261124 p_txq=4.47mW/1.8V=2.48mA TT; pi_5g_study_20261124 FF 3.19mA -> 3.20mA"),
+                 "top_cosim_5g_20261124 p_txq=2.48mA TT; pi_5g_study_20261124 FF -> 3.20mA"),
+        PortLoad("pfd_5g_prog", "vdd", "VDD_A", "metal3", pt("pfd_5g_prog", "vdd"), i_pfd_tt, i_pfd_pk,
+                 "pll_5g_upgrade_20261127 pfd_5g_prog_pdk CPEX (moved OFF VDD_Q onto isolated VDD_A: 0.35mA TT / 0.55mA peak)"),
+        PortLoad("pll_mon_5g", "vdd", "VDD_A", "metal3", pt("pll_mon_5g", "vdd"), i_mon_tt, i_mon_pk,
+                 "pll_5g_upgrade_20261127 pll_mon_5g_pdk v2 low-profile monitor on VDD_A (0.30mA TT / 0.45mA peak)"),
         PortLoad("tx_sst_v5", "vdd", "VDD_TX", "metal5", pt("tx_sst_v5", "vdd"), i_tx_tt, i_tx_pk,
-                 "tx_sst_5g_v5_20261125 CPEX 5G FFE3: 28.64mW/1.8V=15.91mA TT; FF+85C 17.50mA sustained"),
+                 "tx_sst_5g_v5_20261125 CPEX 5G FFE3: 15.91mA TT; FF+85C 17.50mA sustained"),
         PortLoad("rx_top_5g", "vdd", "VDD_RX", "metal5", pt("rx_top_5g", "vdd"), i_rx_tt, i_rx_pk,
-                 "CTLE W3 CPEX (1.08/1.11mA) + 5G PI/QDiv2 (14.02/17.28mA) + 8x Slicer CPEX (5.49/6.25mA) + Deser16 (3.31/3.83mA)"),
+                 "Direct integrated rx_top_5g_pdk (PI v4) CPEX audit (rx_top_5g_power_audit_20261128.json): 40.08mA TT / 51.66mA FF+85C peak"),
         PortLoad("digital_v4", "VPWR", "VDD_D", "metal5", vpwr_pts, i_dig_tt, i_dig_pk,
-                 "digital_v4 v4p1 (6,484 std cells, 191.3mm wire, 312.5/160MHz): 7.00mA TT / 14.50mA peak across 9 East M5 stripes"),
+                 "digital_v4 v4p1 (6,484 std cells, 312.5/160MHz): 7.00mA TT / 14.50mA peak across 9 East M5 stripes"),
     ]
 
     # Exact KCL VSS returns (note ldo_kelvin.vss returns ONLY LDO Iq + host, NOT VDD_Q load!)
-    div_vss_pt = [(by["div_ab_5g_v2"].port_world("vss")[0], 545.8)]  # North end of div_ab M4 vss spine (build_chip_top_5g_pdk.py:508)
+    div_vss_pt = [(by["div_ab_5g_v2"].port_world("vss")[0], 545.8)]
     vss_loads: list[PortLoad] = [
         PortLoad("ldo_kelvin", "vss", "VSS", "metal4", pt("ldo_kelvin", "vss"), round(i_ldo_iq_tt + i_ldo_host_tt, 4), round(i_ldo_iq_pk + i_ldo_host_pk, 4),
                  "LDO quiescent + host return (VDD_Q current returns via quiet-domain macros)"),
         PortLoad("bias_top_v2", "vss", "VSS", "metal1", pt("bias_top_v2", "vss"), i_bias_tt, i_bias_pk, "Return of bias_top_v2"),
         PortLoad("lc_vco_oct", "vss", "VSS", "metal4", pt("lc_vco_oct", "vss"), i_vco_tt, i_vco_pk, "Return of lc_vco_oct"),
-        PortLoad("cp_v4", "vss", "VSS", "metal3", pt("cp_v4", "vss"), i_cp_tt, i_cp_pk, "Return of cp_v4"),
-        PortLoad("pfd", "vss", "VSS", "metal2", pt("pfd", "vss"), i_pfd_tt, i_pfd_pk, "Return of pfd"),
-        PortLoad("bias_cp", "vss", "VSS", "metal2", pt("bias_cp", "vss"), i_bcp_tt, i_bcp_pk, "Return of bias_cp"),
-        PortLoad("lf_k4", "vss", "VSS", "metal3", pt("lf_k4", "vss"), i_lf_tt, i_lf_pk, "Return of lf_k4"),
+        PortLoad("cp_5g_prog", "vss", "VSS", "metal3", pt("cp_5g_prog", "vss"), i_cp_tt, i_cp_pk, "Return of cp_5g_prog"),
+        PortLoad("sspd_5g", "vss", "VSS", "metal3", pt("sspd_5g", "vss"), i_sspd_tt, i_sspd_pk, "Return of sspd_5g"),
+        PortLoad("lf_5g_prog", "vss", "VSS", "metal3", pt("lf_5g_prog", "vss"), i_lf_tt, i_lf_pk, "Return of lf_5g_prog"),
         PortLoad("clk_host_5g", "vss", "VSS", "metal5", pt("clk_host_5g", "vss"), i_clk_tt, i_clk_pk, "Return of clk_host_5g"),
         PortLoad("div_ab_5g_v2", "vss", "VSS", "metal4", div_vss_pt, i_div_tt, i_div_pk, "Return of div_ab_5g_v2 (North M4 spine y=545.8)"),
         PortLoad("tx_qdiv2_5g", "vss", "VSS", "metal3", pt("tx_qdiv2_5g", "vss"), i_txq_tt, i_txq_pk, "Return of tx_qdiv2_5g"),
+        PortLoad("pfd_5g_prog", "vss", "VSS", "metal3", pt("pfd_5g_prog", "vss"), i_pfd_tt, i_pfd_pk, "Return of pfd_5g_prog"),
+        PortLoad("pll_mon_5g", "vss", "VSS", "metal3", pt("pll_mon_5g", "vss"), i_mon_tt, i_mon_pk, "Return of pll_mon_5g"),
         PortLoad("tx_sst_v5", "vss", "VSS", "metal5", pt("tx_sst_v5", "vss"), i_tx_tt, i_tx_pk, "Return of tx_sst_v5"),
         PortLoad("rx_top_5g", "vss", "VSS", "metal5", pt("rx_top_5g", "vss"), i_rx_tt, i_rx_pk, "Return of rx_top_5g"),
         PortLoad("digital_v4", "VGND", "VSS", "metal5", vgnd_pts, i_dig_tt, i_dig_pk, "Return of digital_v4 across 10 East M5 VGND stripes"),
@@ -871,10 +876,11 @@ def plot_ir_em_5g_report(
         "ldo_kelvin": "HV18 LDO\nKelvin",
         "lc_vco_oct": "5G Oct LC-VCO\n+ QDiv2 (R90)",
         "bias_top_v2": "BIAS v2",
-        "lf_k4": "LF k4",
-        "cp_v4": "CP v4",
-        "pfd": "PFD",
-        "bias_cp": "B_CP",
+        "lf_5g_prog": "LF 3rd-Ord\n(VSS-ref)",
+        "cp_5g_prog": "CP v5",
+        "sspd_5g": "SSPD 5G",
+        "pfd_5g_prog": "PFD\n(VDD_A)",
+        "pll_mon_5g": "PLL Mon v2\n(VDD_A)",
         "clk_host_5g": "CLK Host\n2x r5",
         "div_ab_5g_v2": "Div A/B\n(/8,/10)",
         "tx_qdiv2_5g": "TX QDiv2",
@@ -896,14 +902,10 @@ def plot_ir_em_5g_report(
             ax_map.text(cx, cy + 8.0, lbl, ha="center", va="center", fontsize=6.3, fontweight="bold", color="#334155", rotation=90, zorder=4)
         elif m.inst == "tx_qdiv2_5g":
             ax_map.text(cx, cy, lbl, ha="center", va="center", fontsize=5.9, fontweight="bold", color="#334155", rotation=90, zorder=4)
-        elif m.inst == "pfd":
+        elif m.inst in ("pfd_5g_prog", "cp_5g_prog", "sspd_5g"):
             ax_map.text(cx, cy, lbl, ha="center", va="center", fontsize=5.8, fontweight="bold", color="#334155", zorder=4)
-        elif m.inst == "bias_cp":
-            ax_map.text(cx - 8.0, cy - 10.0, lbl, ha="center", va="top", fontsize=5.4, fontweight="bold", color="#475569", zorder=4)
-        elif m.inst in ("lf_k4", "cp_v4"):
-            ax_map.text(cx, cy, lbl, ha="center", va="center", fontsize=6.8, fontweight="bold", color="#334155", zorder=4)
-        elif m.inst == "clk_host_5g":
-            ax_map.text(cx, cy, lbl, ha="center", va="center", fontsize=6.8, fontweight="bold", color="#334155", zorder=4)
+        elif m.inst in ("lf_5g_prog", "pll_mon_5g", "clk_host_5g"):
+            ax_map.text(cx, cy, lbl, ha="center", va="center", fontsize=6.6, fontweight="bold", color="#334155", zorder=4)
         elif m.inst == "tx_sst_v5":
             ax_map.text(cx, m.y + 178.0, lbl, ha="center", va="center", fontsize=8.0, fontweight="bold", color="#1e293b", zorder=4)
         elif m.inst == "rx_top_5g":
@@ -978,11 +980,11 @@ def plot_ir_em_5g_report(
     # Pad feed markers (6 external VDD pads + ALL drawn VSS root pads) & ON-CHIP LDO source marker for VDD_Q
     by_m = {m.inst: m for m in macros}
     pad_label_offsets = {
-        "VDD_HV33": (-33, 540, -48, 565, "right"),
+        "VDD_HV33": (-33, core_h - 110, -48, core_h - 85, "right"),
         "VDD_BIAS": (-33, 300, -48, 326, "right"),
-        "VDD_A":    (460, 683, 460, 712, "center"),
-        "VDD_D":    (720, 683, 720, 712, "center"),
-        "VDD_RX":   (969, 120, 984, 120, "left"),
+        "VDD_A":    (460, core_h + 33, 460, core_h + 62, "center"),
+        "VDD_D":    (720, core_h + 33, 720, core_h + 62, "center"),
+        "VDD_RX":   (core_w + 33, 120, core_w + 48, 120, "left"),
         "VDD_TX":   (490, -33, 490, -64, "center"),
     }
     for pnm, (px, py, tx, ty, ha) in pad_label_offsets.items():
@@ -1013,7 +1015,7 @@ def plot_ir_em_5g_report(
     pq_x, pq_y, _ = by_m["ldo_kelvin"].port_world("quiet")
     ax_map.scatter([pq_x], [pq_y], s=82, marker="*", facecolor="#dc2626", edgecolor="#ffffff", lw=0.8, zorder=16)
     ax_map.annotate(
-        "VDD_Q Source\n(On-Chip LDO)", xy=(pq_x, pq_y), xytext=(222, 556),
+        "VDD_Q Source\n(On-Chip LDO)", xy=(pq_x, pq_y), xytext=(222, pq_y - 34),
         ha="center", va="center", fontsize=6.7, fontweight="bold", color="#991b1b",
         bbox=dict(boxstyle="round,pad=0.20", fc="#fef2f2", ec="#dc2626", lw=0.9),
         arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.0), zorder=17,
@@ -1031,17 +1033,19 @@ def plot_ir_em_5g_report(
     vco_dv, vco_gv = _vdd_vss("VDD_Q", "lc_vco_oct.vdd", "lc_vco_oct.vss")
     dig_dv, dig_gv = _vdd_vss("VDD_D", "digital_v4.VPWR", "digital_v4.VGND")
     ldo_dv, ldo_gv = _vdd_vss("VDD_HV33", "ldo_kelvin.vin", "ldo_kelvin.vss")
+    vco_vdd_xy = by_m["lc_vco_oct"].port_world("vdd")[:2]
+    ldo_vin_xy = by_m["ldo_kelvin"].port_world("vin")[:2]
 
     mid_note = (
         "24 µm Central M5 VSS Spine\n(Moats Zero-DC Kelvin Shield)"
         if dom_res["VSS"]["peak"]["max_macro_ir_mv"] < 30.0
-        else "Moat x=397 Chokepoint\n(1.6µm M2||1.2µm M1 + 2×2 v23)"
+        else "Moat x=397 Chokepoint"
     )
     mid_col = "#0f766e" if dom_res["VSS"]["peak"]["max_macro_ir_mv"] < 30.0 else "#991b1b"
     callouts = [
-        ((272.6, 651.5), (168, 626), f"HV33 LDO: VDD {ldo_dv:.1f} mV", "#c2410c"),
+        (ldo_vin_xy, (168, core_h - 24), f"HV33 LDO: VDD {ldo_dv:.1f} mV", "#c2410c"),
         ((385.0, 415.0), (204, 434), mid_note, mid_col),
-        ((300.0, 225.0), (146, 248), f"VCO/Q Peak:\nVDD {vco_dv:.1f} | VSS {vco_gv:.1f} mV", "#b91c1c"),
+        (vco_vdd_xy, (146, vco_vdd_xy[1] + 24), f"VCO/Q Peak:\nVDD {vco_dv:.1f} | VSS {vco_gv:.1f} mV", "#b91c1c"),
         ((523.0, 355.0), (680, 594), f"VDD_A Worst (TX QDiv2):\nVDD {tq_dv:.1f} | VSS {tq_gv:.1f} mV", "#6d28d9"),
         ((939.0, 467.2), (750, 502), f"Digital v4p1 (9/10 stripes):\nVDD {dig_dv:.1f} | VSS {dig_gv:.1f} mV", "#1d4ed8"),
         ((406.0, 144.7), (492, 62),  f"TX Peak Drop:\nVDD {tx_dv:.1f} | VSS {tx_gv:.1f} mV", "#b45309"),
@@ -1062,7 +1066,7 @@ def plot_ir_em_5g_report(
     ax_map.set_xlabel("Die X (µm)", fontsize=9.0, fontweight="bold")
     ax_map.set_ylabel("Die Y (µm)", fontsize=9.0, fontweight="bold")
     ax_map.tick_params(labelsize=8.0)
-    ax_map.set_title("(a) Real-Geometry 2D Peak IR-Drop & Return-Bounce Map on 936 × 650 µm Plan-C Die", fontsize=10.2, fontweight="bold", pad=8)
+    ax_map.set_title(f"(a) Real-Geometry 2D Peak IR-Drop & Return-Bounce Map on {core_w:.0f} × {core_h:.0f} µm 5G v2 Die", fontsize=10.2, fontweight="bold", pad=8)
 
     # =========================================================================
     # Panel (b) [Top Right]: Per-Domain Static IR Drop (VDD + VSS = Total, TT vs Peak)
@@ -1182,7 +1186,7 @@ def plot_ir_em_5g_report(
     )
 
     fig.suptitle(
-        "SKY130A 5.0 Gb/s Plan-C SerDes (serdes_5g_top_pdk, 936 × 650 µm) — Real-Geometry 2D FVM Static IR-Drop & DC EM Audit",
+        f"SKY130A 5.0 Gb/s Plan-C v2 SerDes (serdes_5g_top_pdk, {core_w:.0f} × {core_h:.0f} µm) — Real-Geometry 2D FVM Static IR-Drop & DC EM Audit",
         fontsize=12.4, fontweight="bold", y=0.975, color="#0f172a",
     )
     fig.subplots_adjust(left=0.055, right=0.985, top=0.915, bottom=0.115)
@@ -1195,15 +1199,20 @@ def plot_ir_em_5g_report(
 def main() -> None:
     t0 = time.time()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mag", type=Path, default=REPO / "results/layout/chip_top_5g_20261126/plan_v4p1/serdes_5g_top_pdk.mag")
-    ap.add_argument("--out-dir", type=Path, default=REPO / "results/layout/chip_top_5g_20261126/ir_em_5g")
-    ap.add_argument("--fig", type=Path, default=REPO / "docs/figures/layout/serdes_5g_ir_em_20261126.png")
+    ap.add_argument("--plan", choices=("v2_roomy", "v2_compact"), default="v2_roomy")
+    ap.add_argument("--mag", type=Path, default=None)
+    ap.add_argument("--out-dir", type=Path, default=None)
+    ap.add_argument("--fig", type=Path, default=None)
     ap.add_argument("--max-cell-um", type=float, default=10.0)
     args = ap.parse_args()
+    mag_path = args.mag or (REPO / f"results/layout/chip_top_5g_20261128/plan_{args.plan}/serdes_5g_top_pdk.mag")
+    out_dir = args.out_dir or (REPO / f"results/layout/chip_top_5g_20261128/ir_em_{args.plan}")
+    fig_path = args.fig or (out_dir / f"serdes_5g_ir_em_{args.plan}.png")
+    args.mag, args.out_dir, args.fig = mag_path, out_dir, fig_path
 
     scale_um, rects, labels, labels_all = parse_mag_geometry(args.mag)
     dom_geom = extract_power_domains(rects, labels)
-    core_w, core_h, macros, decaps = b5g.build_5g_floorplan_spec("v4p1")
+    core_w, core_h, macros, decaps = b5g.build_5g_floorplan_spec("v4p1", layout_plan=args.plan)
     by_m = {m.inst: m for m in macros}
     vdd_loads, vss_loads = build_5g_macro_loads(macros)
 
@@ -1216,14 +1225,16 @@ def main() -> None:
             vss_drawn_sources.append((lyr, (vx - 7.0, vy - 1.0, vx + 7.0, vy + 1.0)))
         else:  # South or North horizontal 14 um M5 ring leg
             vss_drawn_sources.append((lyr, (vx - 1.0, vy - 7.0, vx + 1.0, vy + 7.0)))
+    hv33_y = labels["VDD_HV33"][2]
+    rx_y = labels["VDD_RX"][2]
     source_boxes: dict[str, list[tuple[str, tuple[float, float, float, float]]]] = {
-        "VDD_HV33": [("metal5", (-39.0, 539.0, -27.0, 541.0))],
+        "VDD_HV33": [("metal5", (-39.0, hv33_y - 1.0, -27.0, hv33_y + 1.0))],
         "VDD_BIAS": [("metal5", (-37.0, 299.0, -29.0, 301.0))],
         "VDD_Q":    [("metal5", (pqx - 2.2, pqy - 2.2, pqx + 2.2, pqy + 2.2))],
         "VDD_A":    [("metal5", (459.0, core_h + 27.0, 461.0, core_h + 39.0))],
         "VDD_D":    [("metal5", (719.0, core_h + 26.0, 721.0, core_h + 40.0))],
         "VDD_TX":   [("metal5", (489.0, -39.0, 491.0, -27.0))],
-        "VDD_RX":   [("metal5", (core_w + 26.0, 119.0, core_w + 40.0, 121.0))],
+        "VDD_RX":   [("metal5", (core_w + 26.0, rx_y - 1.0, core_w + 40.0, rx_y + 1.0))],
         "VSS":      vss_drawn_sources,
     }
 
@@ -1347,7 +1358,7 @@ def main() -> None:
 
     report = {
         "cell": "serdes_5g_top_pdk",
-        "mag_source": str(args.mag.relative_to(REPO)),
+        "mag_source": str(args.mag.resolve().relative_to(REPO)),
         "mag_scale_um": scale_um,
         "core_um": [core_w, core_h],
         "resistance_corner_primary": "worst_case_hot_100C",
@@ -1384,7 +1395,7 @@ def main() -> None:
         },
         "vss_4pad_gssg_sensitivity": strip_plot_arrays({"VSS_4PAD": vss_4pad_res})["VSS_4PAD"],
         "hotspots_ge_80pct_em": hotspots,
-        "figure": str(args.fig.relative_to(REPO)),
+        "figure": str(args.fig.resolve().relative_to(REPO)),
         "elapsed_s": round(time.time() - t0, 2),
     }
 

@@ -6,7 +6,7 @@
                                 1:1 (72 cardinal perimeter ports, ready to mate with `serdes_digital_top_v4`).
 
 Integrated Signed-Off PDK Sub-Macros:
-  1. `serdes_rx_pi_4ph_5g_pdk`        (`variants/v5g_4ph_v3_pdk/`): 2.5 GHz 4->8 octature + 64-code CMOS PI + hardened 1.25 GHz QDiv2
+  1. `serdes_rx_pi_4ph_5g_pdk`        (`variants/v5g_4ph_v4_pdk/`): 2.5 GHz 4->8 octature + 64-code cold-MC/high-PPM CMOS PI v4 + boosted-aligner 1.25 GHz QDiv2
   2. `serdes_rx_ctle_shunt_5g_w3_pdk` (`variants/ctle_shunt_5g_w3_pdk/`): W3 gm/Id=10.7 5G shunt-peaked CTLE + compact 57.6x57.6 um 8.204 nH M4+M2 stacked inductor (0% M5)
   3. `serdes_rx_term_pdk`             (`variants/v2_pdk/`): 50 Ohm split RX input termination
   4. `serdes_bias_ctle_v2`            (inline exact PDK LVT diode mirror adjacent to CTLE vbias)
@@ -61,7 +61,7 @@ if str(LAYOUT_VERIF_DIR) not in sys.path:
     sys.path.insert(0, str(LAYOUT_VERIF_DIR))
 import route_manhattan as rm  # noqa: E402
 SPICE_DIR = REPO / "analog/rx/cmos_rx/spice"
-PI_5G_DIR = HERE / "variants" / "v5g_4ph_v3_pdk"
+PI_5G_DIR = HERE / "variants" / "v5g_4ph_v4_pdk"
 CTLE_5G_W3_DIR = HERE / "variants" / "ctle_shunt_5g_w3_pdk"
 V2_DIR = HERE / "variants" / "v2_pdk"
 V2P3_DIR = HERE / "variants" / "v2p3_pdk"
@@ -539,8 +539,8 @@ def build_rx_cmos_top_5g_pdk(
     via3_pad(c, x_vss_pi_w, y_pi_vss)
     c.wire("metal4", [(x_vss_pi_w, y_m5_vss_lo), (x_vss_pi_w, y_pi_vss)], 0.800)
     via4_pad(c, x_vss_pi_w, y_m5_vss_lo)
-    if pi_dir.name in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk"):
-        # v5g_4ph_v2_pdk / v3_pdk have wide M4-free vertical alleys at x in [41.64..50.64] (9.0 um) & [149.91..162.07] (12.2 um)
+    if pi_dir.name in ("v5g_4ph_v2_pdk", "v5g_4ph_v3_pdk", "v5g_4ph_v4_pdk"):
+        # v5g_4ph_v2_pdk / v3_pdk / v4_pdk have wide M4-free vertical alleys at x in [41.64..50.64] (9.0 um) & [149.91..162.07] (12.2 um)
         for x_vss_drop in (46.200, 156.000):
             via3_pad(c, x_vss_drop, y_pi_vss)
             c.wire("metal4", [(x_vss_drop, y_m5_vss_lo), (x_vss_drop, y_pi_vss)], 0.800)
@@ -647,8 +647,8 @@ def build_rx_cmos_top_5g_pdk(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--pi-variant", default="v5g_4ph_v3_pdk",
-                    help="4-phase 5G PI variant subdir under variants/ (default: v5g_4ph_v3_pdk)")
+    ap.add_argument("--pi-variant", default="v5g_4ph_v4_pdk",
+                    help="4-phase 5G PI variant subdir under variants/ (default: v5g_4ph_v4_pdk)")
     ap.add_argument("--slicer-variant", choices=["slicer_5g_pdk", "v2p3_pdk"], default="slicer_5g_pdk",
                     help="Slicer variant: slicer_5g_pdk (5G StrongARM 1:1 drop-in, default) or v2p3_pdk (4G double-tail)")
     ap.add_argument("--ctle-variant", choices=["ctle_shunt_5g_w3_pdk", "w3"], default="ctle_shunt_5g_w3_pdk",

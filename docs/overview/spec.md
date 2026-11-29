@@ -1,16 +1,16 @@
 # 规格与 PVT 政策
 
-核心规格与 PVT 政策于 2026-10-30/31 与所有者确认，2026-11-26 主推 **双速 4/5 Gb/s Plan-C** 沿用同一质量门槛。现行覆盖与实际验证边界见[当前状态](../status/current.md)。
+核心规格与 PVT 政策于 2026-10-30/31 与所有者确认。**2026-11-28 所有者确认：4.0 Gb/s 不再作为 Plan-C 的独立规格工作点**，主速率为 5.0 Gb/s，收发变速需求统一由分频/过采样实现（方案见[下一版路线](../status/next_iteration.md#2-时钟与速率架构)）；既有 4G 证据保留为历史对照，质量门槛不变。现行覆盖与实际验证边界见[当前状态](../status/current.md)。
 
 ## 目标
 
-| 项目 | 5.0 Gb/s 双速主线（Plan-C） | 4.0 Gb/s 无电感环振基线（`v1.0`） | 说明 |
+| 项目 | 5.0 Gb/s 主线（Plan-C v2） | 4.0 Gb/s 无电感环振基线（`v1.0`） | 说明 |
 |---|---|---|---|
 | **工艺** | SKY130A（安装 id `c6d73a35…`，见 [pdk.toml](../../config/pdk.toml)） | 同左 | 1.8 V MOS（LVT 用于高速路径），LDO 用 3.3 V HV 器件 |
 | **供电** | `1.8 V` 名义（PVT `1.65–1.95 V`）+ `3.3 V` HV18 LDO 输入 | 同左 | 1.95 V 为 SKY130 1.8 V MOS 公开模型有效上限 |
-| **线速** | **双速 5.0 Gb/s（UI = 200 ps）/ 4.0 Gb/s（UI = 250 ps）NRZ** | 4.0 Gb/s（UI = 250 ps）NRZ | 原始线速，不含编码开销 |
-| **并行接口** | 线侧 `16 bit × 312.5 / 250 MHz` ↔ 宿主 `32 bit × 160 MHz` | `16 bit × 250 MHz` | bit0 先发；32-bit 降频宿主闭合 1.65 V 冷角时序 |
-| **参考时钟** | 默认 `250 MHz`（规划 `50–500 MHz`） | 默认 `250 MHz` | 5G: `f_VCO = 20 × f_ref`（÷2 后 ÷10）；4G: `8 × f_ref` |
+| **线速** | **5.0 Gb/s（UI = 200 ps）NRZ**；派生 `2.5 / 1.25 Gb/s` 规划走过采样或数据分频 | 4.0 Gb/s（UI = 250 ps）NRZ | 原始线速，不含编码开销；4 Gb/s 不再是 Plan-C 验收工作点 |
+| **并行接口** | 线侧 `16 bit × 312.5 MHz` ↔ 宿主 `32 bit × 160 MHz` | `16 bit × 250 MHz` | bit0 先发；宿主域 STA 按 `180 MHz` 闭合 |
+| **参考时钟** | 默认 `250 MHz`；规划可编程整数反馈 `N` 支持 `100 / 125 / 156.25 MHz` 等 | 默认 `250 MHz` | 5G: `f_VCO = 20 × f_ref`（÷2 后 ÷10） |
 | **VCO** | `5.0 GHz` 八边形 LC-VCO + 正交 ÷2（`2.5 GHz` I/Q） | `2.0 GHz` 四级差分 CML 环振（八相） | 5G 单码覆盖 `125 °C` 全温冻锁 |
 | **信道** | `100 Ω` 差分 PCB（`C2` 6 dB 设计基线，`C3` 10 dB 挑战场景） | 同左 | 合成信道族见 [channel_model.md](../design/channel_model.md) |
 | **RX 频偏** | `±300 ppm` | `±300 ppm` | 二阶 BBPD CDR 跟踪，见 [数字顶层](../design/digital_top_v3.md) |
@@ -43,7 +43,7 @@
 
 系统级抖动与误码预算随 [I-TOP-06](../status/open_issues.md) 纳入最终 Pad/ESD、封装与实装 PDN 寄生后统一收口。两条路线的当前模块级相噪与抖动基线如下：
 
-- **5.0 Gb/s LC-PLL（`lc_vco_5g_oct_pdk`）**：八边形 LC 谐振腔显著压缩高频相噪（真 CPEX 1 MHz 偏移标称及偏斜角实测约 `−108.9 .. −118.7 dBc/Hz`，`SS +85 °C` 24/24 失配 MC 的 I/Q 误差 `σ = 0.645 ps`），相对环振留出充裕的随机抖动余量，台账见 [serdes_5g_signoff_20261126.json](../../results/catalog/serdes_5g_signoff_20261126.json)。
+- **5.0 Gb/s LC-PLL（`lc_vco_5g_oct_pdk`）**：八边形 LC 谐振腔显著压缩高频相噪（真 CPEX 1 MHz 偏移标称及偏斜角实测约 `−108.9 .. −118.7 dBc/Hz`，`SS +85 °C` 24/24 失配 MC 的 I/Q 误差 `σ = 0.645 ps`），相对环振留出充裕的随机抖动余量，台账见 [serdes_5g_signoff_20261128.json](../../results/catalog/serdes_5g_signoff_20261128.json)。
 - **4.0 Gb/s 环振 PLL v4（`r6` + PTAT `28/66`）**：详细 ISF 相噪、环路滤波与 CDR 传递函数模型见 [pll_vco_r6_perf.md](../design/pll_vco_r6_perf.md)（TT `L(1M/10M) = −88.5/−109.2 dBc/Hz`，10 kHz–100 MHz 积分 RMS 抖动 `1.91 ps` TT / `2.29 ps` 最差，CDR 后 `14.07σ = 0.272–0.296 UI`）。
 
 **环路级通用预算门槛（收口时在 PVT × 无源角复核）：**
@@ -61,8 +61,8 @@
 
 ## PPA
 
-PPA 排在功能、PVT 与噪声之后。实测版图面积汇总见 [芯片面积](area.md)：
-- **5.0 Gb/s 双速 Plan-C（`serdes_5g_top_pdk`）**：核心 `936 × 650 µm = 0.6084 mm²`（13 颗有源宏 `70.3%` + 131 块紧缩去耦瓦片 `10.9%`）；
+PPA 排在功能、PVT 与噪声之后。实测版图面积汇总见 [芯片面积](area.md)，功耗阶梯与降耗路线见[下一版路线](../status/next_iteration.md#3-功耗优化阶梯按改动从小到大)：
+- **5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，`v2_roomy`）**：核心 `936 × 684 µm = 0.6402 mm²`（14 颗有源宏 `68.4%` + 139 块低 ESR v2 去耦瓦片 `9.4%`）；片级电流分配账 TT `~136 mW`（`27 pJ/bit`，单通道全双工含 PLL），RX 电流口径待按 [I-TOP-03](../status/open_issues.md) 复核；
 - **4.0 Gb/s 无电感环振基线（`v1.0` / `full_v8`）**：核心 `845.4 × 601.4 µm = 0.5084 mm²`，分域估算净功耗约 `~67.5 mW`（TT，明细见 [chip_floorplan_20261123.md](../layout/chip_floorplan_20261123.md)）。
 
 ## 已确认的取舍（2026-10-31）

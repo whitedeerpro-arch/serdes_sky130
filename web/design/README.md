@@ -28,7 +28,7 @@ uv run python -m serdes_flow.design_viewer --open
 
 ## 查看证据
 
-「证据」可直接预览模块波形与版图。点击图可查看原图，点「查看验证边界」可读激励、负载、修订和结论。搜索支持图名，例如 `Plan-C`、`LC-VCO` 或 `SAFF-TSPC`。总览提供[当前状态](../../docs/status/current.md)、[5G 签核台账](../../results/catalog/serdes_5g_signoff_20261126.json)与[执行计划](../../docs/status/prelayout_plan.md)入口。
+「证据」可直接预览模块波形与版图。点击图可查看原图，点「查看验证边界」可读激励、负载、修订和结论。搜索支持图名，例如 `Plan-C`、`LC-VCO` 或 `SAFF-TSPC`。总览提供[当前状态](../../docs/status/current.md)、[5G v2 签核台账](../../results/catalog/serdes_5g_signoff_20261128.json)与[执行计划](../../docs/status/prelayout_plan.md)入口。
 
 ## 数据与归属
 

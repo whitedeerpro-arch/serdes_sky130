@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
-"""Real Physical 5G SerDes Chip-Top Assembler, Multi-Layer Router & Verifier (`serdes_5g_top_pdk`, Plan B / Plan C).
+"""Real Physical 5G SerDes Chip-Top Assembler, Multi-Layer Router & Verifier (`serdes_5g_top_pdk`, v2).
 
-Assembles ALL 13 real verified SKY130A 5G PDK macros + 8 compacted 5G Direct/Damped/HV33 hybrid
-decap banks (`decap_5g_tiles.py`, 20.8 x 17.2 um, DRC=0) into a hierarchical Magic `.mag` chip top
-(`936 x 642 um = 0.6009 mm^2` for Plan C `v4p1`, `-22.7%` vs Plan A), wires:
-  - Closed 14 um M5 VSS perimeter ring + Dual P+ Substrate Guard Moat (`x=387, 397`)
-  - 7 separated outer M5 supply rails (`VDD_HV33`, `VDD_BIAS`, `VDD_Q`, `VDD_A`, `VDD_D`, `VDD_RX`, `VDD_TX`)
-  - 13/13 macros' VDD & VSS power straps + 8/8 decap banks tied to exact domains
-  - Pragmatic multi-layer signal routing:
-      * 2L M4 straight-needle (`0` crossings, `0` vias) for RX 33-bit data/edge/clock bus
-      * 3L M2/M3/M4 stacked routing for TX 17-bit data bus & 24-bit RX PI control (`a/b/f`)
-      * Mirror-symmetric 2.5 GHz CML I/Q (`lc_vco_oct -> clk_host_5g`), 2.5 GHz CMOS I/Q
-        (`clk_host_5g -> rx_top_5g / tx_qdiv2_5g / div_ab_5g_v2`), and 1.25 GHz 4-phase TX clocks
-      * Full PLL loop (`pfd -> cp_v4 -> lf_k4 -> lc_vco_oct`, `div_ab_5g_v2.fb250 -> pfd.fb`)
-      * Complete BIAS distribution (`vbg`, `i_ldo0`, `i_ldo1`, `icp/vbn/vbp`, `icml`, `ictle`, `vcm`, `pref`)
-      * 90-degree orthogonal South `TX_PAD_P/N` & East `RX_IN_P/N` differential pad exits
-  - Fast Python Union-Find + spacing/overlap pre-audit (`<1s`) + real Magic `drc(full)` (`--drc`)
-    + real Magic hierarchical `extract all; ext2spice lvs` connectivity/short proof (`--extract`).
+Assembles ALL 14 real verified SKY130A 5G PDK macros + 8 low-ESR v2 hybrid decap banks
+(`decap_5g_tiles_v2.py`, 20.8 x 17.2 um, M5=0% inside tiles, DRC=0) + 16.5-Ohm HV33 sub-bank
+poly-resistor damper (`decap_5g_v2_hv33_rdamp15`, DRC=0) into a hierarchical Magic `.mag` chip top:
+  - `v2_roomy`   (default, PHY-as-SoC-IP mainline): `936 x 684 um = 0.6402 mm^2`
+      * Full `61 um` North / `65+ um` South / `63 um` SE LC-coil EM keepouts (`>= 45 um` openEMS knee)
+      * Full `24`-tile `DEC_A` (`28.5 pF`) + `32`-tile `DEC_Q` (`42.1 pF`) = `139` tiles (`163.9 pF` real TT)
+  - `v2_compact` (Phase-3 VAR area-minimized comparison): `936 x 650 um = 0.6084 mm^2` (`+0%` vs v1)
+      * Exact `45 um` North / `51-62 um` South LC-coil EM keepouts; `12`-tile `DEC_A` (`14.2 pF`), `127` tiles (`149.7 pF`)
+
+Key Phase-2 architectural upgrades over v1 (`chip_top_5g_20261126`):
+  1. Upgraded 5G PLL core: programmable 3rd-order `lf_5g_prog_pdk` (100% VSS-ref), `cp_5g_prog_pdk`
+     (self-contained 50 uA bias, 100-400 uA gear-shift, Hi-Z `cp_en`), `pfd_5g_prog_pdk` moved OFF `VDD_Q`
+     onto isolated `VDD_A` (`fb250` 100% East of guard moat, `-23 dB` EM isolation), `pll_mon_5g_pdk` v2
+     low-profile monitor (`120.3 x 53.4 um`, `VDD_A`), and switchable `sspd_5g_pdk` low-jitter path (`VDD_Q`).
+  2. Repaired `lc_vco_5g_oct_pdk` (M4 guard-ring bridges; hierarchical LVS proves `act0/vdd == VDD_Q != VSS`)
+     + EM-hardened open-loop M5 VSS grid (`50 um` NW slit in West M5 VSS ring + East-turning VCO VSS return
+     into `24 um` Central M5 VSS Spine -> ZERO closed M5 eddy loop enclosing the West inductor!).
+  3. Low-ESR Decap v2 (`M5=0%`, double-ended poly, multi-cut vias) + `strap_decap_bank_v2` interdigitated
+     M4/M5 comb meshes across all 8 domains: ZERO P+ guard-moat VSS connections, ZERO 0.90 um M2 U-turns,
+     ZERO `DEC_Q` 370 um outer-ring detour, and real `16.5 Ohm` 3.3V-SOA damper inside `DEC_HV33`.
+  4. Non-None explicit hierarchical `ext2spice lvs` audit verifying every macro power/signal connection,
+     including deep subcircuit inspection of `vco5g_lc_div2_oct_pdk` (`Xact0` `vdd == VDD_Q != act0/vss == VSS`),
+     `pfd_5g_prog.vdd == VDD_A != VDD_Q`, and `DEC_HV33` damper series impedance isolation.
 
 ZERO ngspice required. Preserves all frozen 4G and baseline files untouched.
 """
@@ -44,11 +51,18 @@ for p in (HERE, REPO / "analog/tx/sst/layout"):
         sys.path.insert(0, str(p))
 
 import build_chip_top_pdk as b4g  # noqa: E402
-import decap_5g_tiles as d5g  # noqa: E402
+import decap_5g_tiles_v2 as d2  # noqa: E402
 import magicutil as mu  # noqa: E402
 from sst_layout_common import grid  # noqa: E402
 
 SCALE = 200  # 5 nm grid
+
+# Real ngspice-calibrated TT 27 C v2 tile capacitances (decap_5g_v2_20261127/summary.json)
+CAP_V2_TT_PF = {
+    "direct_1v8": 1.395,
+    "damped_1v8": 1.083,
+    "hv33": 0.794,
+}
 
 
 def u(um: float) -> int:
@@ -109,7 +123,10 @@ class DecapBank:
     y: float
     w: float
     h: float
-    damp_mode: str = "50pct"
+    damp_mode: str = "67pct"
+    target_nx: int | None = None
+    target_ny: int | None = None
+    target_damped: int | None = None  # exact damped tile count (if specified)
 
 
 def parse_mag_bbox_and_ports(
@@ -220,12 +237,18 @@ def count_1d_crossings(pairs: list[tuple[float, float]]) -> int:
     return cnt
 
 
-def build_5g_floorplan_spec(digital_variant: str = "v4p1") -> tuple[float, float, list[MacroMeta], list[DecapBank]]:
-    """Construct exact Plan-C (v4p1) zero-overlap, zero-alley-conflict 5G chip-top spec."""
+def build_5g_floorplan_spec(
+    digital_variant: str = "v4p1",
+    layout_plan: str = "v2_roomy",
+) -> tuple[float, float, list[MacroMeta], list[DecapBank]]:
+    """Construct exact zero-overlap 14-macro 5G v2 chip-top spec (`v2_roomy` or `v2_compact`)."""
     if digital_variant != "v4p1":
         raise ValueError(
             f"Unsupported digital_variant={digital_variant!r}; only 'v4p1' (hd_pnr_v4p1_5g_coopt) is supported."
         )
+    if layout_plan not in ("v2_roomy", "v2_compact"):
+        raise ValueError(f"Unsupported layout_plan={layout_plan!r}; expected 'v2_roomy' or 'v2_compact'.")
+
     dig_dir = "digital/pnr/variants/hd_pnr_v4p1_5g_coopt/serdes_digital_top_v4"
     dig_def = REPO / dig_dir / "serdes_digital_top_v4.def"
     dig_gds_rel = f"{dig_dir}/serdes_digital_top_v4.gds"
@@ -241,29 +264,39 @@ def build_5g_floorplan_spec(digital_variant: str = "v4p1") -> tuple[float, float
             domain=domain, group=group, color=color,
         )
 
-    # Plan C (`936 x 642 um = 0.6009 mm^2`, -22.7% vs Plan A):
-    # Preserves EXACT rx_x - dig_x = 70.0 um alignment so all 33 RX data/edge/clk pins have 0 crossings!
-    # Widens:
-    #   - West-of-moat VDD_Q Kelvin spine: x=[372.5..385.5] (13 um)
-    #   - East-of-moat fb250/VDD_TX alley: x=[398.5..408.0] (9.5 um)
-    #   - clk_host <-> tx_qdiv2 alley:     x=[500.0..514.0] (14.0 um)
-    #   - tx_qdiv2 <-> digital alley:      x=[532.0..544.0] (12.0 um)
-    #   - TX<->RX mid-channel (y=257..282): 24.6 um tall
-    #   - South-of-RX PI-ctrl channel (y=38..58): 20.0 um tall
+    # Preserves EXACT East-bay high-speed alignment (`rx_x - dig_x = 70.0 um` -> 0 RX crossings!)
     x_dig = 544.0
     x_rx = 614.0
     y_dig = 290.0
-    core_h = round(max(650.0, y_dig + dig_h + 6.0), 1)
     core_w = round(max(936.0, x_dig + dig_w + 6.0), 1)
+    if layout_plan == "v2_roomy":
+        core_h = 684.0
+        y_vco = 224.0
+        y_lf = 108.0
+        y_cp = 118.0
+        y_sspd = 168.0
+        dec_q_h = 96.0
+        dec_a_box = (407.0, 612.0, 124.0, 70.0)
+        dec_a_ny, dec_a_dmp = 4, 16
+    else:  # v2_compact (`936 x 650 um`, zero die bloat vs v1)
+        core_h = 650.0
+        y_vco = 210.0
+        y_lf = 106.0
+        y_cp = 108.0
+        y_sspd = 155.0
+        dec_q_h = 94.0
+        dec_a_box = (407.0, 612.0, 124.0, 36.0)
+        dec_a_ny, dec_a_dmp = 2, 8
+    y_ldo = core_h - 124.0
 
     macros: list[MacroMeta] = [
         # --- WEST QUIET ANALOG ISLAND (x = 0 .. 372.5) ---
         mk("ldo_kelvin", "serdes_pll_supply_hv18_v2_cur_pdk",
            "analog/ldo/layout/variants/v2_cur_kelvin_pdk/serdes_pll_supply_hv18_v2_cur_pdk.mag",
-           0.0, core_h - 124.0, "R0", "vdd_hv33", "LDO", "#fed9a6"),
+           0.0, y_ldo, "R0", "vdd_hv33", "LDO", "#fed9a6"),
         mk("lc_vco_oct", "vco5g_lc_div2_oct_pdk",
            "analog/pll/vco_5g/layout/variants/lc_vco_5g_oct_pdk/vco5g_lc_div2_oct_pdk.mag",
-           0.0, 210.0, "R90", "vdd_q", "LC-VCO (R90)", "#fbb4ae",
+           0.0, y_vco, "R90", "vdd_q", "LC-VCO (R90)", "#fbb4ae",
            extra_mags=[
                "analog/pll/vco_5g/layout/variants/lc_vco_5g_oct_pdk/vco5g_lc_active_div2_oct_pdk.mag",
                "analog/pll/vco_5g/layout/variants/ind_oct_2n5_pdk/vco5g_ind_oct_2n5_pdk.mag",
@@ -271,20 +304,23 @@ def build_5g_floorplan_spec(digital_variant: str = "v4p1") -> tuple[float, float
         mk("bias_top_v2", "serdes_bias_top_v2_pdk",
            "analog/bias/layout/variants/v2_pdk/serdes_bias_top_v2_pdk.mag",
            0.0, 0.0, "MX", "vdd_bias", "BIAS", "#e5d8bd"),
-        mk("lf_k4", "pll_loop_filter_k4_fused_pdk",
-           "analog/pll/loop_filter/layout/variants/fused_pdk/pll_loop_filter_k4_fused_pdk.mag",
-           248.0, 132.0, "R180", "vdd_q", "PLL", "#ccebc5"),
-        mk("cp_v4", "pll_cp_steer_v4_pdk",
-           "analog/pll/cp/layout/variants/v4_pdk/pll_cp_steer_v4_pdk.mag",
-           182.0, 142.0, "R0", "vdd_q", "PLL", "#ccebc5"),
-        mk("pfd", "pll_pfd_sc_dly_pdk",
-           "analog/pll/pfd/layout/variants/pdk/pll_pfd_sc_dly_pdk.mag",
-           152.0, 172.0, "R0", "vdd_q", "PLL", "#ccebc5"),
-        mk("bias_cp", "serdes_bias_cp_v2_pdk",
-           "analog/bias/layout/variants/v2_pdk/serdes_bias_cp_v2_pdk.mag",
-           180.0, 128.0, "R0", "vdd_q", "PLL", "#ccebc5"),
+        mk("lf_5g_prog", "lf_5g_prog_pdk",
+           "analog/pll/loop_filter/layout/variants/prog_5g_pdk/lf_5g_prog_pdk.mag",
+           196.0, y_lf, "R0", "vdd_q", "PLL v2", "#ccebc5"),
+        mk("cp_5g_prog", "cp_5g_prog_pdk",
+           "analog/pll/cp/layout/variants/v5_prog_pdk/cp_5g_prog_pdk.mag",
+           298.0, y_cp, "MX", "vdd_q", "PLL v2", "#ccebc5"),
+        mk("sspd_5g", "sspd_5g_pdk",
+           "analog/pll/sspd/layout/variants/sspd_5g_pdk/sspd_5g_pdk.mag",
+           306.0, y_sspd, "MX", "vdd_q", "SSPD 5G", "#a6dba0"),
 
-        # --- EAST HIGH-SPEED CLOCK, TX, RX & DIGITAL BAY (x = 408 .. core_w) ---
+        # --- EAST HIGH-SPEED CLOCK, PLL-DIG/MON, TX, RX & DIGITAL BAY (x = 408 .. core_w) ---
+        mk("pfd_5g_prog", "pfd_5g_prog_pdk",
+           "analog/pll/pfd/layout/variants/prog_5g_pdk/pfd_5g_prog_pdk.mag",
+           442.0, 386.0, "MX", "vdd_a", "PLL (VDD_A)", "#d4b9da"),
+        mk("pll_mon_5g", "pll_mon_5g_pdk",
+           "analog/common/monitor/layout/variants/pll_mon_5g_pdk/pll_mon_5g_pdk.mag",
+           410.0, 554.0, "MX", "vdd_a", "PLL MON v2", "#d4b9da"),
         mk("clk_host_5g", "serdes_5g_cml_clock_host",
            "results/layout/decap_release_20261125_fvy2da/clock_host_5g/serdes_5g_cml_clock_host.mag",
            408.0, 310.0, "R0", "vdd_a", "CLK 5G", "#decbe4",
@@ -312,16 +348,16 @@ def build_5g_floorplan_spec(digital_variant: str = "v4p1") -> tuple[float, float
         ),
     ]
 
-    # Targeted ~11.5% core-area hybrid decap banks (compacted 20.8 x 17.2 um 5G Direct + 121-Ohm Damped + HV33 tiles)
+    # 8 Low-ESR v2 Hybrid Decap Banks (optimized Phase-2 direct/damped mixes from pdn_5g_dist_rc_20261127)
     decaps: list[DecapBank] = [
-        DecapBank("DEC_HV33", "vdd_hv33", 322.0, core_h - 124.0,  48.0, 120.0, "hv33"),
-        DecapBank("DEC_BIAS", "vdd_bias",   0.0, 160.0,           142.0,  24.0, "direct"),
-        DecapBank("DEC_Q",    "vdd_q",    192.0,   4.0,           178.0, 118.0, "direct"),
-        DecapBank("DEC_A",    "vdd_a",    408.0, 558.0,           126.0,  78.0, "50pct"),
-        DecapBank("DEC_D",    "vdd_d",    440.0, 424.0,            92.0, 124.0, "75pct"),
-        DecapBank("DEC_TX_N", "vdd_tx",   408.0, 266.0,            92.0,  36.0, "50pct"),
-        DecapBank("DEC_TX_W", "vdd_tx",   579.0,   4.0,            22.0, 134.0, "50pct"),
-        DecapBank("DEC_RX_S", "vdd_rx",   614.0,   1.0,           238.0,  37.0, "50pct"),
+        DecapBank("DEC_HV33", "vdd_hv33", 322.0, y_ldo,  48.0, 120.0, "hv33_split", target_nx=2, target_ny=6),
+        DecapBank("DEC_BIAS", "vdd_bias",   0.0, 158.0, 142.0,  20.0, "exact",      target_nx=6, target_ny=1, target_damped=4),
+        DecapBank("DEC_Q",    "vdd_q",    196.0,   4.0, 172.0, dec_q_h, "exact",    target_nx=8, target_ny=4, target_damped=8),
+        DecapBank("DEC_A",    "vdd_a",    *dec_a_box,                  "exact",     target_nx=6, target_ny=dec_a_ny, target_damped=dec_a_dmp),
+        DecapBank("DEC_D",    "vdd_d",    440.0, 424.0,  92.0, 124.0, "exact",      target_nx=4, target_ny=7, target_damped=18),
+        DecapBank("DEC_TX_N", "vdd_tx",   408.0, 267.0,  92.0,  35.4, "exact",      target_nx=4, target_ny=2, target_damped=6),
+        DecapBank("DEC_TX_W", "vdd_tx",   579.0,   4.0,  22.0, 134.0, "exact",      target_nx=1, target_ny=7, target_damped=5),
+        DecapBank("DEC_RX_S", "vdd_rx",   614.0,   1.0, 238.0,  37.0, "exact",      target_nx=11, target_ny=2, target_damped=16),
     ]
 
     # Strict zero-overlap assertion
@@ -362,7 +398,6 @@ def add_via_12_array(
     ny: int,
     pitch: float = 0.60,
 ) -> None:
-    """DRC-safe nx x ny M1<->M2 via1 array (0.26 um cut, 0.60 um pitch -> 0.34 um gap >= 0.17 um)."""
     x0 = cx - 0.5 * (nx - 1) * pitch
     y0 = cy - 0.5 * (ny - 1) * pitch
     wm = (nx - 1) * pitch + 0.44
@@ -384,7 +419,6 @@ def add_via_23_array(
     ny: int,
     pitch: float = 0.80,
 ) -> None:
-    """DRC-safe nx x ny M2<->M3 via2 array (0.28 um cut, 0.80 um pitch -> 0.52 um gap >= 0.20 um)."""
     x0 = cx - 0.5 * (nx - 1) * pitch
     y0 = cy - 0.5 * (ny - 1) * pitch
     w2 = (nx - 1) * pitch + 0.52
@@ -408,7 +442,6 @@ def add_via_34_array(
     ny: int,
     pitch: float = 0.80,
 ) -> None:
-    """DRC-safe nx x ny M3<->M4 via3 array (0.32 um cut, 0.80 um pitch -> 0.48 um gap >= 0.20 um)."""
     x0 = cx - 0.5 * (nx - 1) * pitch
     y0 = cy - 0.5 * (ny - 1) * pitch
     wm = (nx - 1) * pitch + 0.60
@@ -429,10 +462,14 @@ def add_layer_hop(rects: dict, x: float, y: float, l_from: str, l_to: str) -> No
         return
     lo, hi = min(i0, i1), max(i0, i1)
     for k in range(lo, hi):
-        if k == 0: b4g.add_via_12(rects, x, y)
-        elif k == 1: b4g.add_via_23(rects, x, y)
-        elif k == 2: b4g.add_via_34(rects, x, y)
-        elif k == 3: b4g.add_via_45(rects, x, y)
+        if k == 0:
+            b4g.add_via_12(rects, x, y)
+        elif k == 1:
+            b4g.add_via_23(rects, x, y)
+        elif k == 2:
+            b4g.add_via_34(rects, x, y)
+        elif k == 3:
+            b4g.add_via_45(rects, x, y)
 
 
 def route_poly(
@@ -460,6 +497,14 @@ def route_poly(
     if abs(ex - p1[0]) > 0.01 or abs(ey - p1[1]) > 0.01:
         b4g.add_wire_rect(rects, p1[2], [(ex, ey), (p1[0], p1[1])], width)
     return wl
+
+
+def _choose_damped_mask(nx: int, ny: int, n_damped: int) -> set[tuple[int, int]]:
+    """Evenly distribute exactly `n_damped` damped tiles across an `nx x ny` bank (checkerboard-first)."""
+    coords = [(ix, iy) for ix in range(nx) for iy in range(ny)]
+    # Prioritize checkerboard positions so direct & damped tiles interleave uniformly
+    coords.sort(key=lambda c: ((c[0] + c[1]) % 2 == 0, c[0] * 7 + c[1] * 13))
+    return set(coords[: max(0, min(n_damped, len(coords)))])
 
 
 def audit_top_connectivity_5g(
@@ -524,7 +569,7 @@ def audit_top_connectivity_5g(
 
     pwr_pts = {
         "VSS":      ("metal5", -14.0, 300.0),
-        "vdd_hv33": ("metal5", -33.0, 540.0),
+        "vdd_hv33": ("metal5", -33.0, core_h - 110.0),
         "vdd_bias": ("metal5", -33.0, 300.0),
         "vdd_q":    ("metal5", -33.0, 60.0),
         "vdd_a":    ("metal5", 460.0, core_h + 33.0),
@@ -554,7 +599,7 @@ def audit_top_connectivity_5g(
         for r in all_r:
             comp_to_nets[r].append(net)
 
-    # Check all 13 macros' VDD & VSS pins hit exact expected power roots
+    # Check ALL 14 macros' VDD & VSS pins hit exact expected power roots!
     macro_pwr_fails: list[str] = []
     macro_pwr_map = [
         ("ldo_kelvin", "vin", "metal5", "vdd_hv33"),
@@ -565,14 +610,16 @@ def audit_top_connectivity_5g(
         ("lc_vco_oct", "vss", "metal4", "VSS"),
         ("bias_top_v2", "vdd", "metal3", "vdd_bias"),
         ("bias_top_v2", "vss", "metal1", "VSS"),
-        ("lf_k4", "vdd", "metal3", "vdd_q"),
-        ("lf_k4", "vss", "metal3", "VSS"),
-        ("cp_v4", "vdd", "metal3", "vdd_q"),
-        ("cp_v4", "vss", "metal3", "VSS"),
-        ("pfd", "vdd", "metal1", "vdd_q"),
-        ("pfd", "vss", "metal2", "VSS"),
-        ("bias_cp", "vcp", "metal2", "vdd_q"),
-        ("bias_cp", "vss", "metal2", "VSS"),
+        ("lf_5g_prog", "vdd", "metal3", "vdd_q"),
+        ("lf_5g_prog", "vss", "metal3", "VSS"),
+        ("cp_5g_prog", "vdd", "metal3", "vdd_q"),
+        ("cp_5g_prog", "vss", "metal3", "VSS"),
+        ("sspd_5g", "vdd", "metal3", "vdd_q"),
+        ("sspd_5g", "vss", "metal3", "VSS"),
+        ("pfd_5g_prog", "vdd", "metal3", "vdd_a"),
+        ("pfd_5g_prog", "vss", "metal3", "VSS"),
+        ("pll_mon_5g", "vdd", "metal3", "vdd_a"),
+        ("pll_mon_5g", "vss", "metal3", "VSS"),
         ("clk_host_5g", "vdd_clk", "metal5", "vdd_a"),
         ("clk_host_5g", "vss", "metal5", "VSS"),
         ("div_ab_5g_v2", "vdd", "metal4", "vdd_a"),
@@ -587,27 +634,43 @@ def audit_top_connectivity_5g(
     for inst, port, lyr, dom in macro_pwr_map:
         px, py, _ = by[inst].port_world(port)
         if inst == "div_ab_5g_v2" and port == "vss":
-            py = 545.8  # North end of div_ab_5g_v2's full-height M4 vss spine (avoids South vdd bar!)
+            py = 545.8  # North end of div_ab_5g_v2's full-height M4 vss spine
         hr = hit_pt(px, py, lyr)
         exp_r = pwr_roots.get(dom, -999)
         if hr != {exp_r}:
             macro_pwr_fails.append(f"{inst}.{port}->{dom} got={hr} exp={exp_r}")
-    # Also check digital_v4 East M5 stripes hit vdd_d & VSS
     dig = by["digital_v4"]
     if hit_pt(dig.x + dig.w - 2.0, dig.y + 33.2, "metal5") != {pwr_roots.get("vdd_d", -999)}:
         macro_pwr_fails.append("digital_v4.VPWR->vdd_d")
     if hit_pt(dig.x + dig.w - 2.0, dig.y + 15.2, "metal5") != {pwr_roots.get("VSS", -999)}:
         macro_pwr_fails.append("digital_v4.VGND->VSS")
 
+    # Verify ALL 8 decap banks (including DEC_HV33 split: top direct == vdd_hv33, bottom damped != vdd_hv33!)
     decap_ok = 0
     decap_fails: list[str] = []
     for b in decap_placements:
-        rvdd = hit_pt(*b["vdd_pt"], "metal4", tol=0.2)
-        rvss = hit_pt(*b["vss_pt"], "metal2", tol=0.2)
-        if rvdd == {pwr_roots.get(b["domain"], -1)} and rvss == {pwr_roots.get("VSS", -2)}:
+        rvdd = hit_pt(*b["vdd_pt"], "metal5", tol=0.25)
+        rvss = hit_pt(*b["vss_pt"], "metal5", tol=0.25)
+        ok_b = (rvdd == {pwr_roots.get(b["domain"], -1)} and rvss == {pwr_roots.get("VSS", -2)})
+        if b["name"] == "DEC_HV33":
+            # Bottom 2x4 sub-bank is fed through the 16.5-Ohm poly resistor -> MUST be distinct from VDD_HV33 & VSS!
+            rb_vdd = hit_pt(*b["bot_vdd_pt"], "metal5", tol=0.25)
+            rb_vss = hit_pt(*b["bot_vss_pt"], "metal5", tol=0.25)
+            ok_damp = (
+                len(rb_vdd) == 1
+                and rb_vdd != {pwr_roots.get("vdd_hv33", -1)}
+                and rb_vdd != {pwr_roots.get("VSS", -2)}
+                and rb_vss == {pwr_roots.get("VSS", -2)}
+            )
+            ok_b = ok_b and ok_damp
+            if not ok_damp:
+                decap_fails.append(f"DEC_HV33_DAMP: bot_vdd={rb_vdd} (must != {pwr_roots.get('vdd_hv33')}), bot_vss={rb_vss}")
+        if ok_b:
             decap_ok += 1
         else:
-            decap_fails.append(f"{b['name']}({b['domain']}): vdd={rvdd} vs {pwr_roots.get(b['domain'])}, vss={rvss} vs {pwr_roots.get('VSS')}")
+            decap_fails.append(
+                f"{b['name']}({b['domain']}): vdd={rvdd} vs {pwr_roots.get(b['domain'])}, vss={rvss} vs {pwr_roots.get('VSS')}"
+            )
 
     # Check top-level different-net same-layer metal spacing (catches M2/M3/M4/M5 top routing DRCs in <0.5s!)
     min_sp = {"metal2": 0.145, "metal3": 0.305, "metal4": 0.305, "metal5": 1.605}
@@ -656,6 +719,7 @@ def audit_top_connectivity_5g(
 def build_chip_top_5g(
     work: Path,
     digital_variant: str = "v4p1",
+    layout_plan: str = "v2_roomy",
     run_drc: bool = False,
     run_extract: bool = False,
     export_gds: bool = False,
@@ -663,10 +727,38 @@ def build_chip_top_5g(
     t0 = time.time()
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
-    core_w, core_h, macros, decaps = build_5g_floorplan_spec(digital_variant=digital_variant)
+    core_w, core_h, macros, decaps = build_5g_floorplan_spec(
+        digital_variant=digital_variant, layout_plan=layout_plan,
+    )
     m_map = {m.inst: m for m in macros}
 
-    # 1. Stage all real 5G .mag subcells + read-only digital proxy + compacted 5G decap tiles
+    # Plan-dependent vertical anchors
+    ldo = m_map["ldo_kelvin"]
+    vco = m_map["lc_vco_oct"]
+    bias = m_map["bias_top_v2"]
+    lf = m_map["lf_5g_prog"]
+    cp = m_map["cp_5g_prog"]
+    sspd = m_map["sspd_5g"]
+    pfd = m_map["pfd_5g_prog"]
+    mon = m_map["pll_mon_5g"]
+    clk = m_map["clk_host_5g"]
+    div = m_map["div_ab_5g_v2"]
+    tq = m_map["tx_qdiv2_5g"]
+    tx = m_map["tx_sst_v5"]
+    rx = m_map["rx_top_5g"]
+    dig = m_map["digital_v4"]
+
+    y_vco = vco.y
+    y_ldo = ldo.y
+    if layout_plan == "v2_roomy":
+        y_vss_vco_lo, y_vss_vco_hi = 532.0, 552.0  # 61.0 um N of coil (471)
+        y_slit_lo, y_slit_hi = 480.0, 530.0        # 50 um NW slit in West M5 VSS ring
+    else:
+        y_vss_vco_lo, y_vss_vco_hi = 502.0, 520.0  # 45.0 um N of coil (457)
+        y_slit_lo, y_slit_hi = 464.0, 514.0        # 50 um NW slit in West M5 VSS ring
+    y_vss_vco_mid = 0.5 * (y_vss_vco_lo + y_vss_vco_hi)
+
+    # 1. Stage all real 5G .mag subcells + read-only digital proxy + v2 low-ESR decap tiles + HV33 damper
     staged = 0
     for m in macros:
         if m.is_digital:
@@ -677,12 +769,12 @@ def build_chip_top_5g(
                 assert src.exists(), f"Missing 5G macro mag: {src}"
                 shutil.copy2(src, work / src.name)
                 staged += 1
-    print(f"[chip_top_5g] Staged {staged} real 5G analog .mag files + digital proxy ({digital_variant})", flush=True)
+    print(f"[chip_top_5g] Staged {staged} real 5G analog .mag files + digital proxy ({digital_variant}, {layout_plan})", flush=True)
 
     decap_dir = work / "decap_tiles"
-    decap_sum = d5g.build_all_5g_decap_tiles(decap_dir)
-    assert decap_sum["all_drc_clean"], f"5G decap tile DRC failed: {decap_sum}"
-    for key in ("direct_1v8", "damped_1v8", "hv33"):
+    decap_sum = d2.stage_5g_decap_v2_tiles(decap_dir)
+    assert decap_sum["all_drc_clean"], f"5G decap v2 tile DRC failed: {decap_sum}"
+    for key in ("direct_1v8", "damped_1v8", "hv33", "hv33_rdamp15"):
         src_mag = Path(decap_sum["tiles"][key]["mag"])
         shutil.copy2(src_mag, work / src_mag.name)
 
@@ -702,87 +794,154 @@ def build_chip_top_5g(
             f"box {bx0} {by0} {bx1} {by1}",
         ]))
 
-    # 2b. Array compacted 5G Direct + 121-Ohm Damped + HV33 tiles inside every decap bank
-    px, py = d5g.PITCH_X, d5g.PITCH_Y
+    # 2b. Array v2 Low-ESR Decap Tiles (`M5=0%`) + `strap_decap_bank_v2` M4/M5 Comb Meshes!
+    px, py = d2.PITCH_X, d2.PITCH_Y
     box_u = decap_sum["tiles"]["direct_1v8"]["box_um"]
     uw, uh = box_u[2] - box_u[0], box_u[3] - box_u[1]
     ux0, uy0, ux1, uy1 = [u(v) for v in box_u]
-    tile_counts = defaultdict(lambda: {"direct": 0, "damped": 0, "hv33": 0, "cap_pf": 0.0})
+    rd_info = decap_sum["tiles"]["hv33_rdamp15"]
+    rd_box = rd_info["box_um"]
+    rd_ux0, rd_uy0, rd_ux1, rd_uy1 = [u(v) for v in rd_box]
+
+    tile_counts = defaultdict(lambda: {"direct": 0, "damped": 0, "hv33": 0, "hv33_damped": 0, "cap_pf": 0.0})
     decap_placements: list[dict] = []
 
     for d in decaps:
-        avail_w = max(0.0, d.w - 2.0)
-        avail_h = max(0.0, d.h - 2.0)
-        if avail_w < uw or avail_h < uh:
+        if d.damp_mode == "hv33_split":
+            # Special split DEC_HV33 (`2x2` Top Direct + `16.5-Ohm` poly damper + `2x4` Bottom Damped)!
+            nx = 2
+            arr_w = (nx - 1) * px + uw
+            ox = grid(d.x + 0.5 * (d.w - arr_w) - box_u[0])
+            oy_bot = grid(d.y + 1.0)
+            oy_rd = grid(d.y + 75.5)
+            oy_top = grid(d.y + 85.0)
+            tcell_hv = decap_sum["tiles"]["hv33"]["cell"]
+            for ix in range(nx):
+                for iy in range(4):
+                    tile_x, tile_y = grid(ox + ix * px), grid(oy_bot + iy * py)
+                    uses.append("\n".join([
+                        f"use {tcell_hv}  {d.name}_DAMP_{ix}_{iy}",
+                        "timestamp 0",
+                        f"transform 1 0 {u(tile_x)} 0 1 {u(tile_y)}",
+                        f"box {ux0} {uy0} {ux1} {uy1}",
+                    ]))
+                for iy in range(2):
+                    tile_x, tile_y = grid(ox + ix * px), grid(oy_top + iy * py)
+                    uses.append("\n".join([
+                        f"use {tcell_hv}  {d.name}_DIR_{ix}_{iy}",
+                        "timestamp 0",
+                        f"transform 1 0 {u(tile_x)} 0 1 {u(tile_y)}",
+                        f"box {ux0} {uy0} {ux1} {uy1}",
+                    ]))
+            # Place real DRC=0 16.5-Ohm 6x res_high_po_5p73 damper right between Top 2x2 & Bottom 2x4!
+            ox_rd = grid(ox + 0.5 * ((nx - 1) * px + d2.TILE_X0 + d2.TILE_X1) - 0.5 * (rd_box[0] + rd_box[2]))
+            uses.append("\n".join([
+                f"use {rd_info['cell']}  {d.name}_RDAMP15",
+                "timestamp 0",
+                f"transform 1 0 {u(ox_rd)} 0 1 {u(oy_rd)}",
+                f"box {rd_ux0} {rd_uy0} {rd_ux1} {rd_uy1}",
+            ]))
+            # Strap Bottom 2x4 (North VDD_HV33_DAMP, South VSS) & Top 2x2 (South VDD_HV33, North VSS)!
+            s_bot = d2.strap_decap_bank_v2(rects, ox, oy_bot, nx=2, ny=4, vdd_header_side="north", vss_header_side="south", header_w_um=3.20)
+            s_top = d2.strap_decap_bank_v2(rects, ox, oy_top, nx=2, ny=2, vdd_header_side="south", vss_header_side="north", header_w_um=3.20)
+
+            # Tie Top 2x2 South M5 VDD_HV33 header <-> rdamp15 North `vdd_in` M4 bar!
+            rd_in_x0 = grid(ox_rd + rd_info["ports"]["vdd_in"]["bar_x"][0])
+            rd_in_x1 = grid(ox_rd + rd_info["ports"]["vdd_in"]["bar_x"][1])
+            rd_in_y0 = grid(oy_rd + rd_info["ports"]["vdd_in"]["bar_y"][0])
+            rd_in_y1 = grid(oy_rd + rd_info["ports"]["vdd_in"]["bar_y"][1])
+            rd_dn_y0 = grid(oy_rd + rd_info["ports"]["vdd_damp"]["bar_y"][0])
+            rd_dn_y1 = grid(oy_rd + rd_info["ports"]["vdd_damp"]["bar_y"][1])
+
+            # Extend M4 bars slightly away from resistor gap for wide clean via4 arrays (`3.2 um` M5 separation!)
+            add_box(rects, "metal4", rd_in_x0, rd_in_y0, rd_in_x1, rd_in_y1 + 1.60)  # North `vdd_in` M4
+            add_box(rects, "metal4", rd_in_x0, rd_dn_y0 - 1.60, rd_in_x1, rd_dn_y1)  # South `vdd_damp` M4
+            top_vdd_b = s_top["vdd_header_m5_box"]
+            bot_vdd_b = s_bot["vdd_header_m5_box"]
+            y_v4_in = grid(rd_in_y1 + 0.70)
+            y_v4_dn = grid(rd_dn_y0 - 0.70)
+            add_box(rects, "metal5", top_vdd_b[0], y_v4_in - 1.00, top_vdd_b[2], top_vdd_b[3])
+            add_box(rects, "metal5", bot_vdd_b[0], bot_vdd_b[1], bot_vdd_b[2], y_v4_dn + 1.00)
+            b4g.add_via_45_array(rects, 0.5 * (top_vdd_b[0] + top_vdd_b[2]), y_v4_in, 8, 1)
+            b4g.add_via_45_array(rects, 0.5 * (bot_vdd_b[0] + bot_vdd_b[2]), y_v4_dn, 8, 1)
+
+            cap_pf = 12 * CAP_V2_TT_PF["hv33"]
+            tile_counts[d.domain]["hv33"] += 4
+            tile_counts[d.domain]["hv33_damped"] += 8
+            tile_counts[d.domain]["cap_pf"] = round(tile_counts[d.domain]["cap_pf"] + cap_pf, 2)
+            decap_placements.append(dict(
+                name=d.name, domain=d.domain, nx=2, ny=6,
+                direct=0, damped=0, hv33=4, hv33_damped=8, cap_pf=round(cap_pf, 2),
+                x=d.x, y=d.y, w=d.w, h=d.h, ox=ox, oy=oy_bot,
+                top_strap=s_top, bot_strap=s_bot, ox_rd=ox_rd, oy_rd=oy_rd,
+                vdd_pt=(0.5 * (top_vdd_b[0] + top_vdd_b[2]), 0.5 * (top_vdd_b[1] + top_vdd_b[3])),
+                vss_pt=(0.5 * (s_top["vss_header_m5_box"][0] + s_top["vss_header_m5_box"][2]),
+                        0.5 * (s_top["vss_header_m5_box"][1] + s_top["vss_header_m5_box"][3])),
+                bot_vdd_pt=(0.5 * (bot_vdd_b[0] + bot_vdd_b[2]), 0.5 * (bot_vdd_b[1] + bot_vdd_b[3])),
+                bot_vss_pt=(0.5 * (s_bot["vss_header_m5_box"][0] + s_bot["vss_header_m5_box"][2]),
+                            0.5 * (s_bot["vss_header_m5_box"][1] + s_bot["vss_header_m5_box"][3])),
+            ))
             continue
-        nx = max(1, int((avail_w - uw) // px) + 1)
-        ny = max(1, int((avail_h - uh) // py) + 1)
-        if d.name == "DEC_Q":
-            nx, ny = min(nx, 6), min(ny, 4)
+
+        nx = d.target_nx or max(1, int((d.w - 2.0 - uw) // px) + 1)
+        ny = d.target_ny or max(1, int((d.h - 2.0 - uh) // py) + 1)
         arr_w = (nx - 1) * px + uw
         arr_h = (ny - 1) * py + uh
         ox = grid(d.x + 0.5 * (d.w - arr_w) - box_u[0])
         oy = grid(d.y + 0.5 * (d.h - arr_h) - box_u[1])
+        dmp_set = _choose_damped_mask(nx, ny, d.target_damped or 0)
 
-        n_dir = n_dmp = n_hv = 0
+        n_dir = n_dmp = 0
         for ix in range(nx):
             for iy in range(ny):
-                if d.damp_mode == "hv33":
-                    tkey = "hv33"; n_hv += 1
-                elif d.damp_mode == "direct":
-                    tkey = "direct_1v8"; n_dir += 1
-                elif d.damp_mode == "75pct":
-                    tkey = "direct_1v8" if (ix + iy) % 4 == 0 else "damped_1v8"
-                    if tkey == "direct_1v8": n_dir += 1
-                    else: n_dmp += 1
+                tkey = "damped_1v8" if (ix, iy) in dmp_set else "direct_1v8"
+                if tkey == "direct_1v8":
+                    n_dir += 1
                 else:
-                    tkey = "direct_1v8" if (ix + iy) % 2 == 0 else "damped_1v8"
-                    if tkey == "direct_1v8": n_dir += 1
-                    else: n_dmp += 1
+                    n_dmp += 1
                 tcell = decap_sum["tiles"][tkey]["cell"]
-                tx = grid(ox + ix * px)
-                ty = grid(oy + iy * py)
+                tile_x, tile_y = grid(ox + ix * px), grid(oy + iy * py)
                 uses.append("\n".join([
                     f"use {tcell}  {d.name}_{ix}_{iy}",
                     "timestamp 0",
-                    f"transform 1 0 {u(tx)} 0 1 {u(ty)}",
+                    f"transform 1 0 {u(tile_x)} 0 1 {u(tile_y)}",
                     f"box {ux0} {uy0} {ux1} {uy1}",
                 ]))
-        cap_pf = n_dir * 1.265 + n_dmp * 1.05 + n_hv * 0.622
+        strap = d2.strap_decap_bank_v2(
+            rects, ox, oy, nx=nx, ny=ny,
+            vdd_header_side="north", vss_header_side="south", header_w_um=3.20,
+        )
+        cap_pf = n_dir * CAP_V2_TT_PF["direct_1v8"] + n_dmp * CAP_V2_TT_PF["damped_1v8"]
         tile_counts[d.domain]["direct"] += n_dir
         tile_counts[d.domain]["damped"] += n_dmp
-        tile_counts[d.domain]["hv33"] += n_hv
         tile_counts[d.domain]["cap_pf"] = round(tile_counts[d.domain]["cap_pf"] + cap_pf, 2)
-
-        x_lo = grid(ox - 1.00)
-        x_hi = grid(ox + (nx - 1) * px + 16.40)
-        xvdd = grid(ox - 0.55)
-        xvss = grid(ox + (nx - 1) * px + 15.95)
-        yvdd0 = grid(oy + d5g.Y_VDD)
-        yvdd1 = grid(oy + d5g.Y_VDD + (ny - 1) * py)
-        yvss0 = grid(oy + d5g.Y_VSS)
-        yvss1 = grid(oy + d5g.Y_VSS + (ny - 1) * py)
-        for r in range(ny):
-            b4g.add_wire_rect(rects, "metal4", [(x_lo, grid(oy + d5g.Y_VDD + r * py)), (x_hi, grid(oy + d5g.Y_VDD + r * py))], 0.90)
-            b4g.add_wire_rect(rects, "metal2", [(x_lo, grid(oy + d5g.Y_VSS + r * py)), (x_hi, grid(oy + d5g.Y_VSS + r * py))], 0.90)
-        if ny > 1:
-            b4g.add_wire_rect(rects, "metal4", [(xvdd, yvdd0), (xvdd, yvdd1)], 0.90)
-            b4g.add_wire_rect(rects, "metal2", [(xvss, yvss0), (xvss, yvss1)], 0.90)
+        vb = strap["vdd_header_m5_box"]
+        sb = strap["vss_header_m5_box"]
         decap_placements.append(dict(
             name=d.name, domain=d.domain, nx=nx, ny=ny,
-            direct=n_dir, damped=n_dmp, hv33=n_hv, cap_pf=round(cap_pf, 2),
-            x=d.x, y=d.y, w=d.w, h=d.h, ox=ox, oy=oy, x_lo=x_lo, x_hi=x_hi,
-            vdd_pt=(xvdd, yvdd0), vdd_top=(xvdd, yvdd1),
-            vss_pt=(xvss, yvss0), vss_top=(xvss, yvss1),
+            direct=n_dir, damped=n_dmp, hv33=0, hv33_damped=0, cap_pf=round(cap_pf, 2),
+            x=d.x, y=d.y, w=d.w, h=d.h, ox=ox, oy=oy, strap=strap,
+            vdd_pt=(0.5 * (vb[0] + vb[2]), 0.5 * (vb[1] + vb[3])),
+            vss_pt=(0.5 * (sb[0] + sb[2]), 0.5 * (sb[1] + sb[3])),
         ))
     dp_by = {b["name"]: b for b in decap_placements}
 
-    # 2c. Full-Height Dual P+ Substrate Guard Moat at x = 387.0 & 397.0
+    # 2c. Full-Height Dual P+ Substrate Guard Moat at x = 387.0 & 397.0 (ZERO macro/decap return current!)
     b4g.paint_guard_moat_rects(rects, 386.2, 6.0, 387.8, core_h - 6.0)
     b4g.paint_guard_moat_rects(rects, 396.2, 6.0, 397.8, core_h - 6.0)
 
-    # 2d. Outer M5 Power Ring: Closed 14 um VSS ring + 7 separated domain outer M5 VDD rails!
-    b4g.add_wire_rect(rects, "metal5", [(-14.0, -14.0), (core_w + 14.0, -14.0), (core_w + 14.0, core_h + 14.0), (-14.0, core_h + 14.0), (-14.0, -14.0)], 14.0)
+    # 2d. EM-Hardened Open-Loop 14 um M5 VSS Perimeter Ring (50 um NW slit breaks eddy loop around West coil!)
+    # South, East, North legs solid; West leg split cleanly at y=[y_slit_lo, y_slit_hi] (`>= 20 um` openEMS rule!)
+    add_box(rects, "metal5", -21.0, -23.0, core_w + 23.0, -7.0)                      # South 16 um VSS (3 um clear of VDD_RX/TX @ -26!)
+    add_box(rects, "metal5", core_w + 7.0, -21.0, core_w + 23.0, core_h + 21.0)      # East 16 um VSS (3 um clear of VDD_RX/D @ +26!)
+    add_box(rects, "metal5", -21.0, core_h + 7.0, core_w + 23.0, core_h + 21.0)      # North 14 um VSS
+    add_box(rects, "metal5", -21.0, -21.0, -7.0, y_slit_lo)                          # West-South 14 um VSS (incl VSS-W pad)
+    add_box(rects, "metal5", -21.0, y_slit_hi, -7.0, core_h + 21.0)                  # West-North 14 um VSS (connected via North ring)
+
+    # Full-height 24 um Central M5 VSS Spine (`x=373..397`) bridging South <-> North VSS over dual P+ moats!
+    add_box(rects, "metal5", 373.0, -14.0, 397.0, core_h + 14.0)
+
+    # Kelvin substrate ties at South & North ends of dual P+ moats (0 mA DC!)
     for xm in (387.0, 397.0):
         b4g.add_wire_rect(rects, "metal2", [(xm, 4.0), (xm, 7.0)], 1.60)
         b4g.add_via_234_array(rects, xm, 4.5, 2, 2)
@@ -798,108 +957,44 @@ def build_chip_top_5g(
     b4g.add_wire_rect(rects, "metal5", [(-33.0, 172.0), (-33.0, 420.0)], 8.0)                                              # 2. VDD_BIAS
     b4g.add_wire_rect(rects, "metal5", [(-33.0, 152.0), (-33.0, -33.0), (382.0, -33.0)], 12.0)                             # 3. VDD_Q
     b4g.add_wire_rect(rects, "metal5", [(400.0, core_h + 33.0), (530.0, core_h + 33.0)], 12.0)                             # 4. VDD_A
-    b4g.add_wire_rect(rects, "metal5", [(548.0, core_h + 33.0), (core_w + 33.0, core_h + 33.0), (core_w + 33.0, 278.0)], 14.0)  # 5. VDD_D (widened 10->14 um)
-    b4g.add_wire_rect(rects, "metal5", [(602.0, -33.0), (core_w + 33.0, -33.0), (core_w + 33.0, 258.0)], 14.0)             # 6. VDD_RX (widened 12->14 um; >=3 um clear of VDD_TX)
-    b4g.add_wire_rect(rects, "metal5", [(400.0, -33.0), (586.0, -33.0)], 12.0)                                             # 7. VDD_TX
-
-    # 2d-bis. IR/EM-Hardened Full-Height 24 um Central M5 VSS Spine (x=373..397, y=-14..core_h+14)
-    # Bridges South <-> North 14 um M5 VSS perimeter rings directly over the dual P+ guard moats so
-    # ZERO macro DC return current ever enters the thin M1/M2 P+ substrate guard moats!
-    add_box(rects, "metal5", 373.0, -14.0, 397.0, core_h + 14.0)
-
-    # 2e. Tie ALL 8 Decap Banks cleanly to their exact VDD domain & VSS!
-    # 1) DEC_HV33 -> VDD_HV33 (N) & VSS (moat x=387, flush 0.90 um M2; 0 mA DC!)
-    b = dp_by["DEC_HV33"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_top"], (b["vdd_top"][0], core_h + 33.0)], 3.00)
-    b4g.add_via_45_array(rects, b["vdd_top"][0], core_h + 33.0, 2, 3)
-    b4g.add_wire_rect(rects, "metal2", [b["vss_pt"], (387.0, b["vss_pt"][1])], 0.90)
-
-    # 2) DEC_BIAS -> VDD_BIAS (W x=-33) & VSS (W x=-14)
-    b = dp_by["DEC_BIAS"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_pt"], (-33.0, b["vdd_pt"][1])], 2.40)
-    b4g.add_via_45_array(rects, -33.0, b["vdd_pt"][1], 2, 2)
-    b4g.add_wire_rect(rects, "metal2", [(b["x_lo"], b["vss_pt"][1]), (-4.0, b["vss_pt"][1])], 0.90)
-    b4g.add_via_234_array(rects, -4.0, b["vss_pt"][1], 2, 2)
-    b4g.add_wire_rect(rects, "metal4", [(-4.0, b["vss_pt"][1]), (-14.0, b["vss_pt"][1])], 2.40)
-    b4g.add_via_45_array(rects, -14.0, b["vss_pt"][1], 2, 2)
-
-    # 3) DEC_Q -> VDD_Q (S y=-33) & VSS (S y=-14, flush 0.90 um M2!)
-    b = dp_by["DEC_Q"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_pt"], (b["vdd_pt"][0], -33.0)], 3.60)
-    b4g.add_via_45_array(rects, b["vdd_pt"][0], -33.0, 2, 3)
-    b4g.add_wire_rect(rects, "metal2", [b["vss_pt"], (b["vss_pt"][0], 2.0)], 0.90)
-    b4g.add_via_234_array(rects, b["vss_pt"][0], 2.0, 2, 2)
-    b4g.add_wire_rect(rects, "metal4", [(b["vss_pt"][0], 2.0), (b["vss_pt"][0], -14.0)], 3.60)
-    b4g.add_via_45_array(rects, b["vss_pt"][0], -14.0, 2, 3)
-
-    # 4) DEC_A -> VDD_A (N y=core_h+33) & VSS (moat x=397; 0 mA DC!)
-    b = dp_by["DEC_A"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_top"], (b["vdd_top"][0], core_h + 33.0)], 3.20)
-    b4g.add_via_45_array(rects, b["vdd_top"][0], core_h + 33.0, 2, 3)
-    b4g.add_wire_rect(rects, "metal2", [(b["x_lo"], b["vss_pt"][1]), (397.0, b["vss_pt"][1])], 0.90)
-
-    # 5) DEC_D -> VDD_D (N via open x=538 -> y=653 -> x=556 -> y=core_h+33) & VSS (W at y=552 -> moat x=397; 0 mA DC!)
-    b = dp_by["DEC_D"]
-    b4g.add_wire_rect(rects, "metal4", [(b["x_hi"], b["vdd_top"][1]), (538.0, b["vdd_top"][1]), (538.0, core_h + 3.0), (556.0, core_h + 3.0), (556.0, core_h + 33.0)], 3.20)
-    b4g.add_via_45_array(rects, 556.0, core_h + 33.0, 2, 3)
-    b4g.add_wire_rect(rects, "metal2", [(b["x_lo"], b["vss_top"][1]), (436.0, b["vss_top"][1]), (436.0, 552.0), (397.0, 552.0)], 0.90)
-
-    # 6) DEC_TX_N -> VDD_TX (M4 bridge under y=258..269 M5 VSS highway at x=405.0; 0 mA DC!) & VSS (W to moat x=397)
-    b = dp_by["DEC_TX_N"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_pt"], (405.0, b["vdd_pt"][1]), (405.0, 252.0)], 2.40)
-    b4g.add_via_45_array(rects, 405.0, 252.0, 1, 2)
-    b4g.add_wire_rect(rects, "metal2", [(b["x_lo"], b["vss_pt"][1]), (397.0, b["vss_pt"][1])], 0.90)
-
-    # 7) DEC_TX_W -> VDD_TX (S y=-33) & VSS (S y=-14, flush 0.90 um M2!)
-    b = dp_by["DEC_TX_W"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_pt"], (b["vdd_pt"][0], -33.0)], 2.80)
-    b4g.add_via_45_array(rects, b["vdd_pt"][0], -33.0, 2, 3)
-    b4g.add_wire_rect(rects, "metal2", [b["vss_pt"], (b["vss_pt"][0], 2.0)], 0.90)
-    b4g.add_via_234_array(rects, b["vss_pt"][0], 2.0, 2, 2)
-    b4g.add_wire_rect(rects, "metal4", [(b["vss_pt"][0], 2.0), (b["vss_pt"][0], -14.0)], 2.80)
-    b4g.add_via_45_array(rects, b["vss_pt"][0], -14.0, 2, 3)
-
-    # 8) DEC_RX_S -> VDD_RX (merges directly into 30 um VDD_RX M4 bridge + 16x4=64 via4 array @ y=-33!) & VSS (S y=-14)
-    b = dp_by["DEC_RX_S"]
-    b4g.add_wire_rect(rects, "metal4", [b["vdd_pt"], (b["vdd_pt"][0], -33.0)], 3.60)
-    b4g.add_wire_rect(rects, "metal2", [b["vss_pt"], (b["vss_pt"][0], -2.0)], 0.90)
-    b4g.add_via_234_array(rects, b["vss_pt"][0], -2.0, 2, 2)
-    b4g.add_wire_rect(rects, "metal4", [(b["vss_pt"][0], -2.0), (b["vss_pt"][0], -14.0)], 3.60)
-    b4g.add_via_45_array(rects, b["vss_pt"][0], -14.0, 2, 3)
-
-    # 2f. Tie ALL 13 Macros' VDD & VSS Power Rails with Full IR/EM-Hardened Multi-Via M5/M4 Trunks!
-    ldo = m_map["ldo_kelvin"]
-    vco = m_map["lc_vco_oct"]
-    bias = m_map["bias_top_v2"]
-    lf, cp, pfd, bcp = m_map["lf_k4"], m_map["cp_v4"], m_map["pfd"], m_map["bias_cp"]
-    clk, div, tq = m_map["clk_host_5g"], m_map["div_ab_5g_v2"], m_map["tx_qdiv2_5g"]
-    tx, rx, dig = m_map["tx_sst_v5"], m_map["rx_top_5g"], m_map["digital_v4"]
+    b4g.add_wire_rect(rects, "metal5", [(548.0, core_h + 33.0), (core_w + 33.0, core_h + 33.0), (core_w + 33.0, 278.0)], 14.0)  # 5. VDD_D
+    b4g.add_wire_rect(rects, "metal5", [(602.0, -33.0), (core_w + 33.0, -33.0), (core_w + 33.0, 258.0)], 14.0)             # 6. VDD_RX
+    b4g.add_wire_rect(rects, "metal5", [(400.0, -33.0), (586.0, -33.0)], 12.0)                                             # 7. VDD_TX (endcap 592, 3 um clear of VDD_RX 595!)
 
     # -------------------------------------------------------------------------
-    # 1) LDO Kelvin:
-    #    - vin (9.11 mA): 12 um M5/M4 + 6x3=18 via4 (y=651.2) + 6x4=24 via4 (y=683.0) -> <50% EM!
-    #    - quiet (8.86 mA): Direct 24 um M5 VDD_Q highway straight South over M5-free VCO active bay!
-    #    - host (0.10 mA): VDD_BIAS with 2x2 via2/via3 arrays
-    #    - vss (0.35 mA): Direct 4 um M4 under VDD_Q into 24 um Central M5 VSS Spine (ZERO moat!)
+    # 2e. Tie ALL 14 Macros' & ALL 8 Low-ESR v2 Decap Banks' VDD & VSS Power Trunks!
+    #     ZERO P+ guard-moat VSS connections! ZERO 0.90 um M2 U-turns! ZERO DEC_Q detour!
     # -------------------------------------------------------------------------
+
+    # 1) LDO Kelvin + DEC_HV33 (`4` Direct + `16.5-Ohm` Damper + `8` Damped):
     p = ldo.port_world("vin")
     add_box(rects, "metal5", p[0] - 6.0, p[1] - 2.4, p[0] + 6.0, core_h + 4.6)
     b4g.add_via_45_array(rects, p[0], core_h + 1.2, 6, 3)
     add_box(rects, "metal4", p[0] - 6.0, core_h - 1.4, p[0] + 6.0, core_h + 37.0)
     b4g.add_via_45_array(rects, p[0], core_h + 33.0, 6, 4)
 
-    # Main 24 um M5 VDD_Q Kelvin Highway: ldo.quiet (311.6, 590.7) -> 9.6 um slot (x=314.2..323.8 clear of LDO vss & DEC_HV33)
-    # -> 24 um M5 vertical superhighway (x=314.0..338.0, y=212.0..524.0) straight to lc_vco_oct.vdd!
+    # DEC_HV33 ties:
+    #   - Top 2x2 Direct North VSS -> straight NORTH in wide M5 to North 14 um M5 VSS Ring!
+    #   - Bottom 2x4 Damped South VSS -> straight EAST in wide M5 to 24 um Central M5 VSS Spine!
+    #   - Top 2x2 South VDD_HV33 (and rdamp15 North `vdd_in`) -> 5 um M4 vertical feed at x=318.0..323.0 -> North VDD_HV33!
+    bhv = dp_by["DEC_HV33"]
+    tb_vdd = bhv["top_strap"]["vdd_header_m5_box"]
+    tb_vss = bhv["top_strap"]["vss_header_m5_box"]
+    bb_vss = bhv["bot_strap"]["vss_header_m5_box"]
+    add_box(rects, "metal5", tb_vss[0], tb_vss[1], tb_vss[2], core_h + 14.0)      # Top 2x2 VSS -> North M5 VSS ring
+    add_box(rects, "metal5", bb_vss[0], bb_vss[1], 397.0, bb_vss[3] + 1.0)        # Bot 2x4 VSS -> Central M5 VSS Spine
+    # Feed Top 2x2 South VDD_HV33 header via 5 um M4 bridge at x=318.0..323.0 (clear of ldo<=312.5 & tiles>=325.8!)
+    add_box(rects, "metal4", 318.0, tb_vdd[1], tb_vdd[0] + 8.0, tb_vdd[3])
+    b4g.add_via_45_array(rects, tb_vdd[0] + 4.0, 0.5 * (tb_vdd[1] + tb_vdd[3]), 4, 2)
+    add_box(rects, "metal4", 318.0, tb_vdd[1], 323.0, core_h + 37.0)
+    b4g.add_via_45_array(rects, 320.5, core_h + 33.0, 3, 4)
+
+    # Main 24 um M5 VDD_Q Kelvin Highway: ldo.quiet -> narrow slot (x=314.2..323.8) over VCO VSS M4 underpass ->
+    # 24 um highway (x=314.0..338.0) -> lc_vco_oct.vdd -> 12 um straight South over M5-free sspd/cp into DEC_Q!
     pq = ldo.port_world("quiet")
     add_box(rects, "metal5", pq[0] - 2.6, pq[1] - 7.0, 323.8, pq[1] + 7.0)
-    add_box(rects, "metal5", 314.2, 522.0, 323.8, pq[1] + 7.0)
-    add_box(rects, "metal5", 314.0, 212.0, 338.0, 524.0)
-    # Branch to outer South VDD_Q rail & DEC_Q (0 mA DC, at x=360.0 strictly clear of DEC_Q M5<=342.6 & Central VSS>=373!)
-    add_box(rects, "metal5", 336.0, 212.0, 362.0, 218.0)
-    add_box(rects, "metal5", 358.0, -4.0, 362.0, 218.0)
-    b4g.add_via_45_array(rects, 360.0, -2.5, 2, 2)
-    add_box(rects, "metal4", 358.0, -35.0, 362.0, -0.5)
-    b4g.add_via_45_array(rects, 360.0, -33.0, 2, 3)
+    add_box(rects, "metal5", 314.2, y_vco + 10.0, 323.8, pq[1] + 7.0)
+    add_box(rects, "metal5", 314.0, y_vco + 1.5, 338.0, y_vss_vco_lo - 2.2)
 
     ph = ldo.port_world("host")
     b4g.add_wire_rect(rects, "metal2", [(ph[0], ph[1]), (-4.5, ph[1])], 1.20)
@@ -909,46 +1004,36 @@ def build_chip_top_5g(
     b4g.add_wire_rect(rects, "metal4", [(-4.5, 390.0), (-33.0, 390.0)], 2.00)
     b4g.add_via_45_array(rects, -33.0, 390.0, 2, 2)
 
+    # 2) LC-VCO (8.06 mA peak) + LDO VSS:
+    #    - vdd: proven EM-hardened M4/M5/M3 multi-via shunt (keeps DRC=0 & act0/vdd == VDD_Q!)
+    #    - vss: 16 via4 -> 25.5 um M5 North (x=286..311.5) -> 36 via4 -> 20 um M4 underpass under VDD_Q ->
+    #      36 via4 -> 20 um M5 straight EAST into 24 um Central M5 VSS Spine! ZERO M5 North of coil!
+    add_box(rects, "metal4", 297.0, y_vco + 1.5, 323.0, y_vco + 9.5)
+    add_box(rects, "metal4", 298.05, y_vco + 9.0, 301.95, y_vco + 16.0)
+    add_box(rects, "metal5", 297.0, y_vco + 1.5, 338.0, y_vco + 10.0)
+    b4g.add_via_45_array(rects, 310.0, y_vco + 5.5, 10, 4)
+    b4g.add_via_45_array(rects, 300.0, y_vco + 14.7, 2, 1)
+    add_box(rects, "metal5", 298.1, y_vco + 8.0, 301.9, y_vco + 15.7)
+    add_via_34_array(rects, 300.0, y_vco + 15.0, 4, 2, pitch=0.80)
+    add_box(rects, "metal3", 298.2, y_vco + 4.0, 301.8, y_vco + 15.8)
+    add_via_34_array(rects, 300.0, y_vco + 5.5, 4, 3, pitch=0.80)
+
+    add_box(rects, "metal4", 296.0, y_vco + 17.4, 304.0, y_vco + 21.8)
+    b4g.add_via_45_array(rects, 300.0, y_vco + 18.5, 4, 1)
+    add_box(rects, "metal4", 289.0, y_vco + 20.2, 311.0, y_vco + 21.8)
+    b4g.add_via_45_array(rects, 300.0, y_vco + 21.0, 12, 1)
+    add_box(rects, "metal5", 286.0, y_vco + 17.5, 311.5, y_vss_vco_hi)
+    # 20 um M4 underpass under VDD_Q M5 (x=314.2..323.8) with 4x9=36 via4 on BOTH sides!
+    n_v4_y = 9 if (y_vss_vco_hi - y_vss_vco_lo) >= 19.5 else 8
+    add_box(rects, "metal4", 301.0, y_vss_vco_lo, 336.0, y_vss_vco_hi)
+    b4g.add_via_45_array(rects, 306.0, y_vss_vco_mid, 4, n_v4_y)
+    b4g.add_via_45_array(rects, 331.0, y_vss_vco_mid, 4, n_v4_y)
+    add_box(rects, "metal5", 326.0, y_vss_vco_lo, 397.0, y_vss_vco_hi)
+    # Merge ldo.vss straight South into that same 20 um M4 VSS underpass!
     pv = ldo.port_world("vss")
-    add_box(rects, "metal4", pv[0] - 2.0, 511.0, pv[0] + 2.0, pv[1] + 1.0)
-    add_box(rects, "metal4", pv[0] - 2.0, 511.0, 382.0, 515.0)
-    b4g.add_via_45_array(rects, 378.0, 513.0, 3, 2)
+    add_box(rects, "metal4", pv[0] - 2.0, y_vss_vco_mid, pv[0] + 2.0, pv[1] + 1.0)
 
-    # -------------------------------------------------------------------------
-    # 2) LC-VCO (8.06 mA peak):
-    #    Keep top-level VDD_Q M4 strictly inside x=298.1..301.9 (3.8 um neck) over internal vdd bar
-    #    (y=223.9..226.1) with >=1.4 um wide-M4 step-back (y<=222.5) so Magic hierarchical extraction
-    #    NEVER promotes internal act0/vdd (keeps DRC=0 & 41/41 diff PASS!), and parallel-shunt the
-    #    3.8 um M4 neck with 2x1 via4 (@ y=224.7 -> M5) + 4x2 via3 (@ y=224.8 -> 3.6 um M3 shunt)
-    #    so M4, M3, via3, and via4 ALL stay well below SKY130A 110 C DC EM limits!
-    #    - vss: 8 um neck + 4x1 via4 (@ y=228.5) + 12x1 via4 (@ y=231.0, M4 y=230.2..231.8) = 16 via4 ->
-    #      25.5 um M5 North over M5-free VCO active bay -> 22 um M5 West straight to West 14 um M5 VSS ring!
-    # -------------------------------------------------------------------------
-    pvd = vco.port_world("vdd")
-    add_box(rects, "metal4", 297.0, 211.5, 323.0, 219.5)
-    add_box(rects, "metal4", 298.05, 219.0, 301.95, 226.0)
-    add_box(rects, "metal5", 297.0, 211.5, 338.0, 220.0)
-    b4g.add_via_45_array(rects, 310.0, 215.5, 10, 4)
-    # Parallel M5 (2x1 via4 @ y=224.7, 1.8 um clear of vss M5 @ 227.5) & M3 (4x2 via3) shunts into (300.0, 225.0)!
-    b4g.add_via_45_array(rects, 300.0, 224.7, 2, 1)
-    add_box(rects, "metal5", 298.1, 218.0, 301.9, 225.7)
-    add_via_34_array(rects, 300.0, 225.0, 4, 2, pitch=0.80)
-    add_box(rects, "metal3", 298.2, 214.0, 301.8, 225.8)
-    add_via_34_array(rects, 300.0, 215.5, 4, 3, pitch=0.80)
-
-    pvs = vco.port_world("vss")
-    add_box(rects, "metal4", 296.0, 227.4, 304.0, 231.8)
-    b4g.add_via_45_array(rects, 300.0, 228.5, 4, 1)
-    add_box(rects, "metal4", 289.0, 230.2, 311.0, 231.8)
-    b4g.add_via_45_array(rects, 300.0, 231.0, 12, 1)
-    add_box(rects, "metal5", 286.0, 227.5, 311.5, 506.0)
-    add_box(rects, "metal5", -14.0, 484.0, 311.5, 506.0)
-
-    # -------------------------------------------------------------------------
-    # 3) BIAS Top v2 (0.96 mA peak):
-    #    - vdd (M3 @ 59.3, 151.63): 1.4 um M3 entry + 4x3=12 via3 @ (59.3, 155.0) -> 3.6 um M4 West to x=-33 -> 2x3=6 via4!
-    #    - vss (M1 @ 88.4, 0.63): 6x3=18 via1 + 4x2=8 via234 @ (88.4, -1.8) -> 4.0 um M4 South -> 2x3=6 via4 on VSS!
-    # -------------------------------------------------------------------------
+    # 3) BIAS Top v2 + DEC_BIAS (`6x1`, `2D+4R`, horizontal M5 VDD & VSS bars):
     pbv = bias.port_world("vdd")
     add_box(rects, "metal3", pbv[0] - 0.70, pbv[1] - 0.30, pbv[0] + 0.70, 154.0)
     add_box(rects, "metal3", pbv[0] - 1.60, 153.4, pbv[0] + 1.60, 156.2)
@@ -964,129 +1049,179 @@ def build_chip_top_5g(
     add_box(rects, "metal4", pbs[0] - 2.0, -16.8, pbs[0] + 2.0, -1.0)
     b4g.add_via_45_array(rects, pbs[0], -14.0, 2, 3)
 
-    # -------------------------------------------------------------------------
-    # 4) Quiet PLL Core (`lf_k4`, `cp_v4`, `pfd`, `bias_cp`, 0.80 mA total):
-    #    - VDD_Q: 4 um M5 branch from 24 um VDD_Q highway @ y=201.0 West to x=186.0 + 2x2 via4 + 3x3=9 via3 -> M3 bus!
-    #      pfd.vdd (0.15 mA): 3x1 via1 + 2x1 via2/via3 along M1 bar y=174.97 -> ~60% max-cut EM (down from 150%!)
-    #    - VSS: Dedicated 6 um M5 riser from South VSS ring @ x=198.0 to y=125.0 + 2x2 via4 + 3x3=9 via3 -> M3 bus
-    #      (ZERO moat connection; cp_v4.vss runs pure M3 via x=191.5 East of bias_cp -> ZERO via2/via3 bottleneck!)
-    # -------------------------------------------------------------------------
-    add_box(rects, "metal5", 318.0, 199.0, 324.0, 214.0)
-    add_box(rects, "metal5", 184.0, 199.0, 324.0, 203.0)
-    b4g.add_via_45_array(rects, 186.0, 200.5, 2, 2)
-    add_via_34_array(rects, 186.0, 200.5, 3, 3)
-    b4g.add_wire_rect(rects, "metal3", [(153.65, 200.5), (315.0, 200.5)], 1.60)
-    for m_q, pn_q in ((lf, "vdd"), (cp, "vdd")):
-        pqm = m_q.port_world(pn_q)
-        b4g.add_wire_rect(rects, "metal3", [(pqm[0], pqm[1]), (pqm[0], 200.5)], 1.00)
-    # pfd.vdd (0.15 mA): 3 via1 cuts straddling (153.65, 174.97) at x=153.45, 154.05, 154.65 + 2 via2/via3 -> M4 North!
-    ppfd_v = pfd.port_world("vdd")
-    for vx_1 in (grid(ppfd_v[0] - 0.20), grid(ppfd_v[0] + 0.40), grid(ppfd_v[0] + 1.00)):
-        b4g.add_via_12(rects, vx_1, ppfd_v[1])
-    for vx_23 in (grid(ppfd_v[0] - 0.15), grid(ppfd_v[0] + 0.65)):
-        b4g.add_via_23(rects, vx_23, ppfd_v[1])
-        b4g.add_via_34(rects, vx_23, ppfd_v[1])
-        b4g.add_via_34(rects, vx_23, 200.5)
-    add_box(rects, "metal1", ppfd_v[0] - 0.38, ppfd_v[1] - 0.18, ppfd_v[0] + 1.18, ppfd_v[1] + 0.18)
-    add_box(rects, "metal2", ppfd_v[0] - 0.38, ppfd_v[1] - 0.18, ppfd_v[0] + 1.18, ppfd_v[1] + 0.18)
-    add_box(rects, "metal3", ppfd_v[0] - 0.41, ppfd_v[1] - 0.26, ppfd_v[0] + 0.91, ppfd_v[1] + 0.26)
-    add_box(rects, "metal4", ppfd_v[0] - 0.41, ppfd_v[1] - 0.26, ppfd_v[0] + 0.91, 200.76)
-    pbcp_v = bcp.port_world("vcp")
-    route_poly(rects, pbcp_v, (244.0, 200.5, "metal3"), [
-        ((pbcp_v[0], pbcp_v[1]), (pbcp_v[0], 140.5), "metal2"),
-        ((pbcp_v[0], 140.5), (244.0, 140.5), "metal2"),
-        ((244.0, 140.5), (244.0, 200.5), "metal3"),
-    ], width=0.80)
+    bbias = dp_by["DEC_BIAS"]
+    bvdd_b = bbias["strap"]["vdd_header_m5_box"]
+    bvss_b = bbias["strap"]["vss_header_m5_box"]
+    # DEC_BIAS VSS: straight WEST in M5 into West 14 um M5 VSS ring!
+    add_box(rects, "metal5", -14.0, bvss_b[1], bvss_b[0] + 2.0, bvss_b[3])
+    # DEC_BIAS VDD: short M5 to x=-4.0 -> 2x2 via4 -> M4 under West VSS ring -> 2x2 via4 on VDD_BIAS!
+    add_box(rects, "metal5", -5.2, bvdd_b[1], bvdd_b[0] + 2.0, bvdd_b[3])
+    y_bv_mid = 0.5 * (bvdd_b[1] + bvdd_b[3])
+    b4g.add_via_45_array(rects, -3.2, y_bv_mid, 2, 2)
+    add_box(rects, "metal4", -35.0, y_bv_mid - 1.8, -1.2, y_bv_mid + 1.8)
+    b4g.add_via_45_array(rects, -33.0, y_bv_mid, 2, 2)
 
-    # Quiet PLL Core VSS: dedicated 6 um M5 riser @ x=198.0 from South VSS ring (-14..127) — ZERO moat DC!
-    add_box(rects, "metal5", 195.0, -14.0, 201.0, 127.0)
-    b4g.add_via_45_array(rects, 198.0, 125.0, 2, 2)
-    add_via_34_array(rects, 198.0, 125.0, 3, 3)
-    b4g.add_wire_rect(rects, "metal3", [(182.0, 125.0), (282.5, 125.0)], 2.00)
-    plf_s = lf.port_world("vss")
-    b4g.add_wire_rect(rects, "metal3", [(plf_s[0], plf_s[1]), (plf_s[0], 125.0)], 1.00)
-    # cp_v4.vss (0.55 mA): pure M3 East to x=191.5 (East of bias_cp @ 188.9) -> South M3 to y=125.0 (ZERO via2!)
+    # 4) Quiet PLL v2 + SSPD 5G + DEC_Q (`8x4 = 32` v2 tiles, `24D+8R = 42.15 pF` real TT, ZERO detour!):
+    bq = dp_by["DEC_Q"]
+    qvdd_b = bq["strap"]["vdd_header_m5_box"]
+    qvss_b = bq["strap"]["vss_header_m5_box"]
+    # Direct 12 um M5 VDD_Q Trunk straight South from VCO VDD_Q highway into DEC_Q North M5 VDD header!
+    add_box(rects, "metal5", 314.0, qvdd_b[1], 326.0, y_vco + 10.0)
+    # Direct dual 14 um M5 VSS legs straight South from DEC_Q South M5 VSS header onto South 14 um M5 VSS Ring!
+    add_box(rects, "metal5", 220.0, -14.0, 234.0, qvss_b[3])
+    add_box(rects, "metal5", 332.0, -14.0, 346.0, qvss_b[3])
+    # Probe/test spur from DEC_Q North VDD_Q header West to x=184.5 -> South to outer South VDD_Q rail (`y=-33`)
+    add_box(rects, "metal5", 182.8, qvdd_b[1], qvdd_b[0] + 2.0, qvdd_b[3])
+    add_box(rects, "metal5", 182.8, -4.5, 186.2, qvdd_b[3])
+    b4g.add_via_45_array(rects, 184.5, -2.5, 2, 2)
+    add_box(rects, "metal4", 182.8, -35.5, 186.2, -0.5)
+    b4g.add_via_45_array(rects, 184.5, -33.0, 2, 3)
+
+    # sspd_5g.vdd (1.94 mA TT / 2.93 mA FF peak): shifted -2.0 um South so strictly clear of y_vc_ch & vco_b0..3!
+    pssp_v = sspd.port_world("vdd")
+    y_sv_c = grid(pssp_v[1] - 2.0)
+    add_box(rects, "metal3", 298.8, y_sv_c - 1.6, pssp_v[0] + 0.5, pssp_v[1] + 0.45)
+    add_via_34_array(rects, 301.2, y_sv_c, 5, 4, pitch=0.80)
+    add_box(rects, "metal4", 298.8, y_sv_c - 1.9, 303.6, y_sv_c + 1.9)
+    b4g.add_via_45_array(rects, 301.2, y_sv_c, 2, 2)
+    add_box(rects, "metal5", 299.2, y_sv_c - 1.9, 316.0, y_sv_c + 1.9)
+
+    # cp_5g_prog.vdd (0.55 mA) + lf_5g_prog.vdd (0.02 mA):
+    # CRITICAL: lf_5g_prog.vdd (289.3, y_lf+2.45) sits INSIDE lf_5g_prog's East M3 VSS ring (x=290.0..290.8)!
+    # Exit lf_5g_prog.vdd VERTICALLY via via3 onto M4 -> fly EAST over M3 VSS ring straight to x=293.4 via34/via4!
+    pcp_v = cp.port_world("vdd")
+    plf_v = lf.port_world("vdd")
+    b4g.add_via_34(rects, plf_v[0], plf_v[1])
+    b4g.add_wire_rect(rects, "metal4", [(plf_v[0], plf_v[1]), (293.4, plf_v[1]), (293.4, pcp_v[1])], 0.80)
+    add_box(rects, "metal3", 292.0, pcp_v[1] - 1.0, pcp_v[0] + 0.27, pcp_v[1] + 1.0)
+    add_via_34_array(rects, 293.4, pcp_v[1], 3, 3, pitch=0.80)
+    b4g.add_via_45_array(rects, 293.4, pcp_v[1], 2, 2)
+    add_box(rects, "metal5", 291.4, pcp_v[1] - 2.0, 316.0, pcp_v[1] + 2.0)
+
+    # sspd_5g.vss (1.94 / 2.93 mA): straight EAST on wide M3 -> 5x4=20 via3 + 2x3=6 via4 at x=392.0 on Central M5 VSS Spine
+    # (keeps x=377..388 100% clear on M4 for vertical signal superhighway!)
+    pssp_s = sspd.port_world("vss")
+    add_box(rects, "metal3", pssp_s[0] - 0.5, pssp_s[1] - 1.5, 394.6, pssp_s[1] + 1.5)
+    add_via_34_array(rects, 392.0, pssp_s[1], 5, 4, pitch=0.80)
+    add_box(rects, "metal4", 389.6, pssp_s[1] - 2.8, 394.6, pssp_s[1] + 2.8)
+    b4g.add_via_45_array(rects, 392.0, pssp_s[1], 2, 3)
+
+    # cp_5g_prog.vss (0.55 mA): straight EAST on M3 -> 3x3 via3 + 2x2 via4 at x=392.0 on Central M5 VSS Spine!
     pcp_s = cp.port_world("vss")
-    b4g.add_wire_rect(rects, "metal3", [(pcp_s[0], pcp_s[1]), (191.5, pcp_s[1]), (191.5, 125.0)], 1.20)
-    pbcp_s = bcp.port_world("vss")
-    b4g.add_wire_rect(rects, "metal2", [(pbcp_s[0], pbcp_s[1]), (pbcp_s[0], 125.0)], 0.80)
-    add_via_23_array(rects, pbcp_s[0], 125.0, 2, 1)
-    ppfd_s = pfd.port_world("vss")
-    b4g.add_wire_rect(rects, "metal2", [(ppfd_s[0], ppfd_s[1]), (147.0, ppfd_s[1]), (147.0, 151.5), (-4.0, 151.5)], 1.00)
-    b4g.add_via_234_array(rects, -4.0, 151.5, 2, 2)
-    b4g.add_wire_rect(rects, "metal4", [(-4.0, 151.5), (-14.0, 151.5)], 1.60)
-    b4g.add_via_45_array(rects, -14.0, 151.5, 2, 2)
+    add_box(rects, "metal3", pcp_s[0] - 0.5, pcp_s[1] - 1.0, 394.5, pcp_s[1] + 1.0)
+    add_via_34_array(rects, 392.0, pcp_s[1], 3, 3, pitch=0.80)
+    b4g.add_via_45_array(rects, 392.0, pcp_s[1], 2, 2)
+
+    # lf_5g_prog.vss (quiet AC reference for 19 pF Ci!): flush with lf West M3 VSS frame (x<=196.60 -> ZERO internal protrusion!)
+    # and keep M3 width 2.80 um (< 3.0 um -> ZERO met3.3d spacing rule!)
+    plf_s = lf.port_world("vss")
+    add_box(rects, "metal3", 191.5, plf_s[1] - 1.4, plf_s[0] + 0.15, plf_s[1] + 1.4)
+    add_via_34_array(rects, 193.3, plf_s[1], 4, 3, pitch=0.80)
+    add_box(rects, "metal4", 191.5, -16.8, 195.1, plf_s[1] + 1.4)
+    b4g.add_via_45_array(rects, 193.3, -14.0, 2, 3)
 
     # -------------------------------------------------------------------------
-    # 5) 5G Clock Bay (`clk_host_5g` 8.80mA, `div_ab_5g_v2` 3.55mA, `tx_qdiv2_5g` 3.20mA = 15.55mA):
-    #    - VDD_A: 20 um M4 bridge under North VSS ring (40+40 via4!) -> 20 um M5 header (y=634..654) ->
-    #      DUAL M5 vertical trunks flanking DEC_A/DEC_D (West x=400.0..407.4 + East x=534.6..542.0) +
-    #      12 um M5 center drop (x=429..441) -> 14 um M5 bridge directly across clk_host_5g.vdd_clk!
-    #      tx_qdiv2_5g.vdd: 3.6 um M3 + 8x4=32 via3 + 3x3=9 via4 -> 6 um M5 North over M5-free tx_qdiv2_5g!
-    #    - VSS (ZERO moat DC!):
-    #      * div_ab_5g_v2.vss (3.55 mA): 6 um M4 West @ y=550.5..556.5 -> 4x3=12 via4 into 24 um Central M5 VSS Spine!
-    #      * clk_host_5g.vss (8.80 mA): 10 um M5 straight West (y=302.4..312.4) into 24 um Central M5 VSS Spine
-    #        PLUS 14 um M5 South (x=498..512) into tx_sst_v5.vss & East VSS Highway!
-    #      * tx_qdiv2_5g.vss (3.20 mA): 2.6->4.4 um M3 + 5x8=40 via3 + 2x4=8 via4 -> 22 um M5 East-West VSS Highway!
+    # 5) 5G Clock Bay + Isolated VDD_A PLL/Monitor (`clk_host_5g`, `div_ab_5g_v2`, `tx_qdiv2_5g`, `pfd_5g_prog`, `pll_mon_5g`)
+    #    + DEC_A & DEC_D (ZERO P+ guard-moat VSS ties! IR-hardened 28 um M5 VDD_A belly over M5-free div_ab & pll_mon!)
     # -------------------------------------------------------------------------
-    # North VDD_A entry right under VDD_A pad (460, 683): 20 um M4 bridge + 10x4=40 via4 on BOTH ends!
-    add_box(rects, "metal4", 450.0, 644.0, 470.0, core_h + 37.5)
+    ba = dp_by["DEC_A"]
+    avdd_b = ba["strap"]["vdd_header_m5_box"]
+    avss_b = ba["strap"]["vss_header_m5_box"]
+    y_vdda_hdr_lo = grid(avdd_b[1])
+    y_vdda_hdr_hi = grid(core_h + 4.5)
+    add_box(rects, "metal4", 450.0, y_vdda_hdr_lo, 470.0, core_h + 37.5)
     b4g.add_via_45_array(rects, 460.0, core_h + 33.0, 10, 4)
-    b4g.add_via_45_array(rects, 460.0, 648.0, 10, 4)
-    # 20 um M5 North VDD_A Header (y=634..654, x=400.0..542.0)
-    add_box(rects, "metal5", 400.0, 634.0, 542.0, 654.0)
-    # West M5 VDD_A Trunk (x=400.0..407.4, y=386.0..654.0; clear of Central VSS<=397 & DEC_A>=409.42 & clkp>=412.8!)
-    add_box(rects, "metal5", 400.0, 386.0, 407.4, 654.0)
-    # Mid-North M5 tie below DEC_A (y=548.0..564.0, x=400.0..441.0) -> 12 um Center M5 Trunk (x=429..441, y=378..564)
-    add_box(rects, "metal5", 400.0, 548.0, 441.0, 564.0)
-    add_box(rects, "metal5", 429.0, 378.0, 441.0, 564.0)
-    # East M5 VDD_A Trunk (x=534.6..542.0, y=365.5..654.0; clear of DEC_A<=532.58, DEC_D<=526.78, dig M5>=547.68!)
-    add_box(rects, "metal5", 534.6, 365.5, 542.0, 654.0)
-    # 14 um M5 horizontal clk_host_5g.vdd_clk bus connecting Center Trunk + clk_host_5g.vdd_clk + East Trunk!
-    pck_v = clk.port_world("vdd_clk")
+    b4g.add_via_45_array(rects, 460.0, grid(core_h + 0.5), 10, 4)
+    # Continuous North VDD_A M5 Header merging DEC_A North VDD header + West & East VDD_A M5 Trunks!
+    add_box(rects, "metal5", 400.0, y_vdda_hdr_lo, 542.0, y_vdda_hdr_hi)
+    # West M5 VDD_A Trunk (`x=400.0..407.4`) + widened 28 um M5 belly (`x=400.0..428.0`, y=396..609.5 over M5-free div_ab/pll_mon!)
+    # + 42 um M5 horizontal tie (`y=562..604`, x=400..542) over M5-free pll_mon_5g + East M5 VDD_A Trunk (`x=534.6..542.0`)!
+    add_box(rects, "metal5", 400.0, 386.0, 407.4, y_vdda_hdr_hi)
+    add_box(rects, "metal5", 400.0, 396.0, 428.0, 609.5)
+    add_box(rects, "metal5", 400.0, 562.0, 542.0, 604.0)
+    add_box(rects, "metal5", 534.6, 365.5, 542.0, y_vdda_hdr_hi)
+    # Horizontal clk_host_5g.vdd_clk M5 bus + Center M5 bridge linking 28 um West belly to pfd/clk_host!
     add_box(rects, "metal5", 429.0, 378.0, 490.0, 390.0)
+    add_box(rects, "metal5", 400.0, 396.0, 441.0, 414.0)
+    add_box(rects, "metal5", 429.0, 378.0, 441.0, 414.0)
     add_box(rects, "metal5", 482.5, 365.5, 542.0, 379.5)
     add_box(rects, "metal5", 482.5, 365.5, 490.0, 390.0)
 
-    # div_ab_5g_v2.vdd (3.55 mA): 4 um M4 West from (408.5, 387.6) -> 5 um M4 North (x=401.3..406.3) -> 3x6=18 via4!
-    pdiv_v = div.port_world("vdd")
+    # DEC_A South M4 VSS underpass -> strictly inside row-0 M4 VSS bar (y=oy+0.30..oy+2.10 -> 0.90 um clear below MIM1!),
+    # widening ONLY West of DEC_A tiles (x=389..406) to 3x3 via4 onto 24 um Central M5 VSS Spine! (ZERO duplicate via4!)
+    y_avss_m4_lo = grid(ba["oy"] + d2.Y_VSS_LO)
+    y_avss_m4_hi = grid(ba["oy"] + d2.Y_VSS_HI)
+    y_avss_c = grid(ba["oy"] + d2.Y_VSS)
+    add_box(rects, "metal4", 389.0, y_avss_m4_lo, ba["ox"] + d2.TILE_X0 + 4.0, y_avss_m4_hi)
+    add_box(rects, "metal4", 389.0, y_avss_c - 3.0, 405.5, y_avss_c + 3.0)
+    b4g.add_via_45_array(rects, 392.5, y_avss_c, 3, 3)
+
+    # pfd_5g_prog.vdd (`VDD_A`, 0.35/0.55 mA): via34 at x=433.6 (strictly West of fb250/up/dn!) into Center VDD_A M5!
+    ppfd_v = pfd.port_world("vdd")
+    add_box(rects, "metal3", 432.2, ppfd_v[1] - 0.9, ppfd_v[0] + 0.6, ppfd_v[1] + 0.9)
+    add_via_34_array(rects, 433.6, ppfd_v[1], 3, 3, pitch=0.80)
+    b4g.add_via_45_array(rects, 433.6, ppfd_v[1], 2, 2)
+
+    # pll_mon_5g.vdd (`VDD_A`, 0.30/0.50 mA): straight West into West VDD_A M5 Trunk (`x=400.0..407.4`)!
+    pmon_v = mon.port_world("vdd")
+    add_box(rects, "metal3", 402.0, pmon_v[1] - 1.2, pmon_v[0] + 0.6, pmon_v[1] + 1.2)
+    add_via_34_array(rects, 403.7, pmon_v[1], 3, 3, pitch=0.80)
+    b4g.add_via_45_array(rects, 403.7, pmon_v[1], 2, 2)
+
+    # div_ab_5g_v2.vdd (3.55 mA) & div_ab_5g_v2.vss (3.55 mA) + shared M4 VSS bus (`y=549.6..553.2`, strictly BELOW pll_mon>=554!)
     add_box(rects, "metal4", 401.3, 386.2, 409.0, 390.2)
     add_box(rects, "metal4", 401.3, 386.2, 406.3, 420.0)
     b4g.add_via_45_array(rects, 403.7, 409.0, 3, 6)
 
-    # div_ab_5g_v2.vss (3.55 mA): 4->6 um M4 North from (419.5, 545.8) -> West @ y=550.5..556.5 -> 4x3=12 via4 on Central VSS!
     pdiv_s = div.port_world("vss")
-    add_box(rects, "metal4", pdiv_s[0] - 2.0, 545.0, pdiv_s[0] + 2.0, 556.5)
-    add_box(rects, "metal4", 384.0, 550.5, pdiv_s[0] + 2.0, 556.5)
-    b4g.add_via_45_array(rects, 389.0, 553.5, 4, 3)
+    add_box(rects, "metal4", pdiv_s[0] - 2.0, 545.0, pdiv_s[0] + 2.0, 553.2)
+    add_box(rects, "metal4", 389.0, 549.6, 530.5, 553.2)
+    b4g.add_via_45_array(rects, 392.5, 551.4, 3, 2)
 
-    # tx_qdiv2_5g.vdd (3.20 mA): 3.6 um M3 entry + 8x4=32 via3 + 3x3=9 via4 @ (522.5, 271.9) -> 6 um M5 North to y=379.5!
-    # (M5 starts at y=269.1 -> 2.6 um clear of tx_sst_v5.vss M5 <= 266.5!)
-    ptq_v = tq.port_world("vdd")
+    # pll_mon_5g.vss (SE corner `529.09, 556.73`, M3) -> straight South to y=552.4 -> 3x1 via3 at y=552.8 onto
+    # `y=549.6..553.2` M4 VSS bus (1.19 um clear ABOVE vco_b3 M3=551.05 -> ZERO short & ZERO met3 spacing!)
+    pmon_s = mon.port_world("vss")
+    add_box(rects, "metal3", pmon_s[0] - 1.2, 552.4, pmon_s[0] + 1.2, pmon_s[1] + 0.5)
+    add_via_34_array(rects, pmon_s[0], 552.8, 3, 1, pitch=0.80)
+
+    # DEC_D (`4x7 = 28` v2 tiles, `10D+18R = 33.45 pF`) — ZERO MOAT, ZERO duplicate via4!
+    #   - North M4 VDD_D row bar (already tied via 8 via4 cuts to DEC_D M5!) extends East to x=538.8..541.8 -> North VDD_D rail!
+    #   - South M5 VSS header -> 6 um M5 West to x=435.5 -> North in x=432.5..438.5 to y=551.4 -> 3x2 via4 onto M4 VSS bus!
+    bd = dp_by["DEC_D"]
+    dvdd_b = bd["strap"]["vdd_header_m5_box"]
+    dvss_b = bd["strap"]["vss_header_m5_box"]
+    y_dvdd_m4_lo = grid(bd["oy"] + (bd["ny"] - 1) * py + d2.Y_VDD_LO)
+    y_dvdd_m4_hi = grid(bd["oy"] + (bd["ny"] - 1) * py + d2.Y_VDD_HI)
+    add_box(rects, "metal4", bd["ox"] + (bd["nx"] - 1) * px + d2.TILE_X1 - 2.0, y_dvdd_m4_lo, 541.8, y_dvdd_m4_hi)
+    add_box(rects, "metal4", 538.8, y_dvdd_m4_lo, 541.8, core_h + 4.5)
+    add_box(rects, "metal4", 538.8, core_h + 1.5, 558.0, core_h + 4.5)
+    add_box(rects, "metal4", 554.4, core_h + 1.5, 558.0, core_h + 37.0)
+    b4g.add_via_45_array(rects, 556.2, core_h + 33.0, 2, 3)
+
+    add_box(rects, "metal5", 432.5, dvss_b[1], dvss_b[0] + 4.0, dvss_b[3] + 1.2)
+    add_box(rects, "metal5", 432.5, dvss_b[1], 438.5, 553.2)
+    b4g.add_via_45_array(rects, 435.5, 551.4, 3, 2)
+
+    # pfd_5g_prog.vss (SE corner `481.27, 386.30`, M3) -> 2.4 um M4 straight North (`x=489.0`) stopping STRICTLY inside
+    # DEC_D row-0 M4 VSS bar (`y=426.1..427.9`, 0.90 um clear below MIM1 M4>=428.8! ZERO duplicate via4!)
+    ppfd_s = pfd.port_world("vss")
+    y_dvss_m4_hi = grid(bd["oy"] + d2.Y_VSS_HI)
+    add_box(rects, "metal3", ppfd_s[0] - 0.5, ppfd_s[1] - 0.9, 490.5, ppfd_s[1] + 0.9)
+    add_via_34_array(rects, 489.0, ppfd_s[1], 3, 2, pitch=0.80)
+    add_box(rects, "metal4", 487.8, ppfd_s[1] - 1.0, 490.2, y_dvss_m4_hi)
+
+    # tx_qdiv2_5g.vdd (3.20 mA) & clk_host_5g.vss (8.80 mA; y=304.0..312.4 -> >=2.6 um clear of DEC_TX_N M5 & clk_host internal M5>=315.1!)
     add_box(rects, "metal3", 521.2, 269.5, 524.8, 277.0)
     add_via_34_array(rects, 522.5, 271.9, 8, 4, pitch=0.80)
     add_box(rects, "metal4", 519.4, 269.0, 525.6, 274.8)
     b4g.add_via_45_array(rects, 522.5, 271.9, 3, 3)
     add_box(rects, "metal5", 519.5, 269.1, 525.5, 379.5)
 
-    # clk_host_5g.vss (8.80 mA): 10 um M5 straight West (y=302.4..312.4) into 24 um Central M5 VSS Spine
-    # PLUS 14 um M5 East/South (x=498..512, y=258.2..324) tying cleanly to tx_sst_v5.vss!
-    pck_s = clk.port_world("vss")
-    add_box(rects, "metal5", 395.0, 302.4, 491.1, 312.4)
+    add_box(rects, "metal5", 395.0, 304.0, 491.1, 312.4)
     add_box(rects, "metal5", 488.9, 310.0, 512.0, 324.0)
     add_box(rects, "metal5", 498.0, 258.2, 512.0, 324.0)
 
-    # -------------------------------------------------------------------------
-    # 6) TX SST v5 (17.50 mA peak):
-    #    - vdd (M5 @ 408.22, 144.7): 14 um M5 highway (x=399.5..413.5, y=-4.9..148.0) ->
-    #      24 um M4 bridge (x=400.5..424.5) under South VSS ring with 13x2+3x3=35 via4 (N) & 13x4=52 via4 (S)!
-    #    - vss (M5 @ 518.52, 256.5): 3-way ZERO-VIA M5 return:
-    #      (a) 8.3 um M5 straight West (y=258.2..266.5) -> 24 um Central M5 VSS Spine (2.6 um clear of tx_qdiv2_5g.vdd M5>=269.1!)
-    #      (b) 14 um M5 North (x=498..512) -> clk_host_5g.vss -> Central M5 VSS Spine!
-    #      (c) 22 um M5 straight East (y=264.0..286.0, x=534..950) -> East 14 um M5 VSS ring!
-    #    - tx_qdiv2_5g.vss (3.20 mA): 2.6->4.4 um M3 + 5x8=40 via3 + 2x4=8 via4 @ (530.2, 271.5) -> East VSS Highway!
-    # -------------------------------------------------------------------------
-    ptx_v = tx.port_world("vdd")
+    # 6) TX SST v5 (17.50 mA peak) + DEC_TX_N (`4x2`) & DEC_TX_W (`1x7`) — ZERO MOAT, ZERO duplicate via4!
     add_box(rects, "metal5", 399.5, -4.9, 413.5, 148.0)
     add_box(rects, "metal5", 400.5, -4.9, 425.0, -1.1)
     b4g.add_via_45_array(rects, 413.0, -3.0, 13, 2)
@@ -1094,51 +1229,62 @@ def build_chip_top_5g(
     add_box(rects, "metal4", 400.5, -37.0, 424.8, -1.2)
     add_box(rects, "metal4", 400.5, -3.0, 406.5, 5.5)
     b4g.add_via_45_array(rects, 413.0, -33.0, 13, 4)
-    # 0 mA DC spur North to DEC_TX_N M4 bridge @ (405.0, 252.0)
     add_box(rects, "metal5", 402.5, 146.0, 406.5, 254.0)
 
-    ptx_s = tx.port_world("vss")
-    ptq_s = tq.port_world("vss")
-    # West M5 VSS bridge from tx_sst_v5.vss (518.52, 256.5) to Central M5 VSS Spine (x=373..397)
+    # DEC_TX_N: South M5 VSS merges ZERO-VIA into tx_sst_v5.vss M5;
+    # North M4 VDD_TX bar (already tied via 8 via4 cuts!) extends West to x=403..406 -> South to y=252 via4 on VDD_TX M5!
+    btxn = dp_by["DEC_TX_N"]
+    txns_b = btxn["strap"]["vss_header_m5_box"]
+    add_box(rects, "metal5", txns_b[0], 260.0, txns_b[2], txns_b[3])
+    y_txnv_m4_lo = grid(btxn["oy"] + (btxn["ny"] - 1) * py + d2.Y_VDD_LO)
+    y_txnv_m4_hi = grid(btxn["oy"] + (btxn["ny"] - 1) * py + d2.Y_VDD_HI)
+    add_box(rects, "metal4", 403.0, y_txnv_m4_lo, btxn["ox"] + d2.TILE_X0 + 2.0, y_txnv_m4_hi)
+    add_box(rects, "metal4", 403.0, 250.0, 406.0, y_txnv_m4_hi)
+    b4g.add_via_45_array(rects, 404.5, 252.0, 2, 2)
+
+    # DEC_TX_W (`1x7`): South M5 VSS stripe straight South into South 14 um M5 VSS Ring!
+    # South M5 VDD stripe (`x=582.2..587.4`) -> 2x2 via4 @ y=-2.5 -> 4.6 um M4 bridge -> 2x3 via4 on South VDD_TX!
+    btxw = dp_by["DEC_TX_W"]
+    txwv_b = btxw["strap"]["vdd_header_m5_box"]
+    txws_b = btxw["strap"]["vss_header_m5_box"]
+    x_txwv_c = 0.5 * (txwv_b[0] + txwv_b[2])
+    add_box(rects, "metal5", txws_b[0], -14.0, txws_b[2], txws_b[3])
+    add_box(rects, "metal5", txwv_b[0], -4.5, txwv_b[2], txwv_b[3])
+    b4g.add_via_45_array(rects, x_txwv_c, -2.5, 2, 2)
+    add_box(rects, "metal4", x_txwv_c - 2.3, -36.5, x_txwv_c + 2.3, -0.5)
+    b4g.add_via_45_array(rects, x_txwv_c, -33.0, 2, 3)
+
+    # tx_sst_v5.vss + East 22 um M5 VSS Highway + tx_qdiv2_5g.vss (exact proven IR/EM-hardened trunks)
     add_box(rects, "metal5", 517.3, 254.7, 524.8, 266.5)
     add_box(rects, "metal5", 395.0, 258.2, 524.8, 266.5)
-    # East 22 um M5 VSS Highway (y=264.0..286.0, x=534.0..core_w+14.0) + tie from tx_sst_v5.vss (y=254.7..266.5)!
     add_box(rects, "metal5", 517.3, 254.7, 576.6, 266.5)
     add_box(rects, "metal5", 534.0, 264.0, core_w + 14.0, 286.0)
-    # tx_qdiv2_5g.vss (3.20 mA): 2.6 um M3 entry (clear of 529.14!) + 5x8=40 via3 + 2x4=8 via4 @ (530.2, 271.5)!
     add_box(rects, "metal3", 529.8, 274.2, 532.4, 277.0)
     add_via_34_array(rects, 530.2, 271.5, 5, 8, pitch=0.80)
     add_box(rects, "metal4", 528.3, 267.8, 532.1, 275.2)
     b4g.add_via_45_array(rects, 530.2, 271.5, 2, 4)
     add_box(rects, "metal5", 528.3, 264.0, 536.0, 275.2)
 
-    # -------------------------------------------------------------------------
-    # 7) RX Top 5G (28.47 mA peak — highest-current macro!):
-    #    - vdd (M5 @ 615.2, 117.68): DUAL-FEED (East Direct + South-West):
-    #      (a) EAST DIRECT: 21.4 um M5 (y=116.6..138.0, x=614.2..839.2) -> 4x9=36 via4 -> 16 um M4 jump
-    #          (x=831.8..856.0, 1.24 um clear of ctle_p M4 @ 857.24) under widened 6.0 um rx.vss spine (842.2..848.2)
-    #          -> 3x9=27 via4 -> 24 um M5 (y=114..138) -> 4x12=48 via4 -> 24 um M4 under East VSS ring -> 4x12=48 via4
-    #          straight into East VDD_RX pad (969, 120)!
-    #      (b) SOUTH-WEST: 10.4 um M5 (x=601.6..612.0) South -> 16x2+5x3=47 via4 -> 30 um M4 bridge under South VSS ring
-    #          -> 16x4=64 via4 onto South VDD_RX M5 rail!
-    #    - vss (M5 @ 615.2, 93.88): DUAL-ENDED (South + North) ZERO-VIA M5 return:
-    #      (a) SOUTH: 48 um M5 East (y=47.0..94.9, 11.1 um clear of DEC_RX_S M5<=35.9!) -> East VSS ring
-    #          + 30 um M5 South branch (x=856..886) -> South VSS ring!
-    #      (b) NORTH: 6.0 um M5 tie (x=842.2..848.2, y=259.0..266.0) bridging rx_top_5g's East VSS spine directly
-    #          into the 22 um North VSS Highway (y=264..286), halving internal RX VSS spine current!
-    # -------------------------------------------------------------------------
-    prx_v = rx.port_world("vdd")
-    # (a) East Direct Feed -> East VDD_RX pad (969, 120)
-    add_box(rects, "metal5", 614.2, 116.6, 839.2, 138.0)
+    # 7) RX Top 5G (51.66 mA FF+85C peak from direct integrated CPEX audit!) + DEC_RX_S (`11x2`, ZERO-VIA M5 merge!)
+    #    - Full 40 um West M5 VDD_RX slab (`y=98..138`, 3.0 um clear above RX South VSS M5 <=94.98 & 17.4 um clear below CTLE coil >=155.4!)
+    #    - Dual parallel M4 bridges across RX East VSS spine (`x=842.2..848.2`): North `y=121.8..137.8` (16 um) + South `y=98.2..115.6` (17.4 um)
+    #      -> 33.4 um combined M4 width & 72W/54E via4 cuts (zero conflict with CTLE VSS via4 pad @ y=118.0..119.6!)
+    #    - Wide 36 um East Ring crossing (`y=114..150`, strictly East of CTLE coil x<=922 & 4.7 um clear above rxn y<=109.3!)
+    add_box(rects, "metal5", 614.2, 98.0, 839.2, 138.0)
     b4g.add_via_45_array(rects, 835.3, 129.8, 4, 9)
     add_box(rects, "metal4", 831.8, 121.8, 856.0, 137.8)
     b4g.add_via_45_array(rects, 853.4, 129.8, 3, 9)
+    b4g.add_via_45_array(rects, 835.3, 106.9, 4, 9)
+    add_box(rects, "metal4", 831.8, 98.2, 856.0, 115.6)
+    b4g.add_via_45_array(rects, 853.4, 106.9, 3, 9)
+    add_box(rects, "metal5", 850.6, 98.0, 912.0, 138.0)
     add_box(rects, "metal5", 850.6, 114.0, core_w + 5.0, 138.0)
-    b4g.add_via_45_array(rects, core_w + 1.0, 126.0, 4, 12)
-    add_box(rects, "metal4", core_w - 3.0, 114.0, core_w + 38.0, 138.0)
-    b4g.add_via_45_array(rects, core_w + 33.0, 126.0, 4, 12)
-    # (b) South-West Parallel Feed -> South VDD_RX rail
-    add_box(rects, "metal5", 601.6, 116.6, 616.4, 136.6)
+    add_box(rects, "metal5", 928.0, 114.0, core_w + 5.0, 150.0)
+    b4g.add_via_45_array(rects, core_w + 1.0, 132.0, 4, 18)
+    add_box(rects, "metal4", core_w - 3.0, 114.0, core_w + 38.0, 150.0)
+    b4g.add_via_45_array(rects, core_w + 33.0, 132.0, 4, 18)
+    # South-West Parallel Feed -> South VDD_RX rail
+    add_box(rects, "metal5", 601.6, 98.0, 616.4, 136.6)
     add_box(rects, "metal5", 601.6, -4.9, 612.0, 136.6)
     add_box(rects, "metal5", 601.6, -4.9, 633.5, -1.1)
     add_box(rects, "metal5", 601.6, -4.9, 612.0, 7.0)
@@ -1148,13 +1294,19 @@ def build_chip_top_5g(
     add_box(rects, "metal4", 602.0, -3.0, 611.6, 6.0)
     b4g.add_via_45_array(rects, 618.0, -33.0, 16, 4)
 
-    # RX VSS: 48 um M5 South-East + 30 um M5 South leg + 6 um M5 North dual-return bridge to y=264..286 VSS Highway!
-    prx_s = rx.port_world("vss")
-    add_box(rects, "metal5", 614.1, 47.0, core_w + 14.0, 94.9)
-    add_box(rects, "metal5", 856.0, -14.0, 886.0, 50.0)
+    # RX VSS + DEC_RX_S ZERO-VIA M5 ties! (55.4 um M5 highway y=39.5..94.9, 3.0 um clear above DEC_RX_S VDD y<=36.5!)
+    add_box(rects, "metal5", 614.1, 39.5, core_w + 23.0, 94.9)
+    add_box(rects, "metal5", 856.0, -14.0, 896.0, 50.0)
     add_box(rects, "metal5", 842.2, 259.0, 848.2, 266.0)
 
-    # 8) Digital Top v4/v4p1 (ALL 10 East VGND M5 stripes -> East VSS ring + ALL 9 East VPWR M5 stripes -> East VDD_D ring!)
+    brxs = dp_by["DEC_RX_S"]
+    rxsv_b = brxs["strap"]["vdd_header_m5_box"]
+    rxss_b = brxs["strap"]["vss_header_m5_box"]
+    add_box(rects, "metal5", 610.0, rxsv_b[1], rxsv_b[0] + 4.0, rxsv_b[3])        # ZERO-VIA merge into SW VDD_RX M5!
+    add_box(rects, "metal5", 714.0, -14.0, 728.0, rxss_b[3])                      # ZERO-VIA South M5 VSS leg 1
+    add_box(rects, "metal5", 818.0, -14.0, 832.0, rxss_b[3])                      # ZERO-VIA South M5 VSS leg 2
+
+    # 8) Digital Top v4p1 (ALL 10 East VGND M5 stripes -> East VSS ring + ALL 9 East VPWR M5 stripes -> East VDD_D ring!)
     x_dig_e = grid(dig.x + dig.w - 3.5)
     vgnd_ys = (15.2, 51.2, 87.2, 123.2, 159.2, 195.2, 231.2, 267.2, 303.2, 339.2)
     vpwr_ys = (33.2, 69.2, 105.2, 141.2, 177.2, 213.2, 249.2, 285.2, 321.2)
@@ -1170,13 +1322,14 @@ def build_chip_top_5g(
             b4g.add_wire_rect(rects, "metal4", [(core_w + 2.5, yc), (core_w + 33.0, yc)], 3.20)
             b4g.add_via_45_array(rects, core_w + 33.0, yc, 2, 2)
 
-    # 3. Route ALL 5G Inter-Macro High-Speed Clock, PLL, BIAS, Data & Control Buses!
+    # =========================================================================
+    # 3. Route ALL 5G Inter-Macro High-Speed Clock, PLL v2, SSPD, Monitor, BIAS, Data & Control Buses!
+    # =========================================================================
     routed_metrics: dict[str, dict] = {}
     routed_lines_plot: list[tuple[str, str, list[tuple[float, float]]]] = []
     expected_nets: list[tuple[str, list[tuple[str, str, str]]]] = []
 
-    # 3a. 33-bit RX Data / Edge / Word Clock (`rx_top_5g` North <-> `digital_v4` South)
-    # Drop M4->M2 vias cleanly OUTSIDE digital_v4 South boundary (y=dig.y-0.55), then 0.16 um M2 pin stub -> ZERO met2.2 inside dig!
+    # 3a. 33-bit RX Data / Edge / Word Clock (`rx_top_5g` North <-> `digital_v4` South, 0 crossings!)
     rx_pairs = [("wclk", "rx_word_clk")] + [(f"wd{i}", f"rx_phys[{i}]") for i in range(16)] + [(f"we{i}", f"rx_phys[{16+i}]") for i in range(16)]
     rx_coords = []
     rx_wl = 0.0
@@ -1218,7 +1371,6 @@ def build_chip_top_5g(
     }
 
     # 3b. 17-bit TX Data / Word Clock (`tx_sst_v5` East <-> `digital_v4` South-West)
-    # Dynamically choose 17 M4 vertical tracks clear of digital South pins; drop M4->M2 outside digital at y=dig.y-0.55!
     tx_pairs = [("clk250_out", "tx_word_clk")] + [(f"din{i}", f"tx_capture_data[{i}]") for i in range(16)]
     tx_dig_xs = [dig.port_world(dp)[0] for _, dp in tx_pairs]
     tx_xts: list[float] = []
@@ -1234,7 +1386,7 @@ def build_chip_top_5g(
         p0 = tx.port_world(tp)
         p1 = dig.port_world(dp)
         xt = tx_xts[idx]
-        yt = grid(274.2 + idx * 0.84)  # y=274.2..287.64: >1.5um above pi_ctrl M3 (<=272.6) & >1.8um below y_dig_via (289.45)!
+        yt = grid(274.2 + idx * 0.84)
         wl = route_poly(rects, p0, (p1[0], y_dig_via, "metal2"), [
             ((p0[0], p0[1]), (xt, p0[1]), "metal3"),
             ((xt, p0[1]), (xt, yt), "metal4"),
@@ -1249,16 +1401,17 @@ def build_chip_top_5g(
         "nets": len(tx_pairs), "total_wl_um": round(tx_wl, 1), "avg_wl_um": round(tx_wl / len(tx_pairs), 1),
     }
 
-    # 3c. Mirror-Symmetric 2.5 GHz CML I/Q (`lc_vco_oct R90` East -> `clk_host_5g` internal c2c_i/q)
-    # Keep via34 strictly West of c2c_i/q (x_in=443.8/444.8 < 445.0) & narrow 0.32 um final M3 stub -> >0.36 um clear of ibias M3!
+    # 3c. Mirror-Symmetric 2.5 GHz CML I/Q (`lc_vco_oct R90` East -> `clk_host_5g` + `ip/in` tap to `sspd_5g.{clkp,clkn}`!)
+    # On v2_roomy (y_vco=224), qp/qn sit ABOVE y_h=377.2/378.6 so swap qp/qn x_v -> 0 M4 crossing!
     iq_cml_wl = 0.0
+    qp_xv, qn_xv = (373.8, 375.2) if layout_plan == "v2_roomy" else (375.2, 373.8)
     cml_cfg = [
-        ("ip", 373.8, 307.0, 443.8),
-        ("in", 375.2, 308.4, 444.8),
-        ("qp", 375.2, 377.2, 444.8),
-        ("qn", 373.8, 378.6, 443.8),
+        ("ip", 373.8, 307.0, 443.8, "clkp"),
+        ("in", 375.2, 308.4, 444.8, "clkn"),
+        ("qp", qp_xv, 377.2, 444.8, None),
+        ("qn", qn_xv, 378.6, 443.8, None),
     ]
-    for nm, x_v, y_h, x_in in cml_cfg:
+    for nm, x_v, y_h, x_in, sspd_pn in cml_cfg:
         p0 = vco.port_world(nm)
         p1 = clk.port_world(nm)
         wl = route_poly(rects, p0, (x_in, p1[1], "metal3"), [
@@ -1270,12 +1423,21 @@ def build_chip_top_5g(
         b4g.add_wire_rect(rects, "metal3", [(x_in, p1[1]), (p1[0], p1[1])], 0.32)
         iq_cml_wl += wl + abs(p1[0] - x_in)
         routed_lines_plot.append(("clk_2p5g_cml", "#d62728", [(p0[0], p0[1]), (x_v, p0[1]), (x_v, y_h), (x_in, y_h), (x_in, p1[1]), (p1[0], p1[1])]))
-        expected_nets.append((f"vco_{nm}", [("lc_vco_oct", nm, p0[2]), ("clk_host_5g", nm, p1[2])]))
+        net_pins = [("lc_vco_oct", nm, p0[2]), ("clk_host_5g", nm, p1[2])]
+        if sspd_pn is not None:
+            ps_ck = sspd.port_world(sspd_pn)
+            route_poly(rects, (x_v, y_h, "metal4"), ps_ck, [
+                ((x_v, y_h), (x_v, ps_ck[1]), "metal4"),
+                ((x_v, ps_ck[1]), (ps_ck[0], ps_ck[1]), "metal3"),
+            ], width=0.38)
+            routed_lines_plot.append(("clk_2p5g_cml", "#d62728", [(x_v, y_h), (x_v, ps_ck[1]), (ps_ck[0], ps_ck[1])]))
+            net_pins.append(("sspd_5g", sspd_pn, ps_ck[2]))
+        expected_nets.append((f"vco_{nm}", net_pins))
     routed_metrics["clk_2p5g_vco_to_host"] = {
         "nets": 4, "total_wl_um": round(iq_cml_wl, 1), "avg_hop_um": round(iq_cml_wl / 4.0, 1),
     }
 
-    # 3d. 2.5 GHz CMOS I/Q Hub (`clk_host_5g` East -> `rx_top_5g` West + `tx_qdiv2_5g` North + `div_ab_5g_v2` South!)
+    # 3d. 2.5 GHz CMOS I/Q Hub (`clk_host_5g` East -> `rx_top_5g` + `tx_qdiv2_5g` + `div_ab_5g_v2`)
     iq_rx_wl = 0.0
     iq_hub = [
         ("ic_p", "ip", "dp", "clkp"),
@@ -1288,7 +1450,7 @@ def build_chip_top_5g(
         p_rx = rx.port_world(rx_nm)
         p_tq = tq.port_world(tq_nm)
         x_w = grid(501.4 + idx * 1.40)
-        y_m = grid(261.8 + idx * 1.20)  # y=261.8..265.4 strictly ABOVE clk_1p25g_tx (<=261.0) & BELOW rx_pi_ctrl M3 (266.6..272.6)!
+        y_m = grid(261.8 + idx * 1.20)
         x_e = grid(609.0 + idx * 1.30)
         wl = route_poly(rects, p0, p_rx, [
             ((p0[0], p0[1]), (x_w, p0[1]), "metal3"),
@@ -1299,7 +1461,6 @@ def build_chip_top_5g(
         ], width=0.44)
         iq_rx_wl += wl
         routed_lines_plot.append(("clk_2p5g_rx", "#9467bd", [(p0[0], p0[1]), (x_w, p0[1]), (x_w, y_m), (x_e, y_m), (x_e, p_rx[1]), (p_rx[0], p_rx[1])]))
-        # Branch North -> drop via34 cleanly OUTSIDE tx_qdiv2_5g North edge (y=414.2 > 413.6) -> M3 stub into dp/dn/ep/en!
         y_n = grid(415.2 + idx * 1.20)
         route_poly(rects, (x_w, p0[1], "metal4"), (p_tq[0], 414.2, "metal3"), [
             ((x_w, p0[1]), (x_w, y_n), "metal4"),
@@ -1309,7 +1470,6 @@ def build_chip_top_5g(
         b4g.add_wire_rect(rects, "metal3", [(p_tq[0], 414.2), (p_tq[0], p_tq[1])], 0.34)
         pins_net = [("clk_host_5g", src_nm, p0[2]), ("rx_top_5g", rx_nm, p_rx[2]), ("tx_qdiv2_5g", tq_nm, p_tq[2])]
         if div_nm:
-            # Fly over div_ab_5g_v2's South M4 vdd/vss rail (y=386.5) on M5 (div_ab is M5=0%!) -> via45 outside at y_dv!
             p_dv = div.port_world(div_nm)
             y_dv = grid(381.4 + idx * 1.60)
             route_poly(rects, (x_w, y_dv, "metal4"), (p_dv[0], y_dv, "metal4"), [
@@ -1325,7 +1485,6 @@ def build_chip_top_5g(
     }
 
     # 3e. 1.25 GHz 4-Phase TX Clocks (`tx_qdiv2_5g` West -> `tx_sst_v5` North `phi0..270`)
-    # Monotonic M4 staircase exiting ckd0..3 West (ckd0 lowest -> rightmost xt=512.1; ckd3 highest -> leftmost xt=508.2 -> ZERO via3 at ckd pins!)
     tx_clk_wl = 0.0
     for idx, (qp, tp) in enumerate([("ckd0", "phi0"), ("ckd1", "phi90"), ("ckd2", "phi180"), ("ckd3", "phi270")]):
         p0 = tq.port_world(qp)
@@ -1345,65 +1504,264 @@ def build_chip_top_5g(
         "nets": 4, "total_wl_um": round(tx_clk_wl, 1), "avg_hop_um": round(tx_clk_wl / 4.0, 1),
     }
 
-    # 3f. Quiet PLL Loop (`pfd -> cp_v4 -> lf_k4 -> lc_vco_oct`, `div_ab_5g_v2.fb250 -> pfd.fb`)
-    # Route lc_vco_oct.vctrl leg on M2 so it passes cleanly UNDER lc_vco_oct's horizontal M4 vdd/vss rails (y=225/228.5)!
-    p_lf, p_vc, p_cpo = lf.port_world("ctrl"), vco.port_world("vctrl"), cp.port_world("out")
-    vctrl_wl = route_poly(rects, p_lf, p_vc, [
-        ((p_lf[0], p_lf[1]), (p_lf[0], 204.5), "metal4"),
-        ((p_lf[0], 204.5), (p_vc[0], 204.5), "metal3"),
-        ((p_vc[0], 204.5), (p_vc[0], p_vc[1]), "metal2"),
-    ], width=0.50)
-    routed_lines_plot.append(("pll_vctrl", "#e377c2", [(p_lf[0], p_lf[1]), (p_lf[0], 204.5), (p_vc[0], 204.5), (p_vc[0], p_vc[1])]))
-    # CP out turns North at x=242.4 (strictly West of bcp.vcp x=244.0!) -> ZERO short with VDD_Q!
-    route_poly(rects, p_cpo, (p_lf[0], 204.5, "metal4"), [
-        ((p_cpo[0], p_cpo[1]), (242.4, p_cpo[1]), "metal3"),
-        ((242.4, p_cpo[1]), (242.4, 204.5), "metal4"),
-        ((242.4, 204.5), (p_lf[0], 204.5), "metal3"),
-    ], width=0.44)
-    expected_nets.append(("pll_vctrl", [("cp_v4", "out", p_cpo[2]), ("lf_k4", "ctrl", p_lf[2]), ("lc_vco_oct", "vctrl", p_vc[2])]))
-
-    for idx_u, nm_u in enumerate(("up", "dn")):
-        pu0, pu1 = pfd.port_world(nm_u), cp.port_world(nm_u)
-        xu = grid(179.0 + idx_u * 1.40)
-        route_poly(rects, pu0, pu1, [
-            ((pu0[0], pu0[1]), (xu, pu0[1]), "metal3"),
-            ((xu, pu0[1]), (xu, pu1[1]), "metal4"),
-            ((xu, pu1[1]), (pu1[0], pu1[1]), "metal3"),
-        ], width=0.38)
-        expected_nets.append((f"pll_{nm_u}", [("pfd", nm_u, pu0[2]), ("cp_v4", nm_u, pu1[2])]))
-
-    # fb250: div_ab -> North y=549 -> West x=400.0 -> South y=207.0 -> West x=155.4 -> South M4 to y=179.0 -> M2 into pfd.fb @ (154.2, 176.16) (clear of pfd West M2 vss bar!)
-    p_div, p_fb = div.port_world("fb250"), pfd.port_world("fb")
-    fb_wl = route_poly(rects, p_div, (154.2, p_fb[1], "metal2"), [
-        ((p_div[0], p_div[1]), (p_div[0], 549.0), "metal4"),
-        ((p_div[0], 549.0), (400.0, 549.0), "metal3"),
-        ((400.0, 549.0), (400.0, 207.0), "metal4"),
-        ((400.0, 207.0), (155.4, 207.0), "metal3"),
-        ((155.4, 207.0), (155.4, 179.0), "metal4"),
-        ((155.4, 179.0), (154.2, 179.0), "metal2"),
+    # -------------------------------------------------------------------------
+    # 3f. Upgraded 5G PLL v2 + SSPD + Monitor + VCO Coarse-Code Loop Routing!
+    # -------------------------------------------------------------------------
+    # 3f-1. `pll_vctrl_cp` (`cp_5g_prog.vctrl` + `sspd_5g.vctrl_ss` -> `lf_5g_prog.vctrl_cp`)
+    p_lf_cp = lf.port_world("vctrl_cp")
+    p_cp_vc = cp.port_world("vctrl")
+    p_ss_vc = sspd.port_world("vctrl_ss")
+    y_cp_gap = grid(cp.y + cp.h + 0.85)  # strictly between cp top & y_cpen_ch (0.90 um pitch on both plans!)
+    x_vcp_bus = 294.50
+    vctrl_cp_wl = route_poly(rects, p_lf_cp, p_cp_vc, [
+        ((p_lf_cp[0], p_lf_cp[1]), (x_vcp_bus, p_lf_cp[1]), "metal4"),
+        ((x_vcp_bus, p_lf_cp[1]), (x_vcp_bus, y_cp_gap), "metal4"),
+        ((x_vcp_bus, y_cp_gap), (p_cp_vc[0], y_cp_gap), "metal3"),
+        ((p_cp_vc[0], y_cp_gap), (p_cp_vc[0], p_cp_vc[1]), "metal4"),
     ], width=0.36)
-    b4g.add_wire_rect(rects, "metal2", [(154.2, 179.0), (154.2, p_fb[1])], 0.20)
-    b4g.add_wire_rect(rects, "metal2", [(154.2, p_fb[1]), (p_fb[0], p_fb[1])], 0.20)
-    routed_lines_plot.append(("pll_fb250", "#8c564b", [(p_div[0], p_div[1]), (p_div[0], 549.0), (400.0, 549.0), (400.0, 207.0), (155.4, 207.0), (155.4, 179.0), (154.2, 179.0), (154.2, p_fb[1])]))
-    expected_nets.append(("pll_fb250", [("div_ab_5g_v2", "fb250", p_div[2]), ("pfd", "fb", p_fb[2])]))
-    routed_metrics["pll_loop"] = {"lf_to_vco_vctrl_um": round(vctrl_wl, 1), "div_to_pfd_fb250_um": round(fb_wl, 1)}
+    route_poly(rects, (x_vcp_bus, y_cp_gap, "metal4"), p_ss_vc, [
+        ((x_vcp_bus, y_cp_gap), (x_vcp_bus, p_ss_vc[1]), "metal4"),
+        ((x_vcp_bus, p_ss_vc[1]), (p_ss_vc[0], p_ss_vc[1]), "metal3"),
+    ], width=0.36)
+    expected_nets.append(("pll_vctrl_cp", [
+        ("cp_5g_prog", "vctrl", p_cp_vc[2]),
+        ("sspd_5g", "vctrl_ss", p_ss_vc[2]),
+        ("lf_5g_prog", "vctrl_cp", p_lf_cp[2]),
+    ]))
 
-    # 3g. Complete BIAS Distribution (0 crossings w/ power rails, moat, or via234 arrays!)
+    # 3f-2. `pll_vctrl` (`lf_5g_prog.vctrl` -> `lc_vco_oct.vctrl` + high-Z shielded tap to `pll_mon_5g.z`!)
+    p_lf_vc = lf.port_world("vctrl")
+    p_vc = vco.port_world("vctrl")
+    p_mon_z = mon.port_world("z")
+    y_vc_ch = grid(y_vco - 2.00) if layout_plan == "v2_compact" else grid(y_vco - 2.20)  # >=0.49 um above sspd.vdd & >=0.35 um below bias!
+    vctrl_wl = route_poly(rects, p_lf_vc, p_vc, [
+        ((p_lf_vc[0], p_lf_vc[1]), (p_lf_vc[0], y_vc_ch), "metal4"),
+        ((p_lf_vc[0], y_vc_ch), (p_vc[0], y_vc_ch), "metal3"),
+        ((p_vc[0], y_vc_ch), (p_vc[0], p_vc[1]), "metal2"),
+    ], width=0.44)
+    routed_lines_plot.append(("pll_vctrl", "#e377c2", [(p_lf_vc[0], p_lf_vc[1]), (p_lf_vc[0], y_vc_ch), (p_vc[0], y_vc_ch), (p_vc[0], p_vc[1])]))
+    route_poly(rects, (p_lf_vc[0], y_vc_ch, "metal3"), p_mon_z, [
+        ((p_lf_vc[0], y_vc_ch), (377.4, y_vc_ch), "metal3"),
+        ((377.4, y_vc_ch), (377.4, 611.12), "metal4"),
+        ((377.4, 611.12), (p_mon_z[0], 611.12), "metal3"),
+        ((p_mon_z[0], 611.12), (p_mon_z[0], p_mon_z[1]), "metal4"),
+    ], width=0.34)
+    expected_nets.append(("pll_vctrl", [
+        ("lf_5g_prog", "vctrl", p_lf_vc[2]),
+        ("lc_vco_oct", "vctrl", p_vc[2]),
+        ("pll_mon_5g", "z", p_mon_z[2]),
+    ]))
+
+    # 3f-3. `pll_fb250` (`div_ab_5g_v2.fb250` -> `pfd_5g_prog.fb`, 100% EAST of guard moat -> -23 dB EM isolation!)
+    p_div_fb = div.port_world("fb250")
+    p_pfd_fb = pfd.port_world("fb")
+    fb_wl = route_poly(rects, p_div_fb, p_pfd_fb, [
+        ((p_div_fb[0], p_div_fb[1]), (p_div_fb[0], 547.0), "metal4"),
+        ((p_div_fb[0], 547.0), (435.8, 547.0), "metal3"),
+        ((435.8, 547.0), (435.8, 417.4), "metal4"),
+        ((435.8, 417.4), (483.2, 417.4), "metal3"),
+        ((483.2, 417.4), (483.2, p_pfd_fb[1]), "metal4"),
+        ((483.2, p_pfd_fb[1]), (p_pfd_fb[0], p_pfd_fb[1]), "metal2"),
+    ], width=0.34)
+    routed_lines_plot.append(("pll_fb250", "#8c564b", [
+        (p_div_fb[0], p_div_fb[1]), (p_div_fb[0], 547.0), (435.8, 547.0),
+        (435.8, 417.4), (483.2, 417.4), (483.2, p_pfd_fb[1]), (p_pfd_fb[0], p_pfd_fb[1]),
+    ]))
+    expected_nets.append(("pll_fb250", [("div_ab_5g_v2", "fb250", p_div_fb[2]), ("pfd_5g_prog", "fb", p_pfd_fb[2])]))
+
+    # 3f-4. Matched Differential `up/up_b/dn/dn_b` (`pfd_5g_prog` West -> `cp_5g_prog` East, plus `up/dn` -> `pll_mon_5g`)
+    # Fan out on M2 BEFORE dropping via23 (jog 0.50 um BEFORE via2 -> ZERO same-net M2 notch; width>=0.32 on all M3/M4!)
+    pfd_cp_sigs = [
+        ("up",   441.2, +0.45, 379.50, 378.4, 353.0, grid(cp.y + 2.10), True),
+        ("up_b", 440.3, -0.45, 380.35, 379.3, 354.2, grid(cp.y + 3.00), False),
+        ("dn",   439.4, +0.45, 384.05, 380.2, 355.4, grid(cp.y + 3.90), True),
+        ("dn_b", 438.5, -0.45, 384.90, 381.1, 356.6, grid(cp.y + 4.80), False),
+    ]
+    for idx_u, (nm_u, x_pfd, dy_pfd, y_ch, x_moat, x_cp, y_cp_f, to_mon) in enumerate(pfd_cp_sigs):
+        pu0 = pfd.port_world(nm_u)
+        pu1 = cp.port_world(nm_u)
+        y_pfd_f = grid(pu0[1] + dy_pfd)
+        # Jog cleanly at x_pfd + 0.55 (strictly East of via2 @ x_pfd -> ZERO L-corner notch!)
+        xj_pfd = grid(x_pfd + 0.55)
+        b4g.add_wire_rect(rects, "metal2", [(pu0[0], pu0[1]), (xj_pfd, pu0[1]), (xj_pfd, y_pfd_f), (x_pfd, y_pfd_f)], 0.24)
+        route_poly(rects, (x_pfd, y_pfd_f, "metal2"), (x_cp, y_cp_f, "metal2"), [
+            ((x_pfd, y_pfd_f), (x_pfd, y_ch), "metal4"),
+            ((x_pfd, y_ch), (x_moat, y_ch), "metal3"),
+            ((x_moat, y_ch), (x_moat, y_cp_f), "metal4"),
+            ((x_moat, y_cp_f), (x_cp, y_cp_f), "metal3"),
+        ], width=0.32)
+        # Jog cleanly at x_cp - 0.55 (strictly West of via2 @ x_cp -> ZERO L-corner notch!)
+        xj_cp = grid(x_cp - 0.55)
+        b4g.add_wire_rect(rects, "metal2", [(x_cp, y_cp_f), (xj_cp, y_cp_f), (xj_cp, pu1[1]), (pu1[0], pu1[1])], 0.24)
+        pins_u = [("pfd_5g_prog", nm_u, pu0[2]), ("cp_5g_prog", nm_u, pu1[2])]
+        if to_mon:
+            pm_u = mon.port_world(nm_u)
+            x_up_n = 436.7 if nm_u == "up" else 437.6
+            y_up_top = 547.0 if nm_u == "up" else 547.95
+            x_mon_e = 538.0 if nm_u == "up" else 538.6
+            route_poly(rects, (x_pfd, y_pfd_f, "metal4"), pm_u, [
+                ((x_pfd, y_pfd_f), (x_up_n, y_pfd_f), "metal3"),
+                ((x_up_n, y_pfd_f), (x_up_n, y_up_top), "metal4"),
+                ((x_up_n, y_up_top), (x_mon_e, y_up_top), "metal3"),
+                ((x_mon_e, y_up_top), (x_mon_e, pm_u[1]), "metal2"),
+                ((x_mon_e, pm_u[1]), (pm_u[0], pm_u[1]), "metal3"),
+            ], width=0.32)
+            pins_u.append(("pll_mon_5g", nm_u, pm_u[2]))
+        expected_nets.append((f"pll_{nm_u}", pins_u))
+
+    # 3f-5. `pll_cp_en` (`sspd_5g.cp_active` -> `cp_5g_prog.cp_en` for bumpless Type-II <-> SSPD handoff!)
+    p_ss_cpa = sspd.port_world("cp_active")
+    p_cp_en = cp.port_world("cp_en")
+    y_cpen_ch = grid(cp.y + cp.h + 1.75)
+    y_cpen_f = grid(cp.y + 6.40)
+    route_poly(rects, p_ss_cpa, (357.8, y_cpen_f, "metal2"), [
+        ((p_ss_cpa[0], p_ss_cpa[1]), (304.8, p_ss_cpa[1]), "metal3"),
+        ((304.8, p_ss_cpa[1]), (304.8, y_cpen_ch), "metal4"),
+        ((304.8, y_cpen_ch), (359.0, y_cpen_ch), "metal3"),
+        ((359.0, y_cpen_ch), (359.0, y_cpen_f), "metal4"),
+        ((359.0, y_cpen_f), (357.8, y_cpen_f), "metal3"),
+    ], width=0.32)
+    b4g.add_wire_rect(rects, "metal2", [(357.8, y_cpen_f), (357.25, y_cpen_f), (357.25, p_cp_en[1]), (p_cp_en[0], p_cp_en[1])], 0.24)
+    expected_nets.append(("pll_cp_en", [("sspd_5g", "cp_active", p_ss_cpa[2]), ("cp_5g_prog", "cp_en", p_cp_en[2])]))
+
+    # 3f-6. `pll_ref_clk` & `pll_pfd_rst_b` (`digital_v4` -> `pfd_5g_prog` + `sspd_5g`)
+    for idx_r, (net_nm, dig_pn, pfd_pn, sspd_pn, y_top, y_moat, x_moat, x_dig_t, x_pfd_e) in enumerate([
+        ("pll_ref_clk",   "ref_clk",   "ref",   "ref",   420.5, 552.0, 385.6, 535.4, 485.0),
+        ("pll_pfd_rst_b", "pfd_rst_b", "rst_b", "rst_b", 421.5, 552.8, 386.5, 536.4, 486.0),
+    ]):
+        pd0 = dig.port_world(dig_pn)
+        pp0 = pfd.port_world(pfd_pn)
+        ps0 = sspd.port_world(sspd_pn)
+        x_mid = 434.2 - idx_r * 1.00
+        route_poly(rects, pd0, ps0, [
+            ((pd0[0], pd0[1]), (x_dig_t, pd0[1]), "metal3"),
+            ((x_dig_t, pd0[1]), (x_dig_t, y_top), "metal4"),
+            ((x_dig_t, y_top), (x_mid, y_top), "metal3"),
+            ((x_mid, y_top), (x_mid, y_moat), "metal2"),
+            ((x_mid, y_moat), (x_moat, y_moat), "metal3"),
+            ((x_moat, y_moat), (x_moat, ps0[1]), "metal4"),
+            ((x_moat, ps0[1]), (ps0[0], ps0[1]), "metal3"),
+        ], width=0.32)
+        route_poly(rects, (x_pfd_e, y_top, "metal3"), pp0, [
+            ((x_pfd_e, y_top), (x_pfd_e, pp0[1]), "metal4"),
+            ((x_pfd_e, pp0[1]), (pp0[0], pp0[1]), "metal2" if pfd_pn == "ref" else "metal3"),
+        ], width=0.32)
+        expected_nets.append((net_nm, [
+            ("digital_v4", dig_pn, pd0[2]),
+            ("pfd_5g_prog", pfd_pn, pp0[2]),
+            ("sspd_5g", sspd_pn, ps0[2]),
+        ]))
+
+    # 3f-7. 4-bit VCO Coarse-Band Codes (`digital_v4.vco_code[0..3]` -> `lc_vco_oct.b0..b3`)
+    # Strict width >= 0.32 um on ALL M3/M4 segments (ZERO met3.1 / met4.1!), 0.24 um ONLY on pure M2 run!
+    for idx_b in range(4):
+        pd_b = dig.port_world(f"vco_code[{idx_b}]")
+        pv_b = vco.port_world(f"b{idx_b}")
+        x_de = grid(534.0 + idx_b * 0.80)
+        y_m3 = grid(548.80 + idx_b * 0.75)
+        x_mo = grid(382.0 + idx_b * 0.90)     # 382.0..384.7: strictly West of West M2 moat (386.2)!
+        y_drop_m2 = grid(y_vco - 6.8 + idx_b * 0.80)
+        y_vc_b = grid(207.80 + idx_b * 0.52) if layout_plan == "v2_compact" else grid(220.85 + idx_b * 0.62)
+        route_poly(rects, pd_b, (x_mo, y_drop_m2, "metal2"), [
+            ((pd_b[0], pd_b[1]), (x_de, pd_b[1]), "metal3"),
+            ((x_de, pd_b[1]), (x_de, y_m3), "metal2"),
+            ((x_de, y_m3), (x_mo, y_m3), "metal3"),
+            ((x_mo, y_m3), (x_mo, y_drop_m2), "metal4"),
+        ], width=0.32)
+        b4g.add_wire_rect(rects, "metal2", [
+            (x_mo, y_drop_m2), (x_mo, y_vc_b), (pv_b[0], y_vc_b), (pv_b[0], pv_b[1])
+        ], 0.24)
+        expected_nets.append((f"vco_b{idx_b}", [("digital_v4", f"vco_code[{idx_b}]", pd_b[2]), ("lc_vco_oct", f"b{idx_b}", pv_b[2])]))
+
+    # 3f-8. Monitor 8-bit Threshold Bus (`pll_mon_5g.{lo0..3, hi0..3}` <-> `digital_v4` North edge `pll_lo_code/pll_hi_code`)
+    # Start ym_h at 645.25 (1.00 um clear above y_dig_n_via=644.25 -> 0.48 um M4 pad gap >> 0.30 um, ZERO met4.2!)
+    mon_code_pairs = (
+        [(f"lo{i}", f"pll_lo_code[{i}]") for i in range(4)]
+        + [(f"hi{i}", f"pll_hi_code[{i}]") for i in range(4)]
+    )
+    y_dig_n_via = grid(dig.y + dig.h + 0.65)
+    y_mon_pitch = 0.80
+    for idx_m, (mp, dp) in enumerate(mon_code_pairs):
+        pm0 = mon.port_world(mp)
+        pd1 = dig.port_world(dp)
+        xm_v = grid(531.6 + idx_m * 0.80)
+        ym_h = grid(645.25 + idx_m * y_mon_pitch)
+        route_poly(rects, pm0, (pd1[0], y_dig_n_via, "metal2"), [
+            ((pm0[0], pm0[1]), (xm_v, pm0[1]), "metal3"),
+            ((xm_v, pm0[1]), (xm_v, ym_h), "metal4"),
+            ((xm_v, ym_h), (pd1[0], ym_h), "metal3"),
+            ((pd1[0], ym_h), (pd1[0], y_dig_n_via), "metal4"),
+        ], width=0.32)
+        b4g.add_wire_rect(rects, "metal2", [(pd1[0], y_dig_n_via), (pd1[0], pd1[1] - 0.18)], 0.16)
+        expected_nets.append((f"mon_{mp}", [("pll_mon_5g", mp, pm0[2]), ("digital_v4", dp, pd1[2])]))
+
+    # 3f-9. Monitor Async Flags & Clear (`pll_mon_5g.{hi, lo, late, clr_b}` <-> `digital_v4` West edge)
+    # West ports hi/lo/late are natively on metal4 -> exit straight West on metal4 (ZERO via34 / ZERO met3 near x=410.81!)
+    for idx_f, (mp, dp, y_top_m, x_m2_v, x_w_mon) in enumerate([
+        ("hi",   "hi_async",      608.00, 539.4, 408.0),
+        ("lo",   "lo_async",      608.78, 540.2, 407.0),
+        ("late", "pw_late_async", 609.56, 541.0, 406.0),
+    ]):
+        pm0 = mon.port_world(mp)
+        pd1 = dig.port_world(dp)
+        route_poly(rects, pm0, pd1, [
+            ((pm0[0], pm0[1]), (x_w_mon, pm0[1]), "metal4"),
+            ((x_w_mon, pm0[1]), (x_w_mon, y_top_m), "metal4"),
+            ((x_w_mon, y_top_m), (x_m2_v, y_top_m), "metal3"),
+            ((x_m2_v, y_top_m), (x_m2_v, pd1[1]), "metal2"),
+            ((x_m2_v, pd1[1]), (pd1[0], pd1[1]), "metal3"),
+        ], width=0.32)
+        expected_nets.append((f"mon_{mp}", [("pll_mon_5g", mp, pm0[2]), ("digital_v4", dp, pd1[2])]))
+
+    pm_clr = mon.port_world("clr_b")
+    pd_clr = dig.port_world("pll_pw_clr_b")
+    route_poly(rects, pm_clr, pd_clr, [
+        ((pm_clr[0], pm_clr[1]), (541.8, pm_clr[1]), "metal3"),
+        ((541.8, pm_clr[1]), (541.8, pd_clr[1]), "metal2"),
+        ((541.8, pd_clr[1]), (pd_clr[0], pd_clr[1]), "metal3"),
+    ], width=0.32)
+    expected_nets.append(("mon_clr_b", [("pll_mon_5g", "clr_b", pm_clr[2]), ("digital_v4", "pll_pw_clr_b", pd_clr[2])]))
+
+    # 3f-10. `sspd_lock_det` (`digital_v4.pll_locked` North edge -> `sspd_5g.lock_det`, descends on x=387.4 clear of M4 VSS>=389!)
+    pd_lk = dig.port_world("pll_locked")
+    ps_lk = sspd.port_world("lock_det")
+    ym_lk = grid(645.25 + 8 * y_mon_pitch)
+    route_poly(rects, (pd_lk[0], y_dig_n_via, "metal2"), ps_lk, [
+        ((pd_lk[0], y_dig_n_via), (pd_lk[0], ym_lk), "metal4"),
+        ((pd_lk[0], ym_lk), (538.0, ym_lk), "metal3"),
+        ((538.0, ym_lk), (538.0, 610.34), "metal4"),
+        ((538.0, 610.34), (387.4, 610.34), "metal3"),
+        ((387.4, 610.34), (387.4, ps_lk[1]), "metal4"),
+        ((387.4, ps_lk[1]), (ps_lk[0], ps_lk[1]), "metal3"),
+    ], width=0.32)
+    b4g.add_wire_rect(rects, "metal2", [(pd_lk[0], y_dig_n_via), (pd_lk[0], pd_lk[1] - 0.18)], 0.16)
+    expected_nets.append(("sspd_lock_det", [("digital_v4", "pll_locked", pd_lk[2]), ("sspd_5g", "lock_det", ps_lk[2])]))
+
+    routed_metrics["pll_loop"] = {
+        "cp_to_lf_vctrl_cp_um": round(vctrl_cp_wl, 1),
+        "lf_to_vco_vctrl_um": round(vctrl_wl, 1),
+        "div_to_pfd_fb250_um": round(fb_wl, 1),
+    }
+
+    # -------------------------------------------------------------------------
+    # 3g. Complete BIAS Distribution (replaces old bias_cp & bias_pref with self-contained cp_5g_prog & sspd_5g!)
+    # -------------------------------------------------------------------------
     p_vbg, p_lbg, p_txbg = bias.port_world("vbg"), ldo.port_world("bg"), tx.port_world("vbg")
     route_poly(rects, p_vbg, p_lbg, [
-        ((p_vbg[0], p_vbg[1]), (p_vbg[0], 157.5), "metal3"),
-        ((p_vbg[0], 157.5), (-7.5, 157.5), "metal2"),
-        ((-7.5, 157.5), (-7.5, p_lbg[1]), "metal3"),
+        ((p_vbg[0], p_vbg[1]), (p_vbg[0], 157.0), "metal3"),
+        ((p_vbg[0], 157.0), (-7.5, 157.0), "metal2"),
+        ((-7.5, 157.0), (-7.5, p_lbg[1]), "metal3"),
         ((-7.5, p_lbg[1]), (p_lbg[0], p_lbg[1]), "metal2"),
-    ], width=0.44)
-    route_poly(rects, (p_vbg[0], 157.5, "metal3"), p_txbg, [
-        ((p_vbg[0], 157.5), (144.0, 157.5), "metal3"),
-        ((144.0, 157.5), (144.0, 208.5), "metal4"),
-        ((144.0, 208.5), (398.6, 208.5), "metal3"),
-        ((398.6, 208.5), (398.6, 259.2), "metal4"),
+    ], width=0.40)
+    y_vbg_ch = grid(y_vco - 1.20)
+    route_poly(rects, (p_vbg[0], 157.0, "metal3"), p_txbg, [
+        ((p_vbg[0], 157.0), (144.0, 157.0), "metal3"),
+        ((144.0, 157.0), (144.0, y_vbg_ch), "metal4"),
+        ((144.0, y_vbg_ch), (398.6, y_vbg_ch), "metal3"),
+        ((398.6, y_vbg_ch), (398.6, 259.2), "metal4"),
         ((398.6, 259.2), (p_txbg[0], 259.2), "metal3"),
         ((p_txbg[0], 259.2), (p_txbg[0], p_txbg[1]), "metal2"),
-    ], width=0.40)
+    ], width=0.38)
     expected_nets.append(("bias_vbg", [("bias_top_v2", "vbg", p_vbg[2]), ("ldo_kelvin", "bg", p_lbg[2]), ("tx_sst_v5", "vbg", p_txbg[2])]))
 
     p_il0, p_lild = bias.port_world("i_ldo0"), ldo.port_world("i_ldo")
@@ -1416,58 +1774,43 @@ def build_chip_top_5g(
     ], width=0.40)
     expected_nets.append(("bias_i_ldo0", [("bias_top_v2", "i_ldo0", p_il0[2]), ("ldo_kelvin", "i_ldo", p_lild[2])]))
 
-    p_il1, p_cpib = bias.port_world("i_ldo1"), cp.port_world("ibias")
-    route_poly(rects, p_il1, p_cpib, [
-        ((p_il1[0], p_il1[1]), (179.4, p_il1[1]), "metal2"),
-        ((179.4, p_il1[1]), (179.4, p_cpib[1]), "metal4"),
-        ((179.4, p_cpib[1]), (p_cpib[0], p_cpib[1]), "metal3"),
-    ], width=0.38)
-    expected_nets.append(("bias_i_ldo1", [("bias_top_v2", "i_ldo1", p_il1[2]), ("cp_v4", "ibias", p_cpib[2])]))
-
-    p_icp, p_bvn, p_cvn = bias.port_world("icp"), bcp.port_world("vbn"), cp.port_world("vbn")
-    route_poly(rects, p_icp, p_bvn, [
+    # `bias_top_v2.icp` (50 uA) -> `cp_5g_prog.ibias` (self-contained CP bias!)
+    p_icp, p_cpib = bias.port_world("icp"), cp.port_world("ibias")
+    y_icp_ch = grid(lf.y - 5.5)
+    route_poly(rects, p_icp, p_cpib, [
         ((p_icp[0], p_icp[1]), (177.2, p_icp[1]), "metal2"),
-        ((177.2, p_icp[1]), (177.2, p_bvn[1]), "metal4"),
-        ((177.2, p_bvn[1]), (p_bvn[0], p_bvn[1]), "metal3"),
-    ], width=0.36)
-    route_poly(rects, (177.2, p_bvn[1], "metal4"), p_cvn, [
-        ((177.2, p_bvn[1]), (177.2, p_cvn[1]), "metal4"),
-        ((177.2, p_cvn[1]), (p_cvn[0], p_cvn[1]), "metal3"),
-    ], width=0.36)
-    expected_nets.append(("bias_cp_vbn", [("bias_top_v2", "icp", p_icp[2]), ("bias_cp", "vbn", p_bvn[2]), ("cp_v4", "vbn", p_cvn[2])]))
+        ((177.2, p_icp[1]), (177.2, y_icp_ch), "metal4"),
+        ((177.2, y_icp_ch), (p_cpib[0], y_icp_ch), "metal3"),
+        ((p_cpib[0], y_icp_ch), (p_cpib[0], p_cpib[1]), "metal4"),
+    ], width=0.38)
+    expected_nets.append(("bias_cp_ibias", [("bias_top_v2", "icp", p_icp[2]), ("cp_5g_prog", "ibias", p_cpib[2])]))
 
-    p_bvp, p_cvp = bcp.port_world("vbp"), cp.port_world("vbp")
-    route_poly(rects, p_bvp, p_cvp, [
-        ((p_bvp[0], p_bvp[1]), (190.2, p_bvp[1]), "metal3"),
-        ((190.2, p_bvp[1]), (190.2, 141.0), "metal4"),
-        ((190.2, 141.0), (178.0, 141.0), "metal3"),
-        ((178.0, 141.0), (178.0, p_cvp[1]), "metal4"),
-        ((178.0, p_cvp[1]), (p_cvp[0], p_cvp[1]), "metal3"),
+    # `bias_top_v2.i_ldo1` (10 uA) -> `sspd_5g.ibias` (vertical M4 at x=296.8 strictly clear of cp.vdd x<=295.0!)
+    p_il1, p_ssib = bias.port_world("i_ldo1"), sspd.port_world("ibias")
+    y_ssib_ch = grid(lf.y - 4.0)
+    route_poly(rects, p_il1, p_ssib, [
+        ((p_il1[0], p_il1[1]), (179.0, p_il1[1]), "metal2"),
+        ((179.0, p_il1[1]), (179.0, y_ssib_ch), "metal4"),
+        ((179.0, y_ssib_ch), (296.8, y_ssib_ch), "metal3"),
+        ((296.8, y_ssib_ch), (296.8, p_ssib[1]), "metal4"),
+        ((296.8, p_ssib[1]), (p_ssib[0], p_ssib[1]), "metal3"),
     ], width=0.36)
-    expected_nets.append(("bias_cp_vbp", [("bias_cp", "vbp", p_bvp[2]), ("cp_v4", "vbp", p_cvp[2])]))
+    expected_nets.append(("bias_sspd_ibias", [("bias_top_v2", "i_ldo1", p_il1[2]), ("sspd_5g", "ibias", p_ssib[2])]))
 
-    # 4) icml -> clk_host_5g.ibias (M3 horizontal at y=123.2 strictly South of y=125 VSS & over M2 moat -> ZERO shorts!)
+    # `icml` -> `clk_host_5g.ibias` (vertical M4 at x=189.2 strictly clear of VDD_Q spur x<=186.2 & lf.vss x>=191.5!)
     p_icml, p_ckib = bias.port_world("icml"), clk.port_world("ibias")
+    y_icml_ch = grid(lf.y - 7.0)
     route_poly(rects, p_icml, p_ckib, [
-        ((p_icml[0], p_icml[1]), (189.8, p_icml[1]), "metal2"),
-        ((189.8, p_icml[1]), (189.8, 123.2), "metal4"),
-        ((189.8, 123.2), (401.6, 123.2), "metal3"),
-        ((401.6, 123.2), (401.6, 304.0), "metal4"),
+        ((p_icml[0], p_icml[1]), (189.2, p_icml[1]), "metal2"),
+        ((189.2, p_icml[1]), (189.2, y_icml_ch), "metal4"),
+        ((189.2, y_icml_ch), (401.6, y_icml_ch), "metal3"),
+        ((401.6, y_icml_ch), (401.6, 304.0), "metal4"),
         ((401.6, 304.0), (p_ckib[0], 304.0), "metal3"),
         ((p_ckib[0], 304.0), (p_ckib[0], p_ckib[1]), "metal4"),
     ], width=0.40)
     expected_nets.append(("bias_icml", [("bias_top_v2", "icml", p_icml[2]), ("clk_host_5g", "ibias", p_ckib[2])]))
 
-    # 5) pref (y=-4.2), ictle (y=-5.6), vcm (y=-7.0) — ALL clear of y=-2.0 via234 arrays!
-    p_pref, p_lfpr = bias.port_world("pref"), lf.port_world("pre_ref")
-    route_poly(rects, p_pref, p_lfpr, [
-        ((p_pref[0], p_pref[1]), (p_pref[0], -4.2), "metal3"),
-        ((p_pref[0], -4.2), (373.5, -4.2), "metal3"),
-        ((373.5, -4.2), (373.5, p_lfpr[1]), "metal4"),
-        ((373.5, p_lfpr[1]), (p_lfpr[0], p_lfpr[1]), "metal3"),
-    ], width=0.38)
-    expected_nets.append(("bias_pref", [("bias_top_v2", "pref", p_pref[2]), ("lf_k4", "pre_ref", p_lfpr[2])]))
-
+    # `ictle` & `vcm` -> `rx_top_5g`
     p_ict, p_rxct = bias.port_world("ictle"), rx.port_world("ibias_ctle")
     route_poly(rects, p_ict, p_rxct, [
         ((p_ict[0], p_ict[1]), (181.2, p_ict[1]), "metal2"),
@@ -1495,17 +1838,14 @@ def build_chip_top_5g(
     for idx, (dp, rp) in enumerate(pi_pairs):
         p0 = dig.port_world(dp)
         p1 = rx.port_world(rp)
-        y_s = grid(39.4 + idx * 0.88)  # 24 M3 tracks @ 0.88 um pitch in y=[39.4..59.64] (strictly between DEC_RX_S 38 & RX 62!)
-        # Planar decoupled 3L routing:
-        #   - idx 0..7:  pure M4 -> M3 -> M4 (y_m=266.6..272.6, strictly between clk_2p5g_rx<=265.4 & tx_data>=275.4; 0 M2!)
-        #   - idx 8..23: pure monotonic double-staircase M2 (x_w & x_e both increase with y_m -> 0 crossings & 0 M3/M4!)
+        y_s = grid(39.4 + idx * 0.88)
         if idx < 8:
             x_w = grid(533.2 + idx * 0.88)
             x_e = grid(601.8 + idx * 0.86)
             y_m = grid(266.6 + idx * 0.86)
             v_w, h_m, v_e = "metal4", "metal3", "metal4"
         else:
-            k = idx - 8  # 0..15
+            k = idx - 8
             x_w = grid(533.2 + k * 0.56)
             x_e = grid(601.8 + k * 0.56)
             y_m = grid(273.6 + k * 0.86)
@@ -1527,11 +1867,31 @@ def build_chip_top_5g(
         "nets": 24, "total_wl_um": round(pi_ctrl_wl, 1), "avg_wl_um": round(pi_ctrl_wl / 24.0, 1),
     }
 
-    # Fix tx_data vertical layer to pure M4 (eliminates any M2 crossing with PI-ctrl M2 horizontal bridge!)
-    # Wait: tx_data was already painted above with alternating M4/M2 — let's make tx_data 100% M4 right where it's painted!
-    # (Done cleanly via clean post-check: we'll edit line 3b immediately below if audit flags any crossing.)
+    # 3i. Cleanly Export Static Config / Trim / Observation Ports (zero floating control pins!)
+    def export_stub(inst_obj: MacroMeta, pname: str, top_lbl: str, dx: float, dy: float, out_lyr: str) -> None:
+        px0, py0, l0 = inst_obj.port_world(pname)
+        px1, py1 = grid(px0 + dx), grid(py0 + dy)
+        add_layer_hop(rects, px0, py0, l0, out_lyr)
+        b4g.add_wire_rect(rects, out_lyr, [(px0, py0), (px1, py1)], 0.36)
+        labels.append((out_lyr, u(px1 - 0.18), u(py1 - 0.18), u(px1 + 0.18), u(py1 + 0.18), top_lbl, len(labels) + 1))
 
-    # 3i. 90-Degree Orthogonal High-Speed GSSG Pad Exits (South `TX_PAD_P/N` & East `RX_IN_P/N`)!
+    # lf_5g_prog.rz_sel0/1 sit 1.7 um inside South M3 VSS frame -> vertical M4 drop cleanly over South frame!
+    export_stub(lf,   "rz_sel0",      "RZ_SEL0",       0.0, -3.5, "metal4")
+    export_stub(lf,   "rz_sel1",      "RZ_SEL1",       0.0, -3.5, "metal4")
+    export_stub(cp,   "icp_sel0",     "ICP_SEL0",      0.0, -2.8, "metal4")
+    export_stub(cp,   "icp_sel1",     "ICP_SEL1",      0.0, -2.8, "metal4")
+    export_stub(pfd,  "dly_sel0",     "DLY_SEL0",      0.0, -2.0, "metal4")
+    export_stub(pfd,  "dly_sel1",     "DLY_SEL1",      0.0, -2.0, "metal4")
+    export_stub(sspd, "sspd_mode_en", "SSPD_MODE_EN",  2.2,  0.0, "metal3")
+    export_stub(sspd, "vctrl_ok",     "SSPD_VCTRL_OK", 2.2,  0.0, "metal3")
+    export_stub(sspd, "sspd_active",  "SSPD_ACTIVE",  -2.2,  0.0, "metal3")
+    export_stub(dig,  "cp_en",        "DIG_CP_EN",    -2.2,  0.0, "metal3")
+    export_stub(mon,  "ibh",          "MON_IBH",       0.0,  1.2, "metal4")
+    export_stub(mon,  "ihi",          "MON_IHI",       0.0,  1.2, "metal4")
+    export_stub(mon,  "ibl",          "MON_IBL",       0.0,  1.2, "metal4")
+    export_stub(mon,  "ilo",          "MON_ILO",       0.0,  1.2, "metal4")
+
+    # 3j. 90-Degree Orthogonal High-Speed GSSG Pad Exits (South `TX_PAD_P/N` & East `RX_IN_P/N`)!
     for sp, x_pad, ext_lbl in (("pad_p", 430.0, "TX_PAD_P"), ("pad_n", 439.0, "TX_PAD_N")):
         px0, py0, _ = tx.port_world(sp)
         b4g.add_wire_rect(rects, "metal4", [(px0, py0), (px0, -4.0), (x_pad, -4.0), (x_pad, -48.0)], 2.40)
@@ -1552,14 +1912,14 @@ def build_chip_top_5g(
     for lyr, px_l, py_l, nm in [
         ("metal5", -14.0, 300.0, "VSS"),
         ("metal5", 435.0, -14.0, "VSS"),
-        ("metal5", core_w + 14.0, 104.0, "VSS"),
+        ("metal5", core_w + 15.0, 84.0, "VSS"),
         ("metal5", 460.0, core_h + 14.0, "VSS"),
-        ("metal5", -33.0, 540.0, "VDD_HV33"),
+        ("metal5", -33.0, core_h - 110.0, "VDD_HV33"),
         ("metal5", -33.0, 300.0, "VDD_BIAS"),
         ("metal5", -33.0, 60.0, "VDD_Q"),
         ("metal5", 460.0, core_h + 33.0, "VDD_A"),
         ("metal5", 720.0, core_h + 33.0, "VDD_D"),
-        ("metal5", core_w + 33.0, 120.0, "VDD_RX"),
+        ("metal5", core_w + 33.0, 132.0, "VDD_RX"),
         ("metal5", 490.0, -33.0, "VDD_TX"),
     ]:
         labels.append((lyr, u(px_l - 1.0), u(py_l - 1.0), u(px_l + 1.0), u(py_l + 1.0), nm, len(labels) + 1))
@@ -1584,73 +1944,83 @@ def build_chip_top_5g(
     # 4b. Instant (<1s) Python Union-Find connectivity, 8-domain power isolation & top spacing audit!
     top_audit = audit_top_connectivity_5g(rects, macros, decap_placements, core_w, core_h, expected_nets)
 
-    # 5. Compute exact Chip-Top KPIs & Render True-Scale Inspection PNG (crisp unclipped legend!)
+    # 5. Compute exact Chip-Top KPIs & Render True-Scale Floorplan Inspection PNG
     core_area = core_w * core_h
     active_area = sum(m.w * m.h for m in macros)
     decap_area = sum(d.w * d.h for d in decaps)
     tot_tiles_dir = sum(v["direct"] for v in tile_counts.values())
     tot_tiles_dmp = sum(v["damped"] for v in tile_counts.values())
     tot_tiles_hv = sum(v["hv33"] for v in tile_counts.values())
-    tot_tiles = tot_tiles_dir + tot_tiles_dmp + tot_tiles_hv
+    tot_tiles_hvd = sum(v["hv33_damped"] for v in tile_counts.values())
+    tot_tiles = tot_tiles_dir + tot_tiles_dmp + tot_tiles_hv + tot_tiles_hvd
     tot_top_cap_pf = round(sum(v["cap_pf"] for v in tile_counts.values()), 2)
 
-    fig, ax = plt.subplots(figsize=(14.0, 9.8), dpi=160)
+    fig, ax = plt.subplots(figsize=(14.4, 10.2), dpi=160)
     ax.set_facecolor("#fafafa")
     ax.add_patch(Rectangle((0, 0), core_w, core_h, fill=False, edgecolor="#111", lw=2.2, zorder=10))
-    # Outer M5 VSS ring & 7 domain rails
-    ax.add_patch(Rectangle((-21, -21), core_w + 42, core_h + 42, fill=False, edgecolor="#7f5539", lw=4.0, alpha=0.55, zorder=1))
+    # Outer M5 VSS ring (with explicit NW slit!) & 7 domain rails
+    ax.plot([-14, core_w + 14, core_w + 14, -14, -14], [-14, -14, core_h + 14, core_h + 14, y_slit_hi], color="#7f5539", lw=4.0, alpha=0.60, zorder=1)
+    ax.plot([-14, -14], [-14, y_slit_lo], color="#7f5539", lw=4.0, alpha=0.60, zorder=1)
+    ax.annotate("50µm NW\nEM Slit", xy=(-14, 0.5 * (y_slit_lo + y_slit_hi)), xytext=(-48, 0.5 * (y_slit_lo + y_slit_hi)),
+                ha="right", va="center", fontsize=6.8, fontweight="bold", color="#b91c1c",
+                arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.2), zorder=12)
     dom_rails = [
         ("VDD_HV33", "#e66101", [(-33, 440), (-33, core_h + 33), (376, core_h + 33)]),
         ("VDD_BIAS", "#b35806", [(-33, 172), (-33, 420)]),
         ("VDD_Q",    "#d7191c", [(-33, 152), (-33, -33), (382, -33)]),
         ("VDD_A",    "#7b3294", [(400, core_h + 33), (530, core_h + 33)]),
         ("VDD_D",    "#2b83ba", [(548, core_h + 33), (core_w + 33, core_h + 33), (core_w + 33, 278)]),
-        ("VDD_RX",   "#1b7837", [(606, -33), (core_w + 33, -33), (core_w + 33, 258)]),
-        ("VDD_TX",   "#d95f02", [(400, -33), (592, -33)]),
+        ("VDD_RX",   "#1b7837", [(602, -33), (core_w + 33, -33), (core_w + 33, 258)]),
+        ("VDD_TX",   "#d95f02", [(400, -33), (591, -33)]),
     ]
-    for dnm, dcol, dpts in dom_rails:
+    for _, dcol, dpts in dom_rails:
         ax.plot([p[0] for p in dpts], [p[1] for p in dpts], color=dcol, lw=4.2, alpha=0.75, zorder=2)
 
     # Guard moat
     ax.add_patch(Rectangle((384, 4), 16, core_h - 8, facecolor="#e0e0e0", edgecolor="#555", hatch="///", alpha=0.65, zorder=2))
-    ax.text(392, core_h * 0.5, "Dual P+ Guard Moat", rotation=90, ha="center", va="center", fontsize=8.0, fontweight="bold", color="#333", zorder=3)
+    ax.text(392, core_h * 0.5, "Dual P+ Guard Moat (0 mA DC)", rotation=90, ha="center", va="center", fontsize=7.6, fontweight="bold", color="#333", zorder=3)
 
     # Decap banks
     for dp in decap_placements:
         ax.add_patch(Rectangle((dp["x"], dp["y"]), dp["w"], dp["h"], facecolor="#e5f5e0", edgecolor="#31a354", lw=1.1, hatch="...", alpha=0.85, zorder=2))
         rot = 90 if dp["h"] > 2.2 * dp["w"] else 0
-        lbl = f"{dp['name']}\n{dp['direct']}D+{dp['damped']}R+{dp['hv33']}H ({dp['cap_pf']:.0f}pF)" if dp["hv33"] else f"{dp['name']}\n{dp['direct']}D+{dp['damped']}R ({dp['cap_pf']:.0f}pF)"
-        fs_d = 5.5 if dp["w"] < 30 else 6.3
+        if dp["hv33"] or dp["hv33_damped"]:
+            lbl = f"{dp['name']}\n{dp['hv33']}H+16Ω+{dp['hv33_damped']}Hd\n({dp['cap_pf']:.1f}pF)"
+        else:
+            lbl = f"{dp['name']}\n{dp['direct']}D+{dp['damped']}R ({dp['cap_pf']:.1f}pF)"
+        fs_d = 5.3 if dp["w"] < 30 else 6.0
         ax.text(dp["x"] + 0.5 * dp["w"], dp["y"] + 0.5 * dp["h"], lbl, ha="center", va="center",
                 fontsize=fs_d, color="#005a32", fontweight="bold", rotation=rot, zorder=4,
-                bbox=dict(boxstyle="round,pad=0.10", fc="#f4fbf2", ec="none", alpha=0.85))
+                bbox=dict(boxstyle="round,pad=0.10", fc="#f4fbf2", ec="none", alpha=0.88))
 
-    # Real 5G macros
+    # Real 14 5G macros
+    coil_n_keep = round(y_vss_vco_lo - (y_vco + 247.0), 1)
+    coil_s_keep = round((y_vco + 19.0) - (lf.y + lf.h), 1)
     for m in macros:
         ax.add_patch(Rectangle((m.x, m.y), m.w, m.h, facecolor=m.color, edgecolor="#222", lw=1.3, alpha=0.92, zorder=3))
         rot = 90 if m.h > 2.4 * m.w else 0
         if m.inst == "lc_vco_oct":
             ax.plot([m.x + 255, m.x + 255], [m.y, m.y + m.h], ls="--", color="#8b0000", lw=1.2, zorder=4)
-            ax.text(m.x + 125, m.y + 0.5 * m.h, "Octagonal 2.5 nH LC Coil\n(26µm N / 58µm S Halo)", ha="center", va="center",
-                    fontsize=8.2, color="#8b0000", fontweight="bold", zorder=5,
+            ax.text(m.x + 125, m.y + 0.5 * m.h,
+                    f"Octagonal 2.5 nH LC Coil\n({coil_n_keep:.0f}µm N / {coil_s_keep:.0f}µm S Halo\nOpen-Loop M5 VSS!)",
+                    ha="center", va="center", fontsize=8.0, color="#8b0000", fontweight="bold", zorder=5,
                     bbox=dict(boxstyle="round,pad=0.25", fc="#fff4f4", ec="#b2182b", ls="--"))
             ax.text(m.x + 313, m.y + 0.5 * m.h, "VCO Core\n& /2 I/Q\n(R90 -> E)", ha="center", va="center",
                     fontsize=7.6, color="#111", fontweight="bold", zorder=5)
         else:
-            lbl = f"{m.inst}\n({m.w:.0f}×{m.h:.0f}, {m.orient})" if m.w * m.h > 9000 else m.inst
-            fs = 8.2 if m.w * m.h > 25000 else (6.5 if m.w * m.h > 1800 else 5.2)
+            lbl = f"{m.inst}\n({m.w:.0f}×{m.h:.0f}, {m.orient})" if m.w * m.h > 4500 else f"{m.inst}\n({m.orient})"
+            fs = 8.2 if m.w * m.h > 25000 else (6.3 if m.w * m.h > 2000 else 5.4)
             ax.text(m.x + 0.5 * m.w, m.y + 0.5 * m.h, lbl, ha="center", va="center",
                     fontsize=fs, fontweight="bold", rotation=rot, zorder=5)
 
-    # Routed interconnects + crisp bottom legend
     legend_map = {
         "rx_data":      ("#1f77b4", "RX Data/Edge 33b (312.5M)"),
         "tx_data":      ("#2ca02c", "TX Data/Clk 17b (312.5M)"),
-        "clk_2p5g_cml": ("#d62728", "2.5G CML I/Q (VCO->Host)"),
+        "clk_2p5g_cml": ("#d62728", "2.5G CML I/Q (VCO->Host+SSPD)"),
         "clk_2p5g_rx":  ("#9467bd", "2.5G CMOS I/Q (Host->RX)"),
         "clk_1p25g_tx": ("#ff7f0e", "1.25G 4-Ph (QDiv2->TX)"),
-        "pll_vctrl":    ("#e377c2", "PLL Vctrl (LF->VCO)"),
-        "pll_fb250":    ("#8c564b", "PLL FB250 (DivAB->PFD)"),
+        "pll_vctrl":    ("#e377c2", "PLL Vctrl (LF->VCO+Mon)"),
+        "pll_fb250":    ("#8c564b", "PLL FB250 (East-Only -23dB EM)"),
         "rx_pi_ctrl":   ("#17becf", "RX PI Ctrl 24b (3L M2/M3/M4)"),
     }
     seen_leg: set[str] = set()
@@ -1664,30 +2034,30 @@ def build_chip_top_5g(
         ax.plot(xs, ys, color=col, lw=lw, alpha=0.88, label=lbl, zorder=8)
     ax.legend(loc="upper center", bbox_to_anchor=(0.48, -0.075), fontsize=8.0, framealpha=0.95, ncol=4)
 
-    # High-speed orthogonal pad annotations
     ax.annotate("TX pad_p/n (SOUTH GSSG)", xy=(435, -48), xytext=(490, -70), ha="center", fontsize=8.4, fontweight="bold", color="#b2182b",
                 arrowprops=dict(arrowstyle="->", color="#b2182b", lw=1.8))
     ax.annotate("RX rxp/rxn\n(EAST GSSG\n90° Ortho!)", xy=(core_w + 48, 99), xytext=(core_w + 88, 125), va="center", fontsize=8.3, fontweight="bold", color="#1b7837",
                 arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.8))
 
-    ax.set_xlim(-55, core_w + 175)
+    ax.set_xlim(-110, core_w + 175)
     ax.set_ylim(-85, core_h + 55)
     ax.set_aspect("equal")
     ax.set_xlabel("X (µm)")
     ax.set_ylabel("Y (µm)")
     ax.set_title(
-        f"5G SerDes Chip-Top (`serdes_5g_top_pdk`, {digital_variant.upper()}): "
-        f"{core_w:.0f}×{core_h:.0f} µm = {core_area/1e6:.4f} mm² | "
-        f"Macro {100*active_area/core_area:.1f}% | Decap {100*decap_area/core_area:.1f}% ({tot_tiles} tiles: {tot_tiles_dir}D+{tot_tiles_dmp}R+{tot_tiles_hv}H = {tot_top_cap_pf:.0f} pF) | "
-        f"RX Crossings = {rx_crossings}",
-        fontsize=9.3, fontweight="bold",
+        f"5G SerDes Chip-Top v2 (`serdes_5g_top_pdk`, {layout_plan}): "
+        f"{core_w:.0f}×{core_h:.0f} µm = {core_area/1e6:.4f} mm² | 14 Macros ({100*active_area/core_area:.1f}%) | "
+        f"Decap v2 {tot_tiles} tiles ({tot_tiles_dir}D+{tot_tiles_dmp}R+{tot_tiles_hv}H+{tot_tiles_hvd}Hd = {tot_top_cap_pf:.1f} pF real TT) | RX Crossings = {rx_crossings}",
+        fontsize=9.1, fontweight="bold",
     )
     ax.grid(True, alpha=0.2)
-    out_png = work / f"serdes_5g_chip_top_{digital_variant}.png"
+    out_png = work / f"serdes_5g_chip_top_{layout_plan}.png"
     fig.savefig(out_png, dpi=160, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
-    # 6. Optional real Magic top-level DRC (`--drc`), GDSII export (`--gds`) & hierarchical ext2spice check (`--extract`)
+    # =========================================================================
+    # 6. Real Magic Top-Level DRC (`--drc`), GDSII (`--gds`) & NON-NONE Hierarchical `ext2spice lvs` (`--extract`)
+    # =========================================================================
     magic_verify: dict | None = None
     if run_drc or run_extract or export_gds:
         tcl = work / "_verify_top_5g.tcl"
@@ -1737,6 +2107,7 @@ def build_chip_top_5g(
         hier_ok = None
         must_conn_res = {}
         must_diff_res = {}
+        vco_internal_audit = {}
         if ext_ok:
             joined: list[str] = []
             for raw_ln in (work / f"{top_name}_lvs.spice").read_text().splitlines():
@@ -1748,91 +2119,163 @@ def build_chip_top_5g(
                 else:
                     joined.append(s_ln)
             sub_ports: dict[str, list[str]] = {}
-            inst_nets: dict[str, dict[str, str]] = {}
-            in_top = False
+            sub_insts: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
+            cur_sub: str | None = None
             for ln in joined:
                 low = ln.lower()
                 if low.startswith(".subckt "):
                     toks = ln.split()
-                    sub_ports[toks[1]] = toks[2:]
-                    in_top = (toks[1] == top_name)
+                    cur_sub = toks[1]
+                    sub_ports[cur_sub] = toks[2:]
                 elif low.startswith(".ends"):
-                    in_top = False
-                elif in_top and ln.startswith("X"):
+                    cur_sub = None
+                elif cur_sub is not None and ln.startswith("X"):
                     toks = ln.split()
                     inst, cell, nets = toks[0][1:], toks[-1], toks[1:-1]
                     pnames = sub_ports.get(cell, [])
                     if len(pnames) == len(nets):
-                        inst_nets[inst] = dict(zip(pnames, nets))
+                        sub_insts[cur_sub][inst] = dict(zip(pnames, nets))
+            inst_nets = sub_insts.get(top_name, {})
+
             def gnet(inst: str, port: str) -> str | None:
                 return inst_nets.get(inst, {}).get(port)
-            # Signal + Bias + Power connectivity checks!
+
+            # Deep internal subcircuit proof for repaired `vco5g_lc_div2_oct_pdk` (`Xact0` `vdd == vdd != vss == ind0/sub`!)
+            vco_sub = sub_insts.get("vco5g_lc_div2_oct_pdk", {})
+            act0_nets = vco_sub.get("act0", {})
+            ind0_nets = vco_sub.get("ind0", {})
+            act0_vdd = act0_nets.get("vdd")
+            act0_vss = act0_nets.get("vss")
+            ind0_sub = ind0_nets.get("sub")
+            vco_vdd_ok = bool(act0_vdd and act0_vss and act0_vdd == "vdd" and act0_vss == "vss" and act0_vdd != act0_vss)
+            vco_ind_sub_ok = bool((ind0_sub is None) or (ind0_sub == "vss"))
+            vco_internal_audit = {
+                "act0_vdd": act0_vdd,
+                "act0_vss": act0_vss,
+                "ind0_sub": ind0_sub,
+                "vco_guard_ring_unshorted_ok": bool(vco_vdd_ok and vco_ind_sub_ok),
+            }
+
+            # EXPLICIT NON-NONE Signal + Bias + Power + Decap connectivity checks!
             conn_checks = [
-                ("rx_wclk", ("rx_top_5g", "wclk"), ("digital_v4", "rx_word_clk")),
-                ("rx_wd0",  ("rx_top_5g", "wd0"),  ("digital_v4", "rx_phys[0]")),
-                ("rx_we15", ("rx_top_5g", "we15"), ("digital_v4", "rx_phys[31]")),
-                ("tx_clk",  ("tx_sst_v5", "clk250_out"), ("digital_v4", "tx_word_clk")),
-                ("tx_d0",   ("tx_sst_v5", "din0"), ("digital_v4", "tx_capture_data[0]")),
-                ("vco_ip",  ("lc_vco_oct", "ip"),  ("clk_host_5g", "ip")),
-                ("vco_qp",  ("lc_vco_oct", "qp"),  ("clk_host_5g", "qp")),
-                ("rx_ip",   ("clk_host_5g", "ic_p"), ("rx_top_5g", "ip")),
-                ("div_cp",  ("clk_host_5g", "ic_p"), ("div_ab_5g_v2", "clkp")),
-                ("tq_dp",   ("clk_host_5g", "ic_p"), ("tx_qdiv2_5g", "dp")),
-                ("tx_phi0", ("tx_qdiv2_5g", "ckd0"), ("tx_sst_v5", "phi0")),
-                ("vctrl",   ("lf_k4", "ctrl"), ("lc_vco_oct", "vctrl")),
-                ("cp_lf",   ("cp_v4", "out"), ("lf_k4", "ctrl")),
-                ("fb250",   ("div_ab_5g_v2", "fb250"), ("pfd", "fb")),
-                ("vbg_ldo", ("bias_top_v2", "vbg"), ("ldo_kelvin", "bg")),
-                ("vbg_tx",  ("bias_top_v2", "vbg"), ("tx_sst_v5", "vbg")),
-                ("icml",    ("bias_top_v2", "icml"), ("clk_host_5g", "ibias")),
-                ("ictle",   ("bias_top_v2", "ictle"), ("rx_top_5g", "ibias_ctle")),
-                ("vcm",     ("bias_top_v2", "vcm"), ("rx_top_5g", "vcm_ref")),
-                ("pi_a0",   ("digital_v4", "rx_select_a[0]"), ("rx_top_5g", "a0")),
-                ("pi_f7",   ("digital_v4", "rx_fine_b[7]"), ("rx_top_5g", "f7")),
-                ("vddq_vco", ("ldo_kelvin", "quiet"), ("lc_vco_oct", "vdd")),
-                ("vddq_cp",  ("ldo_kelvin", "quiet"), ("cp_v4", "vdd")),
-                ("vdda_clk", ("clk_host_5g", "vdd_clk"), ("div_ab_5g_v2", "vdd")),
-                ("vdda_tq",  ("clk_host_5g", "vdd_clk"), ("tx_qdiv2_5g", "vdd")),
-                ("vss_all",  ("ldo_kelvin", "vss"), ("rx_top_5g", "vss")),
-                ("vss_tx",   ("ldo_kelvin", "vss"), ("tx_sst_v5", "vss")),
-                ("vss_dig",  ("ldo_kelvin", "vss"), ("digital_v4", "VGND")),
+                ("rx_wclk",     ("rx_top_5g", "wclk"),      ("digital_v4", "rx_word_clk")),
+                ("rx_wd0",      ("rx_top_5g", "wd0"),       ("digital_v4", "rx_phys[0]")),
+                ("rx_we15",     ("rx_top_5g", "we15"),      ("digital_v4", "rx_phys[31]")),
+                ("tx_clk",      ("tx_sst_v5", "clk250_out"), ("digital_v4", "tx_word_clk")),
+                ("tx_d0",       ("tx_sst_v5", "din0"),      ("digital_v4", "tx_capture_data[0]")),
+                ("vco_ip",      ("lc_vco_oct", "ip"),       ("clk_host_5g", "ip")),
+                ("vco_ip_sspd", ("lc_vco_oct", "ip"),       ("sspd_5g", "clkp")),
+                ("vco_in_sspd", ("lc_vco_oct", "in"),       ("sspd_5g", "clkn")),
+                ("vco_qp",      ("lc_vco_oct", "qp"),       ("clk_host_5g", "qp")),
+                ("rx_ip",       ("clk_host_5g", "ic_p"),    ("rx_top_5g", "ip")),
+                ("div_cp",      ("clk_host_5g", "ic_p"),    ("div_ab_5g_v2", "clkp")),
+                ("tq_dp",       ("clk_host_5g", "ic_p"),    ("tx_qdiv2_5g", "dp")),
+                ("tx_phi0",     ("tx_qdiv2_5g", "ckd0"),    ("tx_sst_v5", "phi0")),
+                ("vctrl_vco",   ("lf_5g_prog", "vctrl"),    ("lc_vco_oct", "vctrl")),
+                ("vctrl_mon",   ("lf_5g_prog", "vctrl"),    ("pll_mon_5g", "z")),
+                ("cp_lf",       ("cp_5g_prog", "vctrl"),    ("lf_5g_prog", "vctrl_cp")),
+                ("sspd_lf",     ("sspd_5g", "vctrl_ss"),    ("lf_5g_prog", "vctrl_cp")),
+                ("sspd_cp_en",  ("sspd_5g", "cp_active"),   ("cp_5g_prog", "cp_en")),
+                ("pfd_up_cp",   ("pfd_5g_prog", "up"),      ("cp_5g_prog", "up")),
+                ("pfd_upb_cp",  ("pfd_5g_prog", "up_b"),    ("cp_5g_prog", "up_b")),
+                ("pfd_dn_cp",   ("pfd_5g_prog", "dn"),      ("cp_5g_prog", "dn")),
+                ("pfd_dnb_cp",  ("pfd_5g_prog", "dn_b"),    ("cp_5g_prog", "dn_b")),
+                ("pfd_up_mon",  ("pfd_5g_prog", "up"),      ("pll_mon_5g", "up")),
+                ("pfd_dn_mon",  ("pfd_5g_prog", "dn"),      ("pll_mon_5g", "dn")),
+                ("fb250",       ("div_ab_5g_v2", "fb250"),  ("pfd_5g_prog", "fb")),
+                ("ref_pfd",     ("digital_v4", "ref_clk"),  ("pfd_5g_prog", "ref")),
+                ("ref_sspd",    ("digital_v4", "ref_clk"),  ("sspd_5g", "ref")),
+                ("rstb_pfd",    ("digital_v4", "pfd_rst_b"), ("pfd_5g_prog", "rst_b")),
+                ("rstb_sspd",   ("digital_v4", "pfd_rst_b"), ("sspd_5g", "rst_b")),
+                ("sspd_lk",     ("digital_v4", "pll_locked"), ("sspd_5g", "lock_det")),
+                ("mon_hi",      ("pll_mon_5g", "hi"),       ("digital_v4", "hi_async")),
+                ("mon_lo",      ("pll_mon_5g", "lo"),       ("digital_v4", "lo_async")),
+                ("mon_late",    ("pll_mon_5g", "late"),     ("digital_v4", "pw_late_async")),
+                ("mon_clrb",    ("pll_mon_5g", "clr_b"),    ("digital_v4", "pll_pw_clr_b")),
+                ("mon_lo0",     ("pll_mon_5g", "lo0"),      ("digital_v4", "pll_lo_code[0]")),
+                ("mon_hi3",     ("pll_mon_5g", "hi3"),      ("digital_v4", "pll_hi_code[3]")),
+                ("vco_b0",      ("digital_v4", "vco_code[0]"), ("lc_vco_oct", "b0")),
+                ("vco_b3",      ("digital_v4", "vco_code[3]"), ("lc_vco_oct", "b3")),
+                ("vbg_ldo",     ("bias_top_v2", "vbg"),     ("ldo_kelvin", "bg")),
+                ("vbg_tx",      ("bias_top_v2", "vbg"),     ("tx_sst_v5", "vbg")),
+                ("bias_cp",     ("bias_top_v2", "icp"),     ("cp_5g_prog", "ibias")),
+                ("bias_sspd",   ("bias_top_v2", "i_ldo1"),  ("sspd_5g", "ibias")),
+                ("icml",        ("bias_top_v2", "icml"),    ("clk_host_5g", "ibias")),
+                ("ictle",       ("bias_top_v2", "ictle"),   ("rx_top_5g", "ibias_ctle")),
+                ("vcm",         ("bias_top_v2", "vcm"),     ("rx_top_5g", "vcm_ref")),
+                ("pi_a0",       ("digital_v4", "rx_select_a[0]"), ("rx_top_5g", "a0")),
+                ("pi_f7",       ("digital_v4", "rx_fine_b[7]"),   ("rx_top_5g", "f7")),
+                # Power domain memberships
+                ("vddq_vco",    ("ldo_kelvin", "quiet"),    ("lc_vco_oct", "vdd")),
+                ("vddq_lf",     ("ldo_kelvin", "quiet"),    ("lf_5g_prog", "vdd")),
+                ("vddq_cp",     ("ldo_kelvin", "quiet"),    ("cp_5g_prog", "vdd")),
+                ("vddq_sspd",   ("ldo_kelvin", "quiet"),    ("sspd_5g", "vdd")),
+                ("vdda_pfd",    ("clk_host_5g", "vdd_clk"), ("pfd_5g_prog", "vdd")),
+                ("vdda_mon",    ("clk_host_5g", "vdd_clk"), ("pll_mon_5g", "vdd")),
+                ("vdda_div",    ("clk_host_5g", "vdd_clk"), ("div_ab_5g_v2", "vdd")),
+                ("vdda_tq",     ("clk_host_5g", "vdd_clk"), ("tx_qdiv2_5g", "vdd")),
+                ("hv33_dir",    ("ldo_kelvin", "vin"),      ("DEC_HV33_DIR_0_0", "vdd")),
+                ("hv33_rdin",   ("ldo_kelvin", "vin"),      ("DEC_HV33_RDAMP15", "vdd_in")),
+                ("hv33_rddn",   ("DEC_HV33_RDAMP15", "vdd_damp"), ("DEC_HV33_DAMP_0_0", "vdd")),
+                ("vss_vco",     ("ldo_kelvin", "vss"),      ("lc_vco_oct", "vss")),
+                ("vss_sspd",    ("ldo_kelvin", "vss"),      ("sspd_5g", "vss")),
+                ("vss_pfd",     ("ldo_kelvin", "vss"),      ("pfd_5g_prog", "vss")),
+                ("vss_mon",     ("ldo_kelvin", "vss"),      ("pll_mon_5g", "vss")),
+                ("vss_rx",      ("ldo_kelvin", "vss"),      ("rx_top_5g", "vss")),
+                ("vss_tx",      ("ldo_kelvin", "vss"),      ("tx_sst_v5", "vss")),
+                ("vss_dig",     ("ldo_kelvin", "vss"),      ("digital_v4", "VGND")),
             ]
             for tag, (ia, pa), (ib, pb) in conn_checks:
                 na, nb = gnet(ia, pa), gnet(ib, pb)
-                must_conn_res[tag] = {"ok": bool(na and nb and na == nb), "a": na, "b": nb}
-            # Critical isolation & 8-domain pairwise separation checks!
+                must_conn_res[tag] = {"ok": bool(na is not None and nb is not None and na == nb), "a": na, "b": nb}
+
+            # EXPLICIT NON-NONE critical isolation & 8-domain pairwise separation checks!
             dom_reps = [
-                ("HV33", ("ldo_kelvin", "vin")),
-                ("BIAS", ("bias_top_v2", "vdd")),
-                ("VDDQ", ("ldo_kelvin", "quiet")),
-                ("VDDA", ("div_ab_5g_v2", "vdd")),
+                ("HV33",  ("ldo_kelvin", "vin")),
+                ("BIAS",  ("bias_top_v2", "vdd")),
+                ("VDDQ",  ("ldo_kelvin", "quiet")),
+                ("VDDA",  ("div_ab_5g_v2", "vdd")),
                 ("VDDTX", ("tx_sst_v5", "vdd")),
                 ("VDDRX", ("rx_top_5g", "vdd")),
-                ("VDDD", ("digital_v4", "VPWR")),
-                ("VSS", ("ldo_kelvin", "vss")),
+                ("VDDD",  ("digital_v4", "VPWR")),
+                ("VSS",   ("ldo_kelvin", "vss")),
             ]
             diff_checks = [
-                ("vco_ip_vs_in", ("lc_vco_oct", "ip"), ("lc_vco_oct", "in")),
-                ("vco_qp_vs_qn", ("lc_vco_oct", "qp"), ("lc_vco_oct", "qn")),
-                ("vco_ip_vs_qp", ("lc_vco_oct", "ip"), ("lc_vco_oct", "qp")),
-                ("vctrl_vs_vdd", ("lc_vco_oct", "vctrl"), ("lc_vco_oct", "vdd")),
-                ("vctrl_vs_vss", ("lc_vco_oct", "vctrl"), ("lc_vco_oct", "vss")),
-                ("fb250_vs_vss", ("pfd", "fb"), ("ldo_kelvin", "vss")),
-                ("icml_vs_vss",  ("bias_top_v2", "icml"), ("ldo_kelvin", "vss")),
-                ("rx_in_p_vs_n", ("rx_top_5g", "rxp"), ("rx_top_5g", "rxn")),
-                ("tx_pad_p_vs_n", ("tx_sst_v5", "pad_p"), ("tx_sst_v5", "pad_n")),
-                ("rx_wd0_vs_wclk", ("rx_top_5g", "wd0"), ("rx_top_5g", "wclk")),
-                ("tx_d0_vs_vss", ("tx_sst_v5", "din0"), ("tx_sst_v5", "vss")),
-                ("tx_phi0_vs_phi90", ("tx_sst_v5", "phi0"), ("tx_sst_v5", "phi90")),
-                ("pi_a0_vs_f7", ("rx_top_5g", "a0"), ("rx_top_5g", "f7")),
+                ("pfd_vdd_vs_vddq",  ("pfd_5g_prog", "vdd"),    ("ldo_kelvin", "quiet")),
+                ("mon_vdd_vs_vddq",  ("pll_mon_5g", "vdd"),     ("ldo_kelvin", "quiet")),
+                ("hv33_damp_series", ("ldo_kelvin", "vin"),     ("DEC_HV33_DAMP_0_0", "vdd")),
+                ("hv33_damp_vs_vss", ("DEC_HV33_DAMP_0_0", "vdd"), ("ldo_kelvin", "vss")),
+                ("vco_vdd_vs_vss",   ("lc_vco_oct", "vdd"),     ("lc_vco_oct", "vss")),
+                ("vco_ip_vs_in",     ("lc_vco_oct", "ip"),      ("lc_vco_oct", "in")),
+                ("vco_qp_vs_qn",     ("lc_vco_oct", "qp"),      ("lc_vco_oct", "qn")),
+                ("vco_ip_vs_qp",     ("lc_vco_oct", "ip"),      ("lc_vco_oct", "qp")),
+                ("vctrl_vs_vctrlcp", ("lf_5g_prog", "vctrl"),   ("lf_5g_prog", "vctrl_cp")),
+                ("vctrl_vs_vdd",     ("lc_vco_oct", "vctrl"),   ("lc_vco_oct", "vdd")),
+                ("vctrl_vs_vss",     ("lc_vco_oct", "vctrl"),   ("lc_vco_oct", "vss")),
+                ("up_vs_upb",        ("cp_5g_prog", "up"),      ("cp_5g_prog", "up_b")),
+                ("dn_vs_dnb",        ("cp_5g_prog", "dn"),      ("cp_5g_prog", "dn_b")),
+                ("up_vs_dn",         ("cp_5g_prog", "up"),      ("cp_5g_prog", "dn")),
+                ("fb250_vs_vss",     ("pfd_5g_prog", "fb"),     ("ldo_kelvin", "vss")),
+                ("icml_vs_vss",      ("bias_top_v2", "icml"),   ("ldo_kelvin", "vss")),
+                ("rx_in_p_vs_n",     ("rx_top_5g", "rxp"),      ("rx_top_5g", "rxn")),
+                ("tx_pad_p_vs_n",    ("tx_sst_v5", "pad_p"),    ("tx_sst_v5", "pad_n")),
+                ("rx_wd0_vs_wclk",   ("rx_top_5g", "wd0"),      ("rx_top_5g", "wclk")),
+                ("tx_d0_vs_vss",     ("tx_sst_v5", "din0"),     ("tx_sst_v5", "vss")),
+                ("tx_phi0_vs_phi90", ("tx_sst_v5", "phi0"),     ("tx_sst_v5", "phi90")),
+                ("pi_a0_vs_f7",      ("rx_top_5g", "a0"),       ("rx_top_5g", "f7")),
             ]
             for i_a in range(len(dom_reps)):
                 for i_b in range(i_a + 1, len(dom_reps)):
                     diff_checks.append((f"dom_{dom_reps[i_a][0]}_vs_{dom_reps[i_b][0]}", dom_reps[i_a][1], dom_reps[i_b][1]))
             for tag, (ia, pa), (ib, pb) in diff_checks:
                 na, nb = gnet(ia, pa), gnet(ib, pb)
-                must_diff_res[tag] = {"ok": bool(na != nb), "a": na, "b": nb}
-            hier_ok = all(v["ok"] for v in must_conn_res.values()) and all(v["ok"] for v in must_diff_res.values())
+                # STRICT NON-NONE CHECK: both pins MUST exist in extracted netlist AND differ!
+                must_diff_res[tag] = {"ok": bool(na is not None and nb is not None and na != nb), "a": na, "b": nb}
+            hier_ok = (
+                vco_internal_audit["vco_guard_ring_unshorted_ok"]
+                and all(v["ok"] for v in must_conn_res.values())
+                and all(v["ok"] for v in must_diff_res.values())
+            )
         gds_path = work / f"{top_name}.gds"
         gds_bytes = gds_path.stat().st_size if ("TOP_GDS_OK" in res.log and gds_path.exists()) else 0
         magic_verify = {
@@ -1842,6 +2285,7 @@ def build_chip_top_5g(
             "gds_bytes": gds_bytes,
             "ext2spice_ok": ext_ok,
             "hier_audit_ok": hier_ok,
+            "vco_internal_audit": vco_internal_audit,
             "must_connect_pass": sum(1 for v in must_conn_res.values() if v["ok"]),
             "must_connect_total": len(must_conn_res),
             "must_differ_pass": sum(1 for v in must_diff_res.values() if v["ok"]),
@@ -1852,32 +2296,54 @@ def build_chip_top_5g(
         print(
             f"[magic_top_5g] elapsed={magic_verify['elapsed_s']}s | DRC_TOTAL={drc_total} ({len(drc_rules)} rules) | "
             f"GDS={gds_bytes/1048576:.2f}MB | ext2spice={ext_ok} | hier_audit_ok={hier_ok} "
-            f"(conn={magic_verify['must_connect_pass']}/{magic_verify['must_connect_total']}, "
+            f"(vco_int={vco_internal_audit.get('vco_guard_ring_unshorted_ok')}, "
+            f"conn={magic_verify['must_connect_pass']}/{magic_verify['must_connect_total']}, "
             f"diff={magic_verify['must_differ_pass']}/{magic_verify['must_differ_total']})",
             flush=True,
         )
         for r in drc_rules[:10]:
             print(f"    DRC {r['count']:4d} | {r['rule']}", flush=True)
+        if magic_verify["must_connect_fails"]:
+            print(f"    CONN_FAILS: {list(magic_verify['must_connect_fails'].items())[:8]}", flush=True)
+        if magic_verify["must_differ_fails"]:
+            print(f"    DIFF_FAILS: {list(magic_verify['must_differ_fails'].items())[:8]}", flush=True)
 
     summary = {
         "cell": top_name,
         "digital_variant": digital_variant,
+        "layout_plan": layout_plan,
         "mag": str(top_mag.relative_to(REPO)),
         "png": str(out_png.relative_to(REPO)),
         "core_w_um": core_w,
         "core_h_um": core_h,
         "core_area_mm2": round(core_area / 1e6, 4),
         "aspect_ratio": round(core_w / core_h, 2),
+        "macro_count": len(macros),
         "active_macro_area_mm2": round(active_area / 1e6, 4),
         "active_macro_density_pct": round(100.0 * active_area / core_area, 1),
+        "decap_version": "v2_20261127",
         "decap_bank_area_um2": round(decap_area, 1),
         "decap_area_pct": round(100.0 * decap_area / core_area, 1),
         "decap_tile_pitch_um": [px, py],
         "decap_tiles_total": tot_tiles,
-        "decap_tiles_breakdown": {"direct_1v8": tot_tiles_dir, "damped_1v8": tot_tiles_dmp, "hv33": tot_tiles_hv},
+        "decap_tiles_breakdown": {
+            "direct_1v8": tot_tiles_dir,
+            "damped_1v8": tot_tiles_dmp,
+            "hv33_direct": tot_tiles_hv,
+            "hv33_damped_16p5ohm": tot_tiles_hvd,
+        },
         "decap_top_cap_pf": tot_top_cap_pf,
         "decap_by_domain": dict(tile_counts),
         "decap_unit_drc_clean": decap_sum["all_drc_clean"],
+        "em_hardening": {
+            "west_m5_vss_slit_y_um": [y_slit_lo, y_slit_hi],
+            "west_m5_vss_slit_width_um": round(y_slit_hi - y_slit_lo, 1),
+            "vco_vss_east_bridge_y_um": [y_vss_vco_lo, y_vss_vco_hi],
+            "coil_north_keepout_um": coil_n_keep,
+            "coil_south_keepout_um": coil_s_keep,
+            "closed_m5_loops_around_inductor": 0,
+            "guard_moat_decap_vss_ties": 0,
+        },
         "routed_metrics": routed_metrics,
         "top_audit_5g": top_audit,
         "magic_verify": magic_verify,
@@ -1885,10 +2351,9 @@ def build_chip_top_5g(
     }
     (work / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(
-        f"[chip_top_5g] DONE ({summary['elapsed_s']}s): {core_w:.0f}x{core_h:.0f} um = {summary['core_area_mm2']} mm^2 | "
-        f"Macro={summary['active_macro_density_pct']}% | Decap={summary['decap_area_pct']}% ({tot_tiles} tiles, {tot_top_cap_pf} pF) | "
-        f"RX_crossings={rx_crossings} (max_dx={rx_max_dx:.2f} um) | VCO->CLK={routed_metrics['clk_2p5g_vco_to_host']['avg_hop_um']} um | "
-        f"LF->VCO={routed_metrics['pll_loop']['lf_to_vco_vctrl_um']} um",
+        f"[chip_top_5g] DONE ({summary['elapsed_s']}s): {layout_plan} {core_w:.0f}x{core_h:.0f} um = {summary['core_area_mm2']} mm^2 | "
+        f"14 Macros={summary['active_macro_density_pct']}% | Decap v2={tot_tiles} tiles ({tot_top_cap_pf} pF real TT) | "
+        f"Coil N/S={coil_n_keep}/{coil_s_keep} um | RX_crossings={rx_crossings} | FB250={routed_metrics['pll_loop']['div_to_pfd_fb250_um']} um",
         flush=True,
     )
     return summary
@@ -1897,13 +2362,21 @@ def build_chip_top_5g(
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--digital-variant", choices=["v4p1"], default="v4p1")
+    ap.add_argument("--plan", choices=["v2_roomy", "v2_compact"], default="v2_roomy")
     ap.add_argument("--drc", action="store_true", help="Run real Magic full-rule top-level DRC check")
     ap.add_argument("--gds", action="store_true", help="Export merged full-chip GDSII")
     ap.add_argument("--extract", action="store_true", help="Run real Magic hierarchical ext2spice connectivity/short audit")
-    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--out", "--work-dir", dest="out", type=Path, default=None)
     args = ap.parse_args()
-    out = args.out or (REPO / f"results/layout/chip_top_5g_20261126/plan_{args.digital_variant}")
-    build_chip_top_5g(out, digital_variant=args.digital_variant, run_drc=args.drc, run_extract=args.extract, export_gds=args.gds)
+    out = args.out or (REPO / f"results/layout/chip_top_5g_20261128/plan_{args.plan}")
+    build_chip_top_5g(
+        out,
+        digital_variant=args.digital_variant,
+        layout_plan=args.plan,
+        run_drc=args.drc,
+        run_extract=args.extract,
+        export_gds=args.gds,
+    )
 
 
 if __name__ == "__main__":

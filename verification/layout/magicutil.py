@@ -55,14 +55,14 @@ class MagicResult:
             raise RuntimeError(f"magic failed ({what}):\n{self.log[-4000:]}")
 
 
-def run_magic(script: Path, cwd: Path) -> MagicResult:
+def run_magic(script: Path, cwd: Path, timeout: int = 3600) -> MagicResult:
     """Run a Tcl script with Magic in batch mode (no Tk, no display)."""
     proc = subprocess.run(
         [MAGIC, "-dnull", "-noconsole", "-rcfile", str(RCFILE), str(script)],
         cwd=cwd,
         capture_output=True,
         text=True,
-        timeout=1800,
+        timeout=timeout,
     )
     log = proc.stdout + proc.stderr
     # magic's squashfs wrapper prints a version_check warning to a pipe that may

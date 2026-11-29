@@ -1,0 +1,25 @@
+* Complete 5.0 Gb/s Full-Swing Variable-Swing 16:1 SST Transmitter Macro (v6_5g)
+* Integrates verbatim signed-off `serdes_tx_sst_serializer16_5g` + new `serdes_tx_sst_driver_5g_v6` (T3+ Champion).
+* 41-port interface = exact 38 ports of `serdes_tx_sst_top_5g` + `sw0 sw1 tx_ei`!
+* Requires: sky130_primitives.spice, tx_sst_driver_5g.spice, tx_sst_serializer16_5g.spice, tx_sst_driver_5g_v6.spice
+
+.subckt serdes_tx_sst_top_5g_v6
++ din0 din1 din2 din3 din4 din5 din6 din7 din8 din9 din10 din11 din12 din13 din14 din15
++ phi0 phi90 phi180 phi270 rst_n
++ m0 m1 m2 m3 m4 f0 f1 f2 ffe_en
++ sw0 sw1 tx_ei
++ vbg pad_p pad_n vdrv clk500_out clk250_out vdd vss
++ params: wpu_p=16.0 wpu_n=5.0 wpd=4.0 lres=5.20
+Xser16
++ din0 din1 din2 din3 din4 din5 din6 din7 din8 din9 din10 din11 din12 din13 din14 din15
++ phi0 phi90 phi180 phi270 rst_n
++ d0 d1 d2 d3 db0 db1 db2 db3 clk500_out clk250_out vdd vss
++ serdes_tx_sst_serializer16_5g
+Xdrv
++ d0 d1 d2 d3 db0 db1 db2 db3
++ phi0 phi90 phi180 phi270
++ m0 m1 m2 m3 m4 f0 f1 f2 ffe_en
++ sw0 sw1 tx_ei
++ vbg pad_p pad_n vdrv vdd vss
++ serdes_tx_sst_driver_5g_v6 wpu_p={wpu_p} wpu_n={wpu_n} wpd={wpd} lres={lres}
+.ends serdes_tx_sst_top_5g_v6

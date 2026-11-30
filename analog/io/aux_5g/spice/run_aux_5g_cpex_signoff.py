@@ -26,9 +26,11 @@ from typing import Any
 
 import numpy as np
 
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config
+
 REPO = Path(__file__).resolve().parents[4]
-NGSPICE = "/opt/ngspice47/bin/ngspice"
-PDK_LIB = "/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice"
+NGSPICE = load_layout_tools().ngspice
+PDK_LIB = str(load_pdk_config().model_library)
 VARIANT_DIR = REPO / "analog/io/aux_5g/layout/variants/aux_5g_pdk"
 OUT_DIR = REPO / "results/analog/io/aux_5g_20261129"
 CPEX_DIR = OUT_DIR / "cpex_signoff"

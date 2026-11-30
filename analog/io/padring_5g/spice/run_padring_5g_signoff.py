@@ -41,8 +41,10 @@ HS_CLAMP_SP = REPO / "analog/io/hs_5g/spice/hs_esd_clamp_1v8.spice"
 OUT_DIR = REPO / "results/analog/io/padring_5g_20261129/cpex_signoff"
 PNG_DIR = REPO / "results/analog/io/padring_5g_20261129/png"
 
-NGSPICE = "/opt/ngspice47/bin/ngspice"
-PDK = Path("/home/host/.volare/sky130A")
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config
+
+NGSPICE = load_layout_tools().ngspice
+PDK = load_pdk_config().path
 PDK_LIB = PDK / "libs.tech/ngspice/sky130.lib.spice"
 DIODE_NO_RS_N = PDK / "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__diode_pw2nd_11v0_no_rs.model.spice"
 DIODE_NO_RS_P = PDK / "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__diode_pd2nw_11v0_no_rs.model.spice"

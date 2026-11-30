@@ -12,9 +12,11 @@ from pathlib import Path
 
 import numpy as np
 
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config
+
 REPO = Path(__file__).resolve().parents[4]
-NGSPICE = "/opt/ngspice47/bin/ngspice"
-PDK_LIB = Path("/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice")
+NGSPICE = load_layout_tools().ngspice
+PDK_LIB = load_pdk_config().model_library
 DUT_SPICE = Path(__file__).resolve().parent / "refclk_rx_250m_pdk.spice"
 OUT_DIR = REPO / "results/analog/io/aux_5g_20261129/sch_refclk"
 

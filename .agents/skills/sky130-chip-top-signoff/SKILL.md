@@ -44,7 +44,17 @@ Full-chip Magic `drc(full)` + GDSII + hierarchical extraction takes 6–15 minut
 - Model actual `.mag` polygons and `via4` cut arrays at Hot `100 °C` resistance and `110 °C` SKY130A DC EM limits (`analyze_chip_5g_testchip_ir_em.py` / `analyze_chip_5g_v3_ir_em.py`).
 - Place Dirichlet voltage sources at real bondpad locations (and on-chip LDO output for `VDD_Q`), verify KCL current conservation, and require **8/8 domains IR PASS** and **8/8 domains EM PASS** (`metal < 100%`, `via < 100%`) on the **exact** `DRC = 0` `.mag` file.
 
-## 6. Publication-Grade Visual Audit & Catalog Signoff
+## 6. Automated CMP Fill, Density & Antenna Signoff (`serdes_flow.layout.cmp_fill`)
+- Do **not** invoke upstream `$PDK/libs.tech/magic/generate_fill.py` or `check_density.py` directly on this host (their Tcl `orig_clock format` crashes with `can't find package msgcat 1.6`, and `generate_fill.py` defaults to `sky130B`).
+- Use the repo's batch-safe wrapper instead (honors `fillblock` keepouts over LC-VCO/CTLE inductors and T-Coils, reads `config/pdk.toml`, mounts `stdin=DEVNULL`):
+  ```bash
+  uv run python -m serdes_flow.layout.cmp_fill density <top.gds> --out-dir <dir>
+  uv run python -m serdes_flow.layout.cmp_fill fill    <top.gds> --out-dir <dir>
+  uv run python -m serdes_flow.layout.cmp_fill antenna <top.mag> --out-dir <dir>
+  uv run python -m serdes_flow.layout.audit
+  ```
+
+## 7. Publication-Grade Visual Audit & Catalog Signoff
 - Render dark & light full-chip silicon PNGs expanding all real macros (including 45° octagonal `tri` bondpad bevels) and—for packaged test-chips—a full wirebond diagram verifying **zero wirebond crossings**.
 - Visually inspect **every** final PNG with `read_file` for label overlaps, clipped titles, or count mismatches against `summary.json`.
 - Record `.mag`, `.gds`, and `_lvs.spice` SHA-256 digests in `results/catalog/<signoff>.json` and confirm `uv run pytest -q` + `repository_hygiene.py audit` + `0` stray EDA processes.

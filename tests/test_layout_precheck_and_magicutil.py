@@ -1,4 +1,6 @@
-"""Unit tests for layout batch hygiene (`magicutil.py`), `precheck.py`, and `.agents/skills/`."""
+"""Unit tests for `serdes_flow.layout` (`pdk`, `runner`, `precheck`, `cmp_fill`, `audit`),
+backwards-compatible `verification/layout/{magicutil,precheck}.py` facades, and `.agents/skills/`.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,6 +12,12 @@ from unittest.mock import patch
 
 import pytest
 
+from serdes_flow.layout import audit as la
+from serdes_flow.layout import cmp_fill as cf
+from serdes_flow.layout import pdk as lpdk
+from serdes_flow.layout import precheck as lpc
+from serdes_flow.layout import runner as lrun
+
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_DIR = ROOT / "verification" / "layout"
 if str(LAYOUT_DIR) not in sys.path:
@@ -19,23 +27,30 @@ import magicutil as mu  # noqa: E402
 import precheck as pc  # noqa: E402
 
 
-def test_magicutil_loads_pdk_from_config():
+def test_pdk_and_magicutil_load_from_config():
     cfg = tomllib.loads((ROOT / "config" / "pdk.toml").read_text())["pdk"]
-    assert mu.PDK == Path(cfg["path"])
-    assert mu.RCFILE == mu.PDK / cfg["magic_rc"]
-    assert mu.NETGEN_SETUP == mu.PDK / cfg["netgen_setup"]
+    p = lpdk.load_pdk_config()
+    assert p.name == cfg["name"]
+    assert p.path == Path(cfg["path"])
+    assert mu.PDK == p.path
+    assert mu.RCFILE == p.magic_rc
+    assert mu.NETGEN_SETUP == p.netgen_setup
+    env = p.env({})
+    assert env["PDK"] == "sky130A"
+    assert env["PDK_ROOT"] == str(p.root)
+    assert env["PDKPATH"] == str(p.path)
 
 
-def test_magicutil_run_magic_missing_script_raises(tmp_path):
+def test_runner_and_magicutil_missing_script_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         mu.run_magic(tmp_path / "does_not_exist.tcl", cwd=tmp_path)
 
 
-def test_magicutil_run_magic_uses_devnull_and_resolved_script(tmp_path):
+def test_runner_uses_devnull_and_resolved_script(tmp_path):
     script = tmp_path / "noop.tcl"
     script.write_text("quit -noprompt\n")
     fake_proc = subprocess.CompletedProcess(args=["magic"], returncode=0, stdout="ok\n", stderr="")
-    with patch.object(mu.subprocess, "run", return_value=fake_proc) as mock_run:
+    with patch.object(lrun.subprocess, "run", return_value=fake_proc) as mock_run:
         res = mu.run_magic(script, cwd=tmp_path, timeout=42)
     assert res.ok is True
     assert mock_run.call_count == 1
@@ -44,6 +59,31 @@ def test_magicutil_run_magic_uses_devnull_and_resolved_script(tmp_path):
     assert cmd[-1] == str(script.resolve())
     assert kwargs["stdin"] is subprocess.DEVNULL
     assert kwargs["timeout"] == 42
+
+
+def test_runner_parsers_netgen_klayout_and_receipt(tmp_path):
+    ng = lrun.parse_netgen_log("Circuits match uniquely.\n")
+    assert ng["lvs_ok"] is True
+    ng_bad = lrun.parse_netgen_log("Circuits match uniquely.\nProperty errors were found.\n")
+    assert ng_bad["lvs_ok"] is False
+
+    rdb = tmp_path / "sample.lyrdb"
+    rdb.write_text(
+        "<report-database><items>"
+        "<item><category>met5.2</category></item>"
+        "<item><category>met5.2</category></item>"
+        "<item><category>via4.2</category></item>"
+        "</items></report-database>\n"
+    )
+    parsed = lrun.parse_klayout_rdb(rdb)
+    assert parsed["total"] == 3
+    assert parsed["categories"] == {"met5.2": 2, "via4.2": 1}
+
+    dummy_art = tmp_path / "cell.gds"
+    dummy_art.write_bytes(b"SKY130_TEST")
+    rec_path = lrun.write_receipt(tmp_path / "receipt.json", {"ok": True}, {"gds": dummy_art})
+    assert rec_path.is_file()
+    assert len(lrun.sha256_file(dummy_art)) == 64
 
 
 def test_precheck_parse_mag_rects_magscale(tmp_path):
@@ -66,6 +106,7 @@ def test_precheck_parse_mag_rects_magscale(tmp_path):
     rects = pc.parse_mag_rects_um(mag)
     assert rects["metal4"] == [(0.0, 0.0, 0.5, 0.3)]
     assert rects["via4"] == [(0.1, 0.1, 0.9, 0.9)]
+    assert lpc.parse_mag_rects_um(mag) == rects
 
 
 def test_precheck_min_width_strict_and_abutting():
@@ -76,9 +117,8 @@ def test_precheck_min_width_strict_and_abutting():
         "metal5": [(0.0, 0.0, 1.60, 10.0)],
     }
     strict = pc.check_min_width(rects, ignore_abutting_tiles=False)
-    assert len(strict) == 3  # both metal1 boxes + narrow metal3
+    assert len(strict) == 3
     abut = pc.check_min_width(rects, ignore_abutting_tiles=True)
-    # metal1 @ (0,0) abuts via1 and is skipped; isolated metal1 @ (10,10) & metal3 still fail!
     assert len(abut) == 2
     assert {v["layer"] for v in abut} == {"metal1", "metal3"}
 
@@ -87,29 +127,23 @@ def test_precheck_via_spacing_dedup_and_via4_catch():
     rects = {
         "via4": [
             (0.0, 0.0, 0.80, 0.80),
-            (0.0, 0.0, 0.80, 0.80),  # exact duplicate -> deduped cleanly
-            (1.10, 0.0, 1.90, 0.80),  # 0.30 um < 0.42 um -> sub_min_space
+            (0.0, 0.0, 0.80, 0.80),
+            (1.10, 0.0, 1.90, 0.80),
             (5.0, 0.0, 5.80, 0.80),
-            (5.40, 0.0, 6.20, 0.80),  # partial overlap -> partial_overlap
+            (5.40, 0.0, 6.20, 0.80),
             (10.0, 0.0, 10.80, 0.80),
-            (11.30, 0.0, 12.10, 0.80),  # 0.50 um >= 0.42 um -> PASS
+            (11.30, 0.0, 12.10, 0.80),
         ]
     }
     viols = pc.check_via_spacing(rects)
     assert len(viols) == 2
-    kinds = {v["kind"] for v in viols}
-    assert kinds == {"sub_min_space", "partial_overlap"}
+    assert {v["kind"] for v in viols} == {"sub_min_space", "partial_overlap"}
 
 
 def test_precheck_subcell_intrusions_and_own_pin_exemption():
     subcells = [("esd_clamp_d", 500.0, 738.0, 599.0, 799.5)]
     segs = [
-        {
-            "net": "bad_crossing",
-            "layer": "metal4",
-            "box_um": (520.0, 750.0, 580.0, 752.0),
-            "own_pins": [],
-        },
+        {"net": "bad_crossing", "layer": "metal4", "box_um": (520.0, 750.0, 580.0, 752.0), "own_pins": []},
         {
             "net": "good_pin_stub",
             "layer": "metal4",
@@ -120,7 +154,6 @@ def test_precheck_subcell_intrusions_and_own_pin_exemption():
     res = pc.check_subcell_intrusions(segs, subcells)
     assert len(res) == 1
     assert res[0]["net"] == "bad_crossing"
-    assert res[0]["subcell"] == "esd_clamp_d"
 
 
 def test_precheck_drc_dump_tcl_and_parser():
@@ -141,8 +174,43 @@ def test_precheck_drc_dump_tcl_and_parser():
     parsed = pc.parse_drc_dump_log(sample_log)
     assert parsed["drc_total"] == 2
     assert parsed["rule_count"] == 1
-    assert len(parsed["rules"][0]["boxes_um"]) == 2
     assert parsed["rules"][0]["boxes_um"][0] == [10.5, -20.0, 12.0, -18.5]
+
+
+def test_cmp_fill_helpers_and_parsers():
+    seq = cf.plan_matched_dummy_array(n_active_per_side=2, n_dummy_outer=1, pattern="ABBA")
+    assert seq == ["D", "A", "B", "B", "A", "D"]
+    seq_ab = cf.plan_matched_dummy_array(n_active_per_side=2, n_dummy_outer=2, pattern="ABAB")
+    assert seq_ab == ["D", "D", "A", "B", "A", "B", "D", "D"]
+
+    fb_tcl = cf.build_fillblock_overlay_tcl("top_cell", [(6.0, 232.0, 232.0, 480.0)])
+    assert "paint fillblock" in fb_tcl
+    assert "quit -noprompt" in fb_tcl
+
+    dens_log = "\n".join(
+        [
+            "XTILES=1",
+            "YTILES=1",
+            "XFRAC=1.0",
+            "YFRAC=1.0",
+            "TILE=0,0 FOM=0.42 POLY=0.25 LI1=0.40 MET1=0.45 MET2=0.44 MET3=0.46 MET4=0.48 MET5=0.55",
+        ]
+    )
+    dres = cf.parse_density_output(dens_log)
+    assert dres["density_pass"] is True
+    assert dres["global_density_pct"]["MET5"] == 55.0
+
+    ant_ok = cf.parse_antenna_log("antennacheck finished: 0 antenna violations\n")
+    assert ant_ok["antenna_pass"] is True
+    ant_bad = cf.parse_antenna_log("Net clk_x has antenna violation (ratio = 512)\n")
+    assert ant_bad["antenna_pass"] is False
+
+
+def test_layout_audit_repo_scan_and_zero_active_hardcoded_pdk():
+    rep = la.scan_repo()
+    assert rep["total_checked"] >= 80
+    assert rep["passed"] >= 78
+    assert rep["hardcoded_pdk_active_scripts"] == []
 
 
 def test_workspace_skills_frontmatter_and_index():

@@ -36,7 +36,7 @@
 
 全机 `ngspice ≤ 4`；没有固定“每人四个”或永久 2+2 分割。开跑前核对[协作与资源登记](../work_packages/collaboration.md)和实时进程，由集成者安排 worker 与内存预算。长 campaign 按条件续跑、传真实 `t_end`、边界优先；健康检查用 `watch`，慢扫描先用 `audit` 区分超时/截断/中断/未启动。MC 保持样本、seed、chunk 与配对身份，测量复用公共库。具体命令见 [AGENTS.md](../../AGENTS.md) 和 [统计方法](../verification/statistics.md)。
 
-版图批处理（Magic / Netgen）统一经 [`verification/layout/magicutil.py`](../../verification/layout/magicutil.py) 调用（从 `config/pdk.toml` 读取 PDK 路径，强制校验脚本存在并挂载 `stdin=DEVNULL` 防交互挂起），禁止在 shell 双引号 heredoc 中拼装未转义 Tcl 变量直接调 `magic`；片顶/宏构建器在跑长 DRC 前先过 Python 几何预检（最小线宽、via 间距与子单元入侵）并支持 `--dump-drc` 导出坐标。
+版图与物理签核统一走正式包 [`src/serdes_flow/layout/`](../../src/serdes_flow/layout/__init__.py)（`pdk` 单一 PDK/工具配置源、`runner` 批处理封装 Magic/Netgen/KLayout 并强制 `stdin=DEVNULL`、`precheck` 几何预检与 `--dump-drc` 坐标导出、`cmp_fill` 金属/多晶 CMP Waffle Fill 与天线检查、`audit` 全仓物理签核审计；[`verification/layout/magicutil.py`](../../verification/layout/magicutil.py) 与 [`verification/layout/precheck.py`](../../verification/layout/precheck.py) 保留为兼容薄门面），禁止在新脚本中硬编码 PDK 路径或在 shell 双引号 heredoc 中拼装未转义 Tcl 变量直接调 `magic`。
 
 ## 一次结果发布只更新必要位置
 

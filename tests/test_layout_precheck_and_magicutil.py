@@ -297,3 +297,47 @@ def test_workspace_skills_frontmatter_and_index():
         assert m_name and m_name.group(1) == sdir.name, f"Frontmatter name mismatch in {sfile}"
         assert "description:" in fm, f"Missing description in {sfile}"
         assert sdir.name in readme_text, f"Skill {sdir.name} missing from .agents/skills/README.md"
+
+
+def test_pdk_portable_local_override_and_doctor(tmp_path, monkeypatch):
+    from serdes_flow import doctor as doc_mod
+
+    # Verify nested simulators.ngspice.executable is parsed as a real path (not a dict repr)
+    tools = lpdk.load_layout_tools()
+    assert not tools.ngspice.startswith("{")
+    assert Path(tools.ngspice).name.startswith("ngspice")
+
+    # Verify git-ignored config/local.toml override works on an isolated mock repo root
+    fake_pdk = tmp_path / "custom_volare" / "sky130A"
+    fake_pdk.mkdir(parents=True)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "local.toml").write_text(
+        f'[pdk]\nname = "sky130A"\nroot = "{fake_pdk.parent}"\npath = "{fake_pdk}"\n'
+        '[layout]\nklayout = "/custom/bin/klayout"\n'
+        '[simulators.ngspice]\nexecutable = "/custom/bin/ngspice47"\n'
+    )
+    monkeypatch.delenv("PDK_ROOT", raising=False)
+    monkeypatch.delenv("PDKPATH", raising=False)
+    monkeypatch.delenv("KLAYOUT_BIN", raising=False)
+    monkeypatch.delenv("NGSPICE_BIN", raising=False)
+    lpdk.load_pdk_config.cache_clear()
+    lpdk.load_layout_tools.cache_clear()
+    try:
+        p_loc = lpdk.load_pdk_config(tmp_path)
+        t_loc = lpdk.load_layout_tools(tmp_path)
+        assert p_loc.path == fake_pdk
+        assert p_loc.klayout_lyp == fake_pdk / "libs.tech/klayout/tech/sky130A.lyp"
+        assert t_loc.klayout == "/custom/bin/klayout"
+        assert t_loc.ngspice == "/custom/bin/ngspice47"
+    finally:
+        lpdk.load_pdk_config.cache_clear()
+        lpdk.load_layout_tools.cache_clear()
+
+    # Live host doctor must pass with 0 FAILs and recognize ngspice >= 40
+    rep = doc_mod.run_doctor()
+    assert rep["ok"] is True
+    assert rep["counts"]["FAIL"] == 0
+    by_name = {c["name"]: c for c in rep["checks"]}
+    assert by_name["ngspice"]["status"] == "PASS"
+    assert by_name["magic_batch"]["status"] == "PASS"
+    assert by_name["skills"]["status"] == "PASS"

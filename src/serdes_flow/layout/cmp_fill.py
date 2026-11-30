@@ -620,7 +620,12 @@ def run_density_check(
     out_dir.mkdir(parents=True, exist_ok=True)
     staged = out_dir / layout_path.name
     if staged != layout_path:
-        shutil.copy2(layout_path, staged)
+        if staged.is_symlink() or staged.exists():
+            staged.unlink()
+        try:
+            staged.symlink_to(layout_path)
+        except OSError:
+            shutil.copy2(layout_path, staged)
 
     is_gds = layout_path.suffix.lower() in (".gds", ".gds2")
     cell = top_cell or layout_path.stem

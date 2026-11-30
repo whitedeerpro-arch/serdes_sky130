@@ -36,7 +36,7 @@
 
 全机 `ngspice ≤ 4`；没有固定“每人四个”或永久 2+2 分割。开跑前核对[协作与资源登记](../work_packages/collaboration.md)和实时进程，由集成者安排 worker 与内存预算。长 campaign 按条件续跑、传真实 `t_end`、边界优先；健康检查用 `watch`，慢扫描先用 `audit` 区分超时/截断/中断/未启动。MC 保持样本、seed、chunk 与配对身份，测量复用公共库。具体命令见 [AGENTS.md](../../AGENTS.md) 和 [统计方法](../verification/statistics.md)。
 
-版图与物理签核统一走正式包 [`src/serdes_flow/layout/`](../../src/serdes_flow/layout/__init__.py)（`pdk` 单一 PDK/工具配置源、`runner` 批处理封装 Magic/Netgen/KLayout 并强制 `stdin=DEVNULL`、`precheck` 几何预检与 `--dump-drc` 坐标导出、`cmp_fill` 金属/多晶 CMP Waffle Fill 与天线检查、`audit` 全仓物理签核审计；[`verification/layout/magicutil.py`](../../verification/layout/magicutil.py) 与 [`verification/layout/precheck.py`](../../verification/layout/precheck.py) 保留为兼容薄门面），禁止在新脚本中硬编码 PDK 路径或在 shell 双引号 heredoc 中拼装未转义 Tcl 变量直接调 `magic`。
+版图与物理签核统一走正式包 [`src/serdes_flow/layout/`](../../src/serdes_flow/layout/__init__.py)（`pdk` 单一 PDK/工具配置源并支持环境变量与 `config/local.toml` 跨机覆盖、`runner` 批处理封装 Magic/Netgen/KLayout 并强制 `stdin=DEVNULL`、`precheck` 几何预检与 `--dump-drc` 坐标导出、`cmp_fill` 金属/多晶 CMP Waffle Fill 与天线检查、`audit` 全仓物理签核审计；[`verification/layout/magicutil.py`](../../verification/layout/magicutil.py) 与 [`verification/layout/precheck.py`](../../verification/layout/precheck.py) 保留为兼容薄门面），禁止在新脚本中硬编码 PDK 路径或在 shell 双引号 heredoc 中拼装未转义 Tcl 变量直接调 `magic`。跨机器迁移自检运行 `uv run python -m serdes_flow.doctor`，模板复用与流程评估见 [模板与迁移手册](../overview/template_playbook.md)。
 
 ## 一次结果发布只更新必要位置
 

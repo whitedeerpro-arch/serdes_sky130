@@ -15,6 +15,7 @@
 | 该电路的原理、约束、取舍和局部证据 | [模块设计索引](design/README.md)；物理实现见 [版图入口](layout/README.md) | 该模块的一次迭代产生可复核结果 |
 | 采用的源码路径、面积与证据索引 | [版本与基线](overview/revisions.md)、[芯片面积](overview/area.md)、[5G v2 签核台账](../results/catalog/serdes_5g_signoff_20261128.json)、[主线工作修订](../config/mainline_working_revision.toml) | 电路或参数被采用时 |
 | 本轮如何执行、如何判断与接手 | [工作流](status/workflow.md)、[验证方法](verification/methods.md)、[测量定义](verification/measurement_conventions.md)、[项目 Skills 索引](../.agents/skills/README.md) | 方法、工具链或接口约定变化 |
+| 如何跨机迁移、评估流程或作为新芯片模板复用 | [模板与迁移手册（After-Work）](overview/template_playbook.md) | 工具链底座或模板规范演进时 |
 | 谁正在改什么、可用仿真名额与交接 | [协作与接手](work_packages/collaboration.md) | 开工、资源交接或停止时 |
 | 某问题为什么仍未关闭 | [问题登记](status/open_issues.md) | 问题边界或关闭依据改变；编号保留 |
 | 延后或下一代候选、功耗/PPA 阶梯、PCIe/USB 与 I/O 路线 | [下一版路线](status/next_iteration.md) | 范围升降级或路线调整时 |

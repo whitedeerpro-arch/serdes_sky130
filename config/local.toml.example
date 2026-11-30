@@ -1,0 +1,18 @@
+# Copy to `config/local.toml` (git-ignored) when migrating to a new machine
+# or reusing this repository as a template for a new SKY130A / mixed-signal IC.
+# Environment variables (PDK_ROOT, PDK, MAGIC_BIN, KLAYOUT_BIN, NGSPICE_BIN)
+# take highest precedence over both `config/local.toml` and `config/*.toml`.
+
+[pdk]
+# name = "sky130A"
+# root = "/path/to/volare"
+# path = "/path/to/volare/sky130A"
+
+[layout]
+# magic = "/usr/local/bin/magic"
+# magic_batch = "/usr/local/bin/magic"
+# klayout = "/usr/bin/klayout"
+# netgen_dir = "/usr/local/lib/netgen"
+
+[simulators.ngspice]
+# executable = "/usr/local/bin/ngspice"

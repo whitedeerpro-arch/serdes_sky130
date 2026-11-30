@@ -52,17 +52,21 @@ simple_serdes_fork1/
 # 1. Install Python environment (Python 3.12 + numpy/scipy/matplotlib/pytest)
 uv sync
 
-# 2. Run the full repository verification & doc-integrity test suite
+# 2. (Optional on a new host) Copy config/local.toml.example -> config/local.toml, then run preflight doctor
+uv run python -m serdes_flow.doctor
+
+# 3. Run the full repository verification & doc-integrity test suite
 uv run pytest -q
 
-# 3. Verify repository hygiene (zero stray extraction/waveform artifacts)
+# 4. Verify repository hygiene & physical layout signoff ledger
 uv run python verification/maintenance/repository_hygiene.py audit
+uv run python -m serdes_flow.layout.audit
 
-# 4. Launch the interactive design workbench
+# 5. Launch the interactive design workbench
 uv run python -m serdes_flow.design_viewer --open
 ```
 
-Simulator & PDK paths are configured in [config/pdk.toml](config/pdk.toml) and [config/tools.toml](config/tools.toml) (`ngspice 47` at `/opt/ngspice47/bin/ngspice`). Contributor and handoff conventions are documented in [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md).
+Simulator & PDK paths are configured in [config/pdk.toml](config/pdk.toml) and [config/tools.toml](config/tools.toml) with portable environment-variable & git-ignored `config/local.toml` overrides (see [config/local.toml.example](config/local.toml.example)). Contributor conventions and the reusable cross-project migration playbook are documented in [AGENTS.md](AGENTS.md), [docs/README.md](docs/README.md), and [docs/overview/template_playbook.md](docs/overview/template_playbook.md).
 
 ## Documentation Map
 
@@ -73,6 +77,7 @@ Simulator & PDK paths are configured in [config/pdk.toml](config/pdk.toml) and [
 | Module Design Index (5G Plan-C & 4G Ring-VCO) | [docs/design/README.md](docs/design/README.md) |
 | Physical Layout, Chip Floorplan & 2026-11-26 Audit | [docs/layout/README.md](docs/layout/README.md), [chip_floorplan_20261123.md](docs/layout/chip_floorplan_20261123.md) |
 | Architecture, Specs, Area & Module Map | [docs/overview/architecture.md](docs/overview/architecture.md), [docs/overview/spec.md](docs/overview/spec.md), [docs/overview/area.md](docs/overview/area.md), [docs/overview/development_map.md](docs/overview/development_map.md) |
+| Migration, After-Work Audit & Template Playbook | [docs/overview/template_playbook.md](docs/overview/template_playbook.md) |
 | Verification Methods, Jitter/Stats & $g_m/I_D$ Optimizer | [docs/verification/methods.md](docs/verification/methods.md), [docs/verification/optimization_toolkit.md](docs/verification/optimization_toolkit.md) |
 | Interactive Design Workbench | [web/design/index.html](web/design/index.html) ([guide](web/design/README.md)) |
 | Next-Version Roadmap (Power/PPA, Clocking, PCIe/USB, I/O) | [docs/status/next_iteration.md](docs/status/next_iteration.md) |

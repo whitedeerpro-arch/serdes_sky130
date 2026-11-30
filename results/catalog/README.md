@@ -2,11 +2,14 @@
 
 现行采用状态与验证边界统一从[当前状态](../../docs/status/current.md)进入。本目录登记入库的签核台账、物理审计收据、4G 基线证据与历史退役清单。条目中的 `tracked` 表示仓库内追踪文件，`local_results` 表示对应本机 `results/` 运行目录（大波形管理见[本机归档说明](../README.md#本机波形软链接)）。
 
-## 5.0 Gb/s 双速演进与全片物理审计（2026-11-26）
+## 5.0 Gb/s 主线 PHY 与并行测试片签核台账（2026-11-26 ~ 11-30）
 
 | 台账 | 覆盖范围 |
 |---|---|
-| [5G 双速签核台账（2026-11-26）](serdes_5g_signoff_20261126.json) | 8/8 模拟单元真 CPEX/RCX（LC-VCO、A/B 分频、HV18 Kelvin LDO、TX VDRV LDO、TX SST v5、W3 CTLE、5G Slicer、PI v3、RX 5G 顶层）、32-bit 数字宏 `v4p1`、紧缩 5G 混合去耦瓦片与 Plan-C `serdes_5g_top_pdk` 层级签核 |
+| [5G Plan-C v2 全片签核台账（2026-11-28）](serdes_5g_signoff_20261128.json) | 5G 主推 `v2_roomy`（`936×684 µm`，14 宏，Magic `DRC=0`，层级 LVS `65/65` & `50/50`，8/8 IR/EM，PI v4 与真实 RX CPEX 功耗审计）、`v2_compact` 对照、升级 PLL/SSPD、`openEMS` 3D EM 与低 ESR 去耦 v2 |
+| [5G v3 全摆幅+高速 I/O 全片签核台账（2026-11-29）](serdes_5g_v3_signoff_20261129.json) | 5G v3（`1032×684 µm`，20 宏，TX v6 R2 `-29%` 面积 + 4× 90° 正交八边形 HS I/O/T-Coil + 2× ESD 钳位 + 170 瓦片，Magic `DRC=0`，`64.85 MB` GDS，层级 LVS `91/91` & `59/59`，8/8 IR/EM） |
+| [QFN-48 并行实验测试片签核台账（2026-11-30）](serdes_5g_testchip_signoff_20261130.json) | **并行实验分支（不替代主线 PHY）**：`serdes_5g_testchip_pdk`（`1634×1259 µm`，69 宏含 `v4p2_testchip`、`aux_5g_pdk`、`padring_5g_pdk` vs `sky130_ef_io` 对决，Magic `DRC=0`，`85.58 MB` GDS，层级 LVS `73/73` & `38/38`，48 焊盘 8/8 IR/EM） |
+| [5G 双速签核台账（2026-11-26）](serdes_5g_signoff_20261126.json) | 5G 早期 v1 8/8 模拟单元真 CPEX/RCX、32-bit 数字宏 `v4p1`、紧缩 5G 混合去耦瓦片与 Plan-C `serdes_5g_top_pdk` 层级签核 |
 | [4G / 5G 片级物理审计（2026-11-26）](chip_physical_audit_20261126.json) | 4G `full_v8` 与 5G Plan-C `v4p1` 只读提取连通性、隔离门控、金属 stub、局部密度与接口布线长度审计 |
 
 ## 4.0 Gb/s 基线与片级集成证据

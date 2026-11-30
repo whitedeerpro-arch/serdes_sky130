@@ -2,10 +2,11 @@
 
 An open-source **Dual-Rate 4/5 Gb/s NRZ SerDes** design in **SkyWater SKY130A (130 nm CMOS, 1.8 V)**, implemented with ngspice 47, Magic, Netgen, KLayout, OpenROAD, OpenRCX, OpenSTA, and Yosys (with VCS SDF GLS used on the 4G digital signoff baseline).
 
-As of **2026-11-29**, the repository converges on verified SKY130A physical design baselines (core-only / unpackaged PHY hard-IP prior to full QFN-48 padring assembly):
+As of **2026-11-30**, the repository converges on verified SKY130A physical design baselines (core-only / unpackaged PHY hard-IP), plus a parallel experimental packaged QFN-48 test-chip branch:
 - **Latest Full-Swing + HS I/O Core — 5.0 Gb/s SerDes v3 (`serdes_5g_top_v3_pdk`)**: `1032 × 684 µm = 0.7059 mm²` (`+10.3%` area / `0 µm` height growth vs `v2_roomy`), integrating **20 signed-off SKY130A PDK macros** — including the replanned compact full-swing (`400–1000 mVppd`) TX v6 R2 (`-29.0%` area with built-in `6×1` `28 pF` slim-strip LDO), 4× custom 5G HS I/O cells (45° octagonal M5 pads + 2.0 kV ESD + `openEMS` 3D EM bridged T-Coils, 90° orthogonal TX/RX `82 µm` GSSG pitch), 2× 1.8 V active RC BigFET ESD clamps, PI v4 (`rx_top_5g_pdk`), and upgraded programmable PLL/SSPD — plus 170 low-ESR v2 decap tiles (`200.91 + 28 = 228.91 pF`). Signed off at Magic full **`DRC = 0`**, `64.85 MB` merged GDSII, strict hierarchical `ext2spice lvs` (**`91/91` connect, `59/59` isolate**, VCO-internal check), and real-geometry 2D FVM static IR/EM **`8/8 PASS`**.
 - **Compact 400 mVppd Core Baseline — 5.0 Gb/s Plan-C v2 (`serdes_5g_top_pdk`, `v2_roomy`)**: `936 × 684 µm = 0.6402 mm²`, 14 signed-off SKY130A PDK macros, 139 low-ESR v2 decap tiles (`163.91 pF`), Magic full `DRC = 0`, `58.85 MB` GDSII, hierarchical LVS `65/65` connect & `50/50` isolate, and 8/8 static IR/EM. Since 2026-11-28, 4 Gb/s is no longer a separate operating point; derived rates are planned via dividers/oversampling.
 - **4.0 Gb/s Inductorless Ring-VCO Reference Baseline (`v1.0` / `full_v8`)**: `845.4 × 601.4 µm = 0.5084 mm²` core (`full_v8` Magic `DRC = 0`), retained cleanly as an inductorless 4G reference.
+- **Parallel Experimental Test-Chip Branch (non-mainline) — QFN-48 Packaged Test-Chip (`serdes_5g_testchip_pdk`)**: `1634 × 1259 µm = 2.057 mm²` die with 69 real PDK macros (SPI/PRBS/42b-BER wrapper `v4p2_testchip`, `refclk_rx_250m`, `atest_mux_5g`, custom 44-pad QFN-48 padring, 4× HS I/O, 5× ESD clamps, 155 v2 decap tiles = `252.5 pF`, seal ring), signed off at Magic `DRC = 0`, `85.58 MB` GDSII, hierarchical LVS `73/73` & `38/38`, and 48-pad 2D FVM `8/8` IR/EM (`results/catalog/serdes_5g_testchip_signoff_20261130.json`). Maintained as a parallel experimental test-chip branch and does not replace the core PHY baselines above.
 
 ![5G SerDes v3 full-chip silicon layout with octagonal HS I/O & T-Coils (Magic DRC = 0, Hier LVS 91/91 & 59/59)](docs/figures/layout/serdes_5g_top_v3_pdk_20261129.png)
 
@@ -22,22 +23,24 @@ Authoritative verification metrics, stimulus/load boundaries, and open tapeout-c
 
 ```text
 simple_serdes_fork1/
+├── .agents/skills/     # Project-level SKY130 engineering skills (analog/RF-EM/PDN/IO/PnR/chip-top signoff)
 ├── analog/
-│   ├── pll/            # 5G LC-VCO (vco_5g/), 4G Ring-VCO (vco/), dual-rate & SAFF dividers (divider/), cp/, loop_filter/, pfd/, coarse/, top/
-│   ├── tx/             # TX CMOS/SST mainline: sst/ (5G v5_pdk + 4G v4_pdk)
-│   ├── rx/             # RX CMOS mainline: cmos_rx/ (5G rx_top_5g_pdk + 4G v2_pdk)
+│   ├── pll/            # 5G LC-VCO (vco_5g/), 4G Ring-VCO (vco/), dual-rate & SAFF dividers (divider/), cp/, loop_filter/, pfd/, sspd/, coarse/, top/
+│   ├── tx/             # TX CMOS/SST: sst/ (5G v6_r2_pdk / v6_pdk / v5_pdk + 4G v4_pdk)
+│   ├── rx/             # RX CMOS: cmos_rx/ (5G rx_top_5g_pdk w/ PI v4 + 4G v2_pdk)
+│   ├── io/             # Custom 5G HS I/O + T-Coil/ESD (hs_5g/), aux analog (aux_5g/), QFN-48 padring (padring_5g/)
 │   ├── ldo/            # HV18 native-NMOS quiet LDO (v2_cur_kelvin_pdk & v2_cur_pdk + bias_filter_r4)
 │   ├── bias/           # Bandgap reference & current distribution (BIAS v2)
 │   ├── common/         # Shared analog primitives (cml_to_cmos/ r5, devices/, monitor/)
 │   └── layout/         # Shared SKY130A Magic/PDK layout engine & preview utilities
 ├── digital/
-│   ├── pnr/            # 5G 32-bit dual-rate RTL (rtl_v4_32b/) & 4G RTL (rtl_v3/), OpenROAD P&R runners, signed-off variants
+│   ├── pnr/            # 5G 32-bit RTL (rtl_v4_32b/), test-chip wrapper (rtl_v4p2_testchip/), 4G RTL (rtl_v3/), OpenROAD P&R runners & variants
 │   ├── pll/ tx/ rx/    # Subsystem behavioral RTL & unit testbenches
 ├── src/serdes_flow/    # Python simulation, PVT/MC, eye/jitter analysis, SKY130 gm/Id & Pareto optimizer (gmid/opt)
-├── verification/       # Channel S4P models (C0–C5), 5G/4G chip-top builders, route_manhattan/floorplan_opt, PDN stability
+├── verification/       # Channel S4P models (C0–C5), 5G/4G chip-top builders, precheck/magicutil, 2D FVM IR/EM, openEMS EM, PDN stability
 ├── docs/               # Specifications, current status, module design docs, layout signoff reports, figures
 ├── config/             # PDK/tool configs, working revisions, boundary conditions, design catalog
-├── tests/              # Pytest regression suite (netlist, layout checks, router/floorplan, gmid/opt, doc-link integrity)
+├── tests/              # Pytest regression suite (netlist, layout precheck/magicutil, router/floorplan, gmid/opt, doc-link & skill integrity)
 └── web/design/         # Interactive browser-based design workbench
 ```
 

@@ -883,9 +883,16 @@ def assemble_5g_testchip(
     # 2c. Full-Height Dual P+ Substrate Guard Moat + Inductor `fillblock` + Foundry Seal Ring
     b4g.paint_guard_moat_rects(rects, 386.2, 6.0, 387.8, core_h - 6.0)
     b4g.paint_guard_moat_rects(rects, 396.2, 6.0, 397.8, core_h - 6.0)
-    # Explicit `fillblock` keepout over LC-VCO octagonal coil & RX CTLE shunt-peaking inductor!
+    # Explicit `fillblock` keepout over LC-VCO octagonal coil, RX CTLE shunt-peaking inductor,
+    # 50 um VCO NW EM slit, and ALL 4x 5G HS I/O bridged T-Coils (TX_P/N South, RX_N/P East)!
     add_box(rects, "fillblock", 6.0, 232.0, 232.0, 480.0)
     add_box(rects, "fillblock", 942.0, 160.0, 1020.0, 260.0)
+    add_box(rects, "fillblock", -111.0, y_slit_lo, -5.0, y_slit_hi)
+    # Local T-Coil + MIM Cb + M3 tap span inside `serdes_5g_hs_io_cell_pdk`: x=60..132 (overlaps pad fillblock by 2 um), y=-37..35
+    for hs_io in (io_tx_p, io_tx_n, io_rx_n, io_rx_p):
+        p1 = hs_io.world_pt(60.0, -37.0)
+        p2 = hs_io.world_pt(132.0, 35.0)
+        add_box(rects, "fillblock", min(p1[0], p2[0]), min(p1[1], p2[1]), max(p1[0], p2[0]), max(p1[1], p2[1]))
     paint_foundry_seal_ring(rects)
 
     # 2d. Core Open-Loop 16-17 um M5 VSS Perimeter Ring (50 um NW slit breaks eddy loop!) + 25.5 um Central VSS Spine

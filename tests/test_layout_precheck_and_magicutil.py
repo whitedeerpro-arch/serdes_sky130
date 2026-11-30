@@ -206,6 +206,73 @@ def test_cmp_fill_helpers_and_parsers():
     assert ant_bad["antenna_pass"] is False
 
 
+def test_cmp_fill_keepout_parsers_poly_balance_and_klayout_roundtrip(tmp_path):
+    assert cf.parse_keepout_box("10,20,50,60") == (10.0, 20.0, 50.0, 60.0)
+    assert cf.parse_keepout_box("50,60,10,20") == (10.0, 20.0, 50.0, 60.0)
+    with pytest.raises(ValueError):
+        cf.parse_keepout_box("10,20,10,60")
+
+    ko_json = tmp_path / "keepouts.json"
+    ko_json.write_text(
+        '{"keepout_boxes_um": [{"name": "tcoil_a", "box_um": [10.0, 10.0, 40.0, 40.0]}, [60, 10, 90, 40]]}\n'
+    )
+    loaded = cf.load_keepout_boxes(["100,10,120,30"], ko_json)
+    assert loaded == [(100.0, 10.0, 120.0, 30.0), (10.0, 10.0, 40.0, 40.0), (60.0, 10.0, 90.0, 40.0)]
+
+    pdk = lpdk.load_pdk_config()
+    bal_tech = cf.build_poly_balanced_gds_tech(pdk.magic_gds_tech, tmp_path / "bal.tech")
+    txt = bal_tech.read_text()
+    assert "slots   0 4080 2040 0 4080 2040 0 0" in txt
+    assert "slots   0 720 360 0 720 360 0 0" in txt
+    with pytest.raises(ValueError):
+        cf.build_poly_balanced_gds_tech(pdk.magic_gds_tech, tmp_path / "bad.tech", fom_space_nm=1200)
+
+    # Create a tiny synthetic GDS with KLayout, test keepout injection & clean/dirty audit
+    tools = lpdk.load_layout_tools()
+    if tools.klayout is not None:
+        raw_gds = tmp_path / "mini.gds"
+        mk_script = tmp_path / "mk_mini.py"
+        mk_script.write_text(
+            "import pya\n"
+            "ly = pya.Layout(); ly.dbu = 0.001\n"
+            "top = ly.create_cell('mini_top')\n"
+            "li_m4f = ly.layer(71, 99)\n"
+            "top.shapes(li_m4f).insert(pya.Box(65000, 15000, 75000, 25000))\n"
+            f"ly.write({str(raw_gds)!r})\n"
+        )
+        proc = subprocess.run(
+            [str(tools.klayout), "-b", "-r", str(mk_script)],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=True,
+        )
+        assert proc.returncode == 0 and raw_gds.is_file()
+
+        inj_gds = tmp_path / "mini_ko.gds"
+        assert cf.inject_keepout_boxes_klayout(raw_gds, inj_gds, [(10.0, 10.0, 40.0, 40.0)], top_cell="mini_top")
+        audit_clean = cf.verify_fill_keepout_clean_klayout(inj_gds, [(10.0, 10.0, 40.0, 40.0)], top_cell="mini_top")
+        assert audit_clean["all_clean"] is True and audit_clean["total_metal_fill_hits"] == 0
+
+        audit_dirty = cf.verify_fill_keepout_clean_klayout(inj_gds, [(60.0, 10.0, 90.0, 40.0)], top_cell="mini_top")
+        assert audit_dirty["all_clean"] is False and audit_dirty["total_metal_fill_hits"] == 1
+
+        rep_dry = cf.run_foundry_waffle_fill(
+            raw_gds,
+            tmp_path / "dry_fill",
+            top_cell="mini_top",
+            tile_um=700.0,
+            keepout_boxes_um=[(10.0, 10.0, 40.0, 40.0)],
+            poly_balance=True,
+            test_only=True,
+        )
+        assert rep_dry["ok"] is True
+        assert rep_dry["poly_balance"] is True
+        assert rep_dry["keepout_boxes_um"] == [[10.0, 10.0, 40.0, 40.0]]
+        assert Path(rep_dry["techfile"]).is_file()
+
+
 def test_layout_audit_repo_scan_and_zero_active_hardcoded_pdk():
     rep = la.scan_repo()
     assert rep["total_checked"] >= 80

@@ -1,0 +1,602 @@
+{
+  "generated_at": "2026-11-29T23:23:31+0800",
+  "uniform_slot_um": [
+    78.0,
+    140.0
+  ],
+  "qfn48_pitch_um": 82.0,
+  "all_drc_zero": true,
+  "all_floating_poly_zero": true,
+  "all_lvs_ok": true,
+  "all_rc_ok": true,
+  "showcase_png": "results/analog/io/padring_5g_20261129/png/padring_5g_library_showcase.png",
+  "cells": {
+    "serdes_5g_io_dig_in_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        4.0,
+        2.0,
+        74.0,
+        140.0
+      ],
+      "width_um": 70.0,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 31.08,
+      "exported_ports": [
+        "pad",
+        "vss",
+        "core_in",
+        "vdd"
+      ],
+      "pex_caps_ff": {
+        "a_2900_23400#--vdd": 3.269,
+        "a_8970_24500#--core_in": 0.319,
+        "a_2900_23400#--a_7870_24500#": 0.143,
+        "a_2900_23400#--pad": 0.103,
+        "a_7870_24500#--vdd": 1.511,
+        "pad--vdd": 33.05,
+        "a_7918_21700#--a_8970_24500#": 0.276,
+        "a_2900_23400#--a_8970_24500#": 0.167,
+        "a_8970_24500#--vdd": 2.709,
+        "a_7870_24500#--a_8970_24500#": 0.482,
+        "core_in--vdd": 2.905,
+        "a_2900_23400#--a_7918_21700#": 0.074,
+        "a_7918_21700#--vdd": 0.075,
+        "pad--vss": 70.291,
+        "core_in--vss": 3.279,
+        "vdd--vss": 162.53,
+        "a_7918_21700#--vss": 1.388,
+        "a_7870_24500#--vss": 0.288,
+        "a_8970_24500#--vss": 3.374,
+        "a_2900_23400#--vss": 9.014
+      },
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_in_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_in_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_in_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "vss",
+          "core_in",
+          "vdd"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_in_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "ports": {
+          "pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              7.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "core_in": {
+            "layer": "metal3",
+            "xy": [
+              39.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "vdd": {
+            "layer": "metal4",
+            "xy": [
+              71.0,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_dig_in_pdk.png",
+      "mag_sha256": "8145a6dd58736692cbf0b6fb44ae3afd7991fa40df667093b1deece62a10f41f"
+    },
+    "serdes_5g_io_dig_out_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        4.0,
+        2.0,
+        74.0,
+        140.0
+      ],
+      "width_um": 70.0,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 31.08,
+      "exported_ports": [
+        "pad",
+        "vss",
+        "core_out",
+        "oe",
+        "vdd"
+      ],
+      "pex_caps_ff": {
+        "a_7835_23700#--a_7930_23700#": 0.505,
+        "a_4018_23800#--a_7930_23700#": 0.0,
+        "a_5918_23700#--vdd": 1.748,
+        "a_4437_21646#--a_7930_23700#": 0.502,
+        "a_5870_25500#--a_5918_23700#": 0.533,
+        "a_9453_21646#--pad": 1.437,
+        "a_5870_25500#--vdd": 1.206,
+        "a_5918_23700#--a_7835_23700#": 0.014,
+        "a_7835_23700#--vdd": 0.008,
+        "core_out--vdd": 0.972,
+        "a_4018_23800#--a_5918_23700#": 0.18,
+        "a_4018_23800#--vdd": 1.396,
+        "a_4437_21646#--a_5918_23700#": 0.007,
+        "a_4437_21646#--vdd": 1.543,
+        "a_5870_25500#--core_out": 0.0,
+        "a_4870_25600#--oe": 0.004,
+        "a_4018_23800#--a_5870_25500#": 0.1,
+        "a_4018_23800#--a_7835_23700#": 0.0,
+        "a_4018_23800#--core_out": 0.0,
+        "a_4437_21646#--a_7835_23700#": 0.003,
+        "a_3218_23800#--a_4870_25600#": 0.365,
+        "a_4018_23800#--a_4437_21646#": 0.0,
+        "pad--vdd": 38.862,
+        "a_7930_23700#--oe": 0.002,
+        "a_3218_23800#--a_7930_23700#": 0.163,
+        "a_4437_21646#--pad": 0.774,
+        "a_5918_23700#--oe": 0.001,
+        "oe--vdd": 1.794,
+        "a_5870_25500#--oe": 0.004,
+        "a_3218_23800#--a_5918_23700#": 0.23,
+        "a_3218_23800#--vdd": 1.422,
+        "core_out--oe": 0.524,
+        "a_4018_23800#--oe": 0.259,
+        "a_4870_25600#--a_9453_21646#": 0.0,
+        "a_3218_23800#--a_5870_25500#": 0.106,
+        "a_3218_23800#--a_7835_23700#": 0.08,
+        "a_3218_23800#--core_out": 0.2,
+        "a_3218_23800#--a_4018_23800#": 0.708,
+        "a_4870_25600#--a_7930_23700#": 0.128,
+        "a_3218_23800#--a_4437_21646#": 0.003,
+        "a_7930_23700#--a_9453_21646#": 0.177,
+        "a_4870_25600#--a_5918_23700#": 0.335,
+        "a_4870_25600#--vdd": 1.298,
+        "a_5918_23700#--a_9453_21646#": 0.469,
+        "a_4870_25600#--a_5870_25500#": 0.01,
+        "a_9453_21646#--vdd": 5.389,
+        "a_4870_25600#--a_7835_23700#": 0.072,
+        "a_4018_23800#--a_4870_25600#": 0.63,
+        "a_5918_23700#--a_7930_23700#": 0.318,
+        "a_4437_21646#--a_4870_25600#": 0.002,
+        "a_7930_23700#--vdd": 2.588,
+        "a_3218_23800#--oe": 0.123,
+        "a_5870_25500#--a_7930_23700#": 0.0,
+        "a_4437_21646#--a_9453_21646#": 0.302,
+        "pad--vss": 72.048,
+        "oe--vss": 2.373,
+        "core_out--vss": 2.767,
+        "vdd--vss": 193.17,
+        "a_7835_23700#--vss": 0.88,
+        "a_4437_21646#--vss": 7.035,
+        "a_9453_21646#--vss": 2.185,
+        "a_5870_25500#--vss": 0.097,
+        "a_4870_25600#--vss": 1.836,
+        "a_4018_23800#--vss": 1.965,
+        "a_3218_23800#--vss": 3.235,
+        "a_5918_23700#--vss": 2.727,
+        "a_7930_23700#--vss": 2.194
+      },
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_out_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_out_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_out_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "vss",
+          "core_out",
+          "oe",
+          "vdd"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_dig_out_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "ports": {
+          "pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              7.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "core_out": {
+            "layer": "metal3",
+            "xy": [
+              33.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "oe": {
+            "layer": "metal3",
+            "xy": [
+              45.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "vdd": {
+            "layer": "metal4",
+            "xy": [
+              71.0,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_dig_out_pdk.png",
+      "mag_sha256": "7bb9aea5900bf0e001020e4c608546d7fa858618daf7ca8a8116e4813cc448c6"
+    },
+    "serdes_5g_io_analog_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        4.0,
+        2.0,
+        74.0,
+        140.0
+      ],
+      "width_um": 70.0,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 31.02,
+      "exported_ports": [
+        "pad",
+        "vss",
+        "core_a",
+        "vdd"
+      ],
+      "pex_caps_ff": {
+        "pad--vdd": 30.512,
+        "core_a--pad": 0.127,
+        "pad--vss": 66.58,
+        "core_a--vss": 4.605,
+        "vdd--vss": 89.621
+      },
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_analog_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_analog_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_analog_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "pad",
+          "vss",
+          "core_a",
+          "vdd"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_analog_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "ports": {
+          "pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              7.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "core_a": {
+            "layer": "metal3",
+            "xy": [
+              39.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "vdd": {
+            "layer": "metal4",
+            "xy": [
+              71.0,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_analog_pdk.png",
+      "mag_sha256": "e1c531db1b8fa5e8231db2c5bc34ef44c346559d8e968aa76d9cc386ffb7db84"
+    },
+    "serdes_5g_io_pwr_1v8_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        4.0,
+        2.0,
+        73.0,
+        140.0
+      ],
+      "width_um": 69.0,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 57.73,
+      "exported_ports": [
+        "vdd",
+        "vss"
+      ],
+      "pex_caps_ff": {
+        "vdd--vss": 114.75
+      },
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_1v8_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_1v8_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_1v8_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "vdd",
+          "vss"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_1v8_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "trunk_width_um": 48.0,
+        "via4_count": 984,
+        "em_m5_mA": 488.2,
+        "em_m4_mA": 326.4,
+        "ports": {
+          "vdd_pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vdd": {
+            "layer": "metal4",
+            "xy": [
+              49.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              11.5,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_pwr_1v8_pdk.png",
+      "mag_sha256": "03c26dd13bd687b870a8d13b13e53bc2ea06ffd82407f81946b24ac575a2704f"
+    },
+    "serdes_5g_io_pwr_hv33_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        3.75,
+        2.0,
+        75.85,
+        140.0
+      ],
+      "width_um": 72.1,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 50.16,
+      "exported_ports": [
+        "vin_3v3",
+        "vss"
+      ],
+      "pex_caps_ff": {
+        "a_1082_24184#--vin_3v3": 0.167,
+        "a_1082_24184#--a_1414_24184#": 0.161,
+        "a_1414_24184#--vin_3v3": 2.595,
+        "a_2971_18500#--vin_3v3": 1.627,
+        "a_1414_24184#--a_2971_18500#": 0.781,
+        "a_4781_22500#--vin_3v3": 79.976,
+        "a_1414_24184#--a_4781_22500#": 0.236,
+        "a_2971_18500#--a_4781_22500#": 0.003,
+        "a_4011_18300#--vin_3v3": 4.83,
+        "a_1414_24184#--a_4011_18300#": 0.26,
+        "a_2971_18500#--a_4011_18300#": 0.89,
+        "a_1248_17784#--a_916_17784#": 0.152,
+        "a_4011_18300#--a_4781_22500#": 2.681,
+        "vin_3v3--vss": 341.99,
+        "a_4781_22500#--vss": 104.08,
+        "a_4011_18300#--vss": 8.115,
+        "a_2971_18500#--vss": 5.688,
+        "a_1414_24184#--vss": 86.836,
+        "a_1248_17784#--vss": 0.616,
+        "a_1082_24184#--vss": 0.461,
+        "a_916_17784#--vss": 0.607
+      },
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_hv33_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_hv33_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_hv33_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "vin_3v3",
+          "vss"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_pwr_hv33_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "w_bigfet_tot_um": 1600.0,
+        "l_bigfet_um": 0.5,
+        "n_fingers_bigfet": 80,
+        "c_mim_timer_pf": 1.79,
+        "trunk_width_um": 26.0,
+        "via4_count": 70,
+        "em_m5_mA": 264.4,
+        "ports": {
+          "vin_3v3_pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vin_3v3": {
+            "layer": "metal5",
+            "xy": [
+              52.0,
+              140.0
+            ],
+            "edge": "N"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              7.5,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_pwr_hv33_pdk.png",
+      "mag_sha256": "2bf87004b183d6b3ffcbd306d880298925ac82ff1ec13dec6ae4f8b6f3dd65c0"
+    },
+    "serdes_5g_io_vss_pdk": {
+      "drc_total": 0,
+      "drc_rules": [],
+      "bbox_um": [
+        6.0,
+        2.0,
+        72.0,
+        140.0
+      ],
+      "width_um": 66.0,
+      "height_um": 138.0,
+      "slot_um": [
+        78.0,
+        140.0
+      ],
+      "area_slot_um2": 10920.0,
+      "m5_pct": 64.06,
+      "exported_ports": [
+        "vss"
+      ],
+      "pex_caps_ff": {},
+      "rc_ok": true,
+      "lvs_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_vss_pdk_lvs.spice",
+      "pex_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_vss_pdk_pex.spice",
+      "rcx_spice": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_vss_pdk_rcx.spice",
+      "lvs": {
+        "lvs_ok": true,
+        "circuits_match_uniquely": true,
+        "pure_metal_single_net_verified": true,
+        "pad_to_north_continuity": true,
+        "prop_err": false,
+        "disconnected": [],
+        "exported_ports": [
+          "vss"
+        ],
+        "log": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/padring_5g_20261129/layout_signoff/serdes_5g_io_vss_pdk_netgen.log"
+      },
+      "meta": {
+        "floating_poly": 0,
+        "trunk_width_um": 54.0,
+        "via4_count": 1107,
+        "sub_tap_stripes": 10,
+        "em_m5_mA": 549.2,
+        "em_m4_mA": 367.2,
+        "ports": {
+          "vss_pad": {
+            "layer": "metal5",
+            "xy": [
+              39.0,
+              3.5
+            ],
+            "edge": "S"
+          },
+          "vss": {
+            "layer": "metal4",
+            "xy": [
+              39.0,
+              140.0
+            ],
+            "edge": "N"
+          }
+        }
+      },
+      "png": "results/analog/io/padring_5g_20261129/png/serdes_5g_io_vss_pdk.png",
+      "mag_sha256": "45645bc6e1ac0978fa0fccd9daad3b5a7ed5f340dfb6fe8cb0c4f863247bee7a"
+    }
+  }
+}

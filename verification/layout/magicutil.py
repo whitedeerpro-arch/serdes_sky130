@@ -19,15 +19,21 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PDK = Path("/home/host/.volare/sky130A")
-RCFILE = PDK / "libs.tech/magic/sky130A.magicrc"
+_pdk_cfg_path = REPO / "config/pdk.toml"
+if _pdk_cfg_path.is_file():
+    with _pdk_cfg_path.open("rb") as _pdk_stream:
+        _pdk_cfg = tomllib.load(_pdk_stream).get("pdk", {})
+else:
+    _pdk_cfg = {}
+PDK = Path(_pdk_cfg.get("path", "/home/host/.volare/sky130A"))
+RCFILE = PDK / _pdk_cfg.get("magic_rc", "libs.tech/magic/sky130A.magicrc")
 with (REPO / "config/tools.toml").open("rb") as _stream:
     _layout_tools = tomllib.load(_stream)["layout"]
 MAGIC = _layout_tools.get("magic_batch", _layout_tools["magic"])
 NGC = Path.home() / ".local/eda/netgen/usr/lib/netgen"
 NETGENEXEC = NGC / "tcl/netgenexec"
 NETGEN_TCL = NGC / "tcl/netgen.tcl"
-NETGEN_SETUP = PDK / "libs.tech/netgen/sky130A_setup.tcl"
+NETGEN_SETUP = PDK / _pdk_cfg.get("netgen_setup", "libs.tech/netgen/sky130A_setup.tcl")
 
 EMPTY_MAG = """magic
 tech sky130A
@@ -57,9 +63,13 @@ class MagicResult:
 
 def run_magic(script: Path, cwd: Path, timeout: int = 3600) -> MagicResult:
     """Run a Tcl script with Magic in batch mode (no Tk, no display)."""
+    script_path = Path(script).resolve()
+    if not script_path.is_file():
+        raise FileNotFoundError(f"Missing Magic Tcl script: {script_path}")
     proc = subprocess.run(
-        [MAGIC, "-dnull", "-noconsole", "-rcfile", str(RCFILE), str(script)],
+        [MAGIC, "-dnull", "-noconsole", "-rcfile", str(RCFILE), str(script_path)],
         cwd=cwd,
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         timeout=timeout,
@@ -99,5 +109,10 @@ def netgen(layout: Path, top: str, ref: Path, out_log: Path, cwd: Path) -> subpr
         "source %s\n" % (layout, top, ref, top, NETGEN_SETUP, out_log, shim)
     )
     return subprocess.run(
-        [str(NETGENEXEC), str(script)], cwd=cwd, capture_output=True, text=True, timeout=1800
+        [str(NETGENEXEC), str(script)],
+        cwd=cwd,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=1800,
     )

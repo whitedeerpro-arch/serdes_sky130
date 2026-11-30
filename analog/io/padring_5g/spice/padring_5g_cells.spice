@@ -1,0 +1,248 @@
+* ==============================================================================
+* SKY130A Complete QFN-48 Non-HS Padring Cell Library (`padring_5g_pdk`)
+* SPICE Reference Netlists (1:1 LVS-Matched to Physical PDK Layouts)
+* ==============================================================================
+* Uniform 78.0 x 140.0 um QFN-48 Padring Cells (82.0 um pitch):
+*   1. serdes_5g_io_dig_in_pdk    : 1.8V Digital Input + 2kV ESD + 200R CDM + 6T Schmitt Buffer
+*   2. serdes_5g_io_dig_out_pdk   : 1.8V 8mA Tristate (oe) Digital Output + 2kV ESD
+*   3. serdes_5g_io_analog_pdk    : Low-Cap Analog / 250MHz REFCLK + 2kV ESD + 25R Series Tap
+*   4. serdes_5g_io_pwr_1v8_pdk   : 1.8V Power Pad (>42um M5/M4) + 2kV Reverse mvndiode
+*   5. serdes_5g_io_pwr_hv33_pdk  : 3.3V HV Power Pad + Built-In 5V Thick-Oxide RC BigFET Clamp
+*   6. serdes_5g_io_vss_pdk       : Low-L Ground Pad (>48um M5/M4) + Dense P+ Sub Taps
+*
+* NOTE on SKY130A ngspice-47 conventions (with `set ngbehavior=hsa`):
+*   - MOSFETs scale by total `w` and `nf` (e.g. w=80.0 l=0.18 nf=8 -> 8 fingers x 10 um).
+*   - Diodes use `area` in um^2, `pj` in um (4x 1x50 um -> area=200, pj=408).
+*   - Resistors `res_high_po_*` / `res_xhigh_po_*` use `l` in um (fixed width in model name).
+*   - `res_generic_po` uses `w` and `l` in um.
+*   - MIM caps `cap_mim_m3_1` use `w` and `l` in um.
+* ==============================================================================
+
+* --- Reusable 60x60 um Octagonal M5 Bondpad Model (~31 fF to VSS via Rsub) ---
+.subckt padring_oct60_pad pad vss cpad=31f rsub=120
+Cpad pad n_sub {cpad}
+Rsub n_sub vss {rsub}
+.ends padring_oct60_pad
+
+* --- Reusable JEDEC JS-001 2.0 kV HBM Pulse Source (100 pF / 1.5 kOhm / 4.5 uH) ---
+.subckt padring_hbm_2kv out ref v_zap=2000
+Chbm n_cap ref 100p ic={v_zap}
+Ssw  n_cap n_sw n_ctrl ref sw_hbm_pr
+Vctrl n_ctrl ref pulse(0 5 1n 0.2n 0.2n 1u 2u)
+Rhbm n_sw n_l 1500
+Lhbm n_l out 4.5u
+Cpar out ref 1p
+.model sw_hbm_pr sw(vt=2.5 vh=0.1 ron=0.1 roff=1e9)
+.ends padring_hbm_2kv
+
+* --- Reusable 2.0 kV Dual-Diode ESD (Standard PDK rs vs High-Injection TLP R_on) ---
+.subckt padring_esd_2kv_std node vdd vss
+Dn vss  node sky130_fd_pr__diode_pw2nd_11v0 area=200 pj=408
+Dp node vdd  sky130_fd_pr__diode_pd2nw_11v0 area=200 pj=408
+.ends padring_esd_2kv_std
+
+.subckt padring_esd_2kv_hi node vdd vss
+Rn_on vss  n_an 0.97922
+Dn    n_an node sky130_fd_pr__diode_pw2nd_11v0__no_rs area=200 pj=408
+Rp_on node p_an 0.86977
+Dp    p_an vdd  sky130_fd_pr__diode_pd2nw_11v0__no_rs area=200 pj=408
+.ends padring_esd_2kv_hi
+
+* ==============================================================================
+* CELL 1: serdes_5g_io_dig_in_pdk (1.8 V Digital Input + 2 kV ESD + 200R CDM + 6T Schmitt Buffer)
+* ==============================================================================
+.subckt serdes_5g_io_dig_in_pdk pad core_in vdd vss
+* Primary 2.0 kV HBM Dual-Diode ESD: 4x(1x50 um) mvndiode + 4x(1x50 um) mvpdiode
+Xesd pad vdd vss padring_esd_2kv_std
+
+* 200 Ohm CDM Isolation Resistor: wide 5.73 um high-poly (rcon=68 + 2.35*56.5 = 200.7 Ohm)
+Xrcdm pad pad_cdm vss sky130_fd_pr__res_high_po_5p73 l=2.35
+
+* Secondary CDM Clamp Diodes: 1x(1x16 um) mvndiode + 1x(1x16 um) mvpdiode
+Dcdm_n vss     pad_cdm sky130_fd_pr__diode_pw2nd_11v0 area=16 pj=34
+Dcdm_p pad_cdm vdd     sky130_fd_pr__diode_pd2nw_11v0 area=16 pj=34
+
+* Stage 1: 6-Transistor CMOS Schmitt Trigger Inverter (pad_cdm -> n_sch, ~200 mV hysteresis)
+* PMOS stack: vdd --[Xp1a]--> p_mid --[Xp1b]--> n_sch; feedback Xp_fb: p_mid -> vss (gate=n_sch)
+Xp1a  p_mid pad_cdm vdd   vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xp1b  n_sch pad_cdm p_mid vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xp_fb vss   n_sch   p_mid vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+* NMOS stack: vss --[Xn1a]--> n_mid --[Xn1b]--> n_sch; feedback Xn_fb: n_mid -> vdd (gate=n_sch)
+Xn1a  n_mid pad_cdm vss   vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xn1b  n_sch pad_cdm n_mid vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xn_fb vdd   n_sch   n_mid vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+
+* Stage 2: Crisp Core Output Buffer Inverter (n_sch -> core_in, drives 50 fF in < 0.15 ns!)
+Xp2 core_in n_sch vdd vdd sky130_fd_pr__pfet_01v8 w=8.0 l=0.18 nf=4
+Xn2 core_in n_sch vss vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+.ends serdes_5g_io_dig_in_pdk
+
+* High-injection TLP R_on variant of Cell 1 (identical circuit, realistic TLP diode R_on)
+.subckt serdes_5g_io_dig_in_hi pad core_in vdd vss
+Xesd pad vdd vss padring_esd_2kv_hi
+Xrcdm pad pad_cdm vss sky130_fd_pr__res_high_po_5p73 l=2.35
+Rn_c vss n_ca 12.24
+Dcdm_n n_ca pad_cdm sky130_fd_pr__diode_pw2nd_11v0__no_rs area=16 pj=34
+Rp_c pad_cdm p_ca 10.87
+Dcdm_p p_ca vdd sky130_fd_pr__diode_pd2nw_11v0__no_rs area=16 pj=34
+Xp1a  p_mid pad_cdm vdd   vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xp1b  n_sch pad_cdm p_mid vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xp_fb vss   n_sch   p_mid vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+Xn1a  n_mid pad_cdm vss   vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xn1b  n_sch pad_cdm n_mid vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xn_fb vdd   n_sch   n_mid vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+Xp2 core_in n_sch vdd vdd sky130_fd_pr__pfet_01v8 w=8.0 l=0.18 nf=4
+Xn2 core_in n_sch vss vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+.ends serdes_5g_io_dig_in_hi
+
+* ==============================================================================
+* CELL 2: serdes_5g_io_dig_out_pdk (1.8 V 8 mA Tristate Digital Output + 2 kV ESD)
+* ==============================================================================
+* oe=1 drives pad=core_out (non-inverting, ~8 mA); oe=0 Hi-Z (< 0.5 uA FF 85C)
+.subckt serdes_5g_io_dig_out_pdk pad core_out oe vdd vss
+* Primary 2.0 kV HBM Dual-Diode ESD
+Xesd pad vdd vss padring_esd_2kv_std
+
+* Input isolation inverters (tiny < 6 fF core load)
+Xid_p d_b  core_out vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+Xid_n d_b  core_out vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+Xio_p oe_b oe       vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+Xio_n oe_b oe       vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+Xob_p oe_i oe_b     vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xob_n oe_i oe_b     vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+
+* P-path: p_pre = NOR2(d_b, oe_b) = core_out AND oe -> pgate = INV(p_pre) = NOT(core_out AND oe)
+Xnor_p1 p_s   d_b   vdd vdd sky130_fd_pr__pfet_01v8 w=6.0 l=0.18 nf=2
+Xnor_p2 p_pre oe_b  p_s vdd sky130_fd_pr__pfet_01v8 w=6.0 l=0.18 nf=2
+Xnor_n1 p_pre d_b   vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xnor_n2 p_pre oe_b  vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+
+* N-path: n_pre = NAND2(d_b, oe_i) = NOT((NOT core_out) AND oe) -> ngate = INV(n_pre) = (NOT core_out) AND oe
+Xnd_p1 n_pre d_b  vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_p2 n_pre oe_i vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_n1 n_pre d_b  n_s vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_n2 n_s   oe_i vss vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+
+* Slew-controlled pre-driver inverters
+Xpdrv_p pgate p_pre vdd vdd sky130_fd_pr__pfet_01v8 w=16.0 l=0.18 nf=4
+Xpdrv_n pgate p_pre vss vss sky130_fd_pr__nfet_01v8 w=8.0  l=0.18 nf=2
+Xndrv_p ngate n_pre vdd vdd sky130_fd_pr__pfet_01v8 w=10.0 l=0.18 nf=2
+Xndrv_n ngate n_pre vss vss sky130_fd_pr__nfet_01v8 w=6.0  l=0.18 nf=2
+
+* 8 mA Push-Pull Output Driver (PMOS W=80 um / NMOS W=40 um, L=0.18 um)
+Xout_p pad pgate vdd vdd sky130_fd_pr__pfet_01v8 w=80.0 l=0.18 nf=8
+Xout_n pad ngate vss vss sky130_fd_pr__nfet_01v8 w=40.0 l=0.18 nf=4
+.ends serdes_5g_io_dig_out_pdk
+
+.subckt serdes_5g_io_dig_out_hi pad core_out oe vdd vss
+Xesd pad vdd vss padring_esd_2kv_hi
+Xid_p d_b  core_out vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+Xid_n d_b  core_out vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+Xio_p oe_b oe       vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.18 nf=1
+Xio_n oe_b oe       vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.18 nf=1
+Xob_p oe_i oe_b     vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xob_n oe_i oe_b     vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xnor_p1 p_s   d_b   vdd vdd sky130_fd_pr__pfet_01v8 w=6.0 l=0.18 nf=2
+Xnor_p2 p_pre oe_b  p_s vdd sky130_fd_pr__pfet_01v8 w=6.0 l=0.18 nf=2
+Xnor_n1 p_pre d_b   vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xnor_n2 p_pre oe_b  vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.18 nf=1
+Xnd_p1 n_pre d_b  vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_p2 n_pre oe_i vdd vdd sky130_fd_pr__pfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_n1 n_pre d_b  n_s vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+Xnd_n2 n_s   oe_i vss vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.18 nf=2
+Xpdrv_p pgate p_pre vdd vdd sky130_fd_pr__pfet_01v8 w=16.0 l=0.18 nf=4
+Xpdrv_n pgate p_pre vss vss sky130_fd_pr__nfet_01v8 w=8.0  l=0.18 nf=2
+Xndrv_p ngate n_pre vdd vdd sky130_fd_pr__pfet_01v8 w=10.0 l=0.18 nf=2
+Xndrv_n ngate n_pre vss vss sky130_fd_pr__nfet_01v8 w=6.0  l=0.18 nf=2
+Xout_p pad pgate vdd vdd sky130_fd_pr__pfet_01v8 w=80.0 l=0.18 nf=8
+Xout_n pad ngate vss vss sky130_fd_pr__nfet_01v8 w=40.0 l=0.18 nf=4
+.ends serdes_5g_io_dig_out_hi
+
+* ==============================================================================
+* CELL 3: serdes_5g_io_analog_pdk (Low-Cap Analog / 250 MHz REFCLK ESD Pad)
+* ==============================================================================
+.subckt serdes_5g_io_analog_pdk pad core_a vdd vss
+Xesd pad vdd vss padring_esd_2kv_std
+* 25 Ohm wide ESD-safe low-C series poly tap (48.2 Ohm/sq * 1.65 / 3.20 = 24.85 Ohm)
+Xrser pad core_a sky130_fd_pr__res_generic_po w=3.20 l=1.65
+.ends serdes_5g_io_analog_pdk
+
+.subckt serdes_5g_io_analog_hi pad core_a vdd vss
+Xesd pad vdd vss padring_esd_2kv_hi
+Xrser pad core_a sky130_fd_pr__res_generic_po w=3.20 l=1.65
+.ends serdes_5g_io_analog_hi
+
+* ==============================================================================
+* CELL 4: serdes_5g_io_pwr_1v8_pdk (1.8 V Power Bondpad + Reverse mvndiode)
+* ==============================================================================
+.subckt serdes_5g_io_pwr_1v8_pdk vdd vss
+* Reverse-protection 2.0 kV mvndiode (vss -> vdd) for cross-rail ESD return
+Dn_rev vss vdd sky130_fd_pr__diode_pw2nd_11v0 area=200 pj=408
+.ends serdes_5g_io_pwr_1v8_pdk
+
+* ==============================================================================
+* CELL 5: serdes_5g_io_pwr_hv33_pdk (3.3 V HV Power Pad + 5 V Thick-Oxide RC BigFET Clamp)
+* ==============================================================================
+.subckt serdes_5g_io_pwr_hv33_pdk vin_3v3 vss
+* --- 1. Linear MIM RC Timer (tau ~ 1.2 us: R_rc ~ 700 kOhm, C_mim ~ 1.78 pF) ---
+* 4 x 30 um xhigh_po_0p35 (purely passive, zero DC leakage, ultra-compact)
+Xr1 vin_3v3 rc_a   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr2 rc_a    rc_b   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr3 rc_b    rc_c   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr4 rc_c    rc_mid vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+
+* 2 x (21 x 21 um) linear MIM capacitors (1.79 pF, stacked on M3/M4 over timer/trigger bay!)
+Xcm1 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+Xcm2 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+
+* --- 2. Skewed 3-Stage 5 V Thick-Oxide Trigger Inverter Chain ---
+* Stage 1 (NMOS-skewed V_M ~ 0.32*VDD -> zero 10 us ramp false trigger + > 450 ns HBM hold!)
+Xp1 n1 rc_mid vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=1.0  l=1.00 nf=1
+Xn1 n1 rc_mid vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=4.0  l=0.50 nf=2
+
+* Stage 2 (balanced high-gain)
+Xp2 n2 n1 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=8.0  l=0.50 nf=2
+Xn2 n2 n1 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=8.0  l=0.50 nf=2
+
+* Stage 3 (PMOS-strong BigFET gate driver -> < 1.5 ns HBM turn-on!)
+Xp3 gate_big n2 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=48.0 l=0.50 nf=12
+Xn3 gate_big n2 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=24.0 l=0.50 nf=6
+
+* --- 3. 5 V Thick-Oxide BigFET Main Clamp (W_tot = 1600 um, L = 0.50 um) ---
+* 4 banks x 20 fingers x 20.0 um (exact ad/pd from Magic extraction: ad=5.22e-12 per finger!)
+Xbig1 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig2 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig3 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig4 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+
+* Explicit reverse-protection 2.0 kV mvndiode (vss -> vin_3v3) for rock-solid negative HBM clamping!
+Dn_rev vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 area=200 pj=408
+.ends serdes_5g_io_pwr_hv33_pdk
+
+.subckt serdes_5g_io_pwr_hv33_hi vin_3v3 vss
+Xr1 vin_3v3 rc_a   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr2 rc_a    rc_b   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr3 rc_b    rc_c   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr4 rc_c    rc_mid vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xcm1 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+Xcm2 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+Xp1 n1 rc_mid vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=1.0  l=1.00 nf=1
+Xn1 n1 rc_mid vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=4.0  l=0.50 nf=2
+Xp2 n2 n1 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=8.0  l=0.50 nf=2
+Xn2 n2 n1 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=8.0  l=0.50 nf=2
+Xp3 gate_big n2 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=48.0 l=0.50 nf=12
+Xn3 gate_big n2 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=24.0 l=0.50 nf=6
+Xbig1 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig2 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig3 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Xbig4 vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=400.0 l=0.50 nf=20
+Rn_rev vss n_ra 0.97922
+Dn_rev n_ra vin_3v3 sky130_fd_pr__diode_pw2nd_11v0__no_rs area=200 pj=408
+.ends serdes_5g_io_pwr_hv33_hi
+
+* ==============================================================================
+* CELL 6: serdes_5g_io_vss_pdk (Low-Inductance Ground Bondpad + P+ Sub Taps)
+* ==============================================================================
+.subckt serdes_5g_io_vss_pdk vss
+* Pure M5/M4 >=48 um low-R/low-L ground trunk + dense P+ substrate taps (zero active devices)
+.ends serdes_5g_io_vss_pdk

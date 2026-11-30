@@ -1,0 +1,141 @@
+* NGSPICE file created from serdes_5g_io_pwr_hv33_pdk.ext - technology: sky130A
+
+.subckt serdes_5g_io_pwr_hv33_pdk vin_3v3 vss
+X0 a_1414_24184# a_1248_17784# vss sky130_fd_pr__res_xhigh_po_0p35 l=30
+X1 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X2 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=5.8 ps=40.58 w=20 l=0.5
+X3 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=5.8 ps=40.58 w=20 l=0.5
+X4 a_4781_22500# a_4011_18300# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X5 vin_3v3 a_916_17784# vss sky130_fd_pr__res_xhigh_po_0p35 l=30
+X6 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X7 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X8 a_1414_24184# vss sky130_fd_pr__cap_mim_m3_1 l=21 w=21
+X9 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=5.8 pd=40.58 as=2.9 ps=20.29 w=20 l=0.5
+X10 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=5.8 ps=40.58 w=20 l=0.5
+X11 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X12 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X13 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X14 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X15 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X16 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=0.5
+X17 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=5.8 pd=40.58 as=2.9 ps=20.29 w=20 l=0.5
+X18 a_4011_18300# a_2971_18500# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=0.5
+X19 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X20 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=5.8 pd=40.58 as=2.9 ps=20.29 w=20 l=0.5
+X21 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X22 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X23 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X24 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X25 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X26 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X27 a_1082_24184# a_916_17784# vss sky130_fd_pr__res_xhigh_po_0p35 l=30
+X28 a_1082_24184# a_1248_17784# vss sky130_fd_pr__res_xhigh_po_0p35 l=30
+X29 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X30 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X31 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X32 vss a_4011_18300# a_4781_22500# vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X33 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X34 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X35 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X36 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=5.8 pd=40.58 as=2.9 ps=20.29 w=20 l=0.5
+X37 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X38 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X39 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X40 a_4781_22500# a_4011_18300# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X41 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X42 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X43 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X44 vin_3v3 a_2971_18500# a_4011_18300# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=0.5
+X45 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X46 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X47 a_1414_24184# vss sky130_fd_pr__cap_mim_m3_1 l=21 w=21
+X48 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X49 a_4011_18300# a_2971_18500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=0.5
+X50 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X51 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X52 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X53 vss a_4011_18300# a_4781_22500# vss sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=0.5
+X54 a_2971_18500# a_1414_24184# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=0.5
+X55 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X56 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X57 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X58 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X59 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X60 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X61 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X62 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X63 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X64 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X65 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X66 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X67 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X68 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X69 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X70 vss a_2971_18500# a_4011_18300# vss sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=0.5
+X71 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X72 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X73 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X74 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X75 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X76 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X77 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X78 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X79 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X80 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X81 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X82 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X83 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X84 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=0.5
+X85 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X86 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X87 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X88 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X89 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X90 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X91 a_4781_22500# a_4011_18300# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X92 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X93 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X94 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X95 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X96 a_2971_18500# a_1414_24184# vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=1
+X97 vin_3v3 a_4011_18300# a_4781_22500# vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X98 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X99 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X100 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X101 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X102 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X103 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X104 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X105 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X106 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X107 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=5.8 ps=40.58 w=20 l=0.5
+X108 a_4781_22500# a_4011_18300# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=0.5
+X109 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X110 vin_3v3 a_4781_22500# vss vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X111 vss a_1414_24184# a_2971_18500# vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.29 ps=2.29 w=2 l=0.5
+X112 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+X113 vss a_4011_18300# a_4781_22500# vss sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=0.5
+X114 vss a_4781_22500# vin_3v3 vss sky130_fd_pr__nfet_g5v0d10v5 ad=2.9 pd=20.29 as=2.9 ps=20.29 w=20 l=0.5
+C0 a_1082_24184# vin_3v3 0.16657f
+C1 a_1082_24184# a_1414_24184# 0.1611f
+C2 a_1414_24184# vin_3v3 2.59469f
+C3 a_2971_18500# vin_3v3 1.62669f
+C4 a_1414_24184# a_2971_18500# 0.78139f
+C5 a_4781_22500# vin_3v3 79.9761f
+C6 a_1414_24184# a_4781_22500# 0.23637f
+C7 a_4781_22500# a_2971_18500# 0.00264f
+C8 a_4011_18300# vin_3v3 4.82998f
+C9 a_1414_24184# a_4011_18300# 0.26027f
+C10 a_4011_18300# a_2971_18500# 0.89028f
+C11 a_1248_17784# a_916_17784# 0.15247f
+C12 a_4781_22500# a_4011_18300# 2.68127f
+C13 vin_3v3 vss 0.34199p
+C14 a_4781_22500# vss 0.10408p
+C15 a_4011_18300# vss 8.11536f
+C16 a_2971_18500# vss 5.68841f
+C17 a_1414_24184# vss 86.83611f
+C18 a_1248_17784# vss 0.61648f
+C19 a_1082_24184# vss 0.46089f
+C20 a_916_17784# vss 0.6074f
+.ends
+

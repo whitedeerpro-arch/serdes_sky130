@@ -1,0 +1,135 @@
+* NGSPICE file created from serdes_5g_io_dig_out_pdk.ext - technology: sky130A
+
+.subckt serdes_5g_io_dig_out_pdk pad vss core_out oe vdd
+X0 a_3218_23800# core_out vss vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.18
+X1 vss a_4870_25600# a_7835_23700# vss sky130_fd_pr__nfet_01v8 ad=0.59 pd=4.59 as=0.3 ps=2.3 w=2 l=0.18
+X2 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X3 vss pad sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X4 pad vdd sky130_fd_pr__diode_pd2nw_11v0 perim=1.02e+08 area=5e+13
+X5 vdd a_4870_25600# a_7930_23700# vdd sky130_fd_pr__pfet_01v8 ad=0.59 pd=4.59 as=0.3 ps=2.3 w=2 l=0.18
+X6 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X7 vss a_4437_21646# pad vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X8 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=1.475 pd=10.59 as=0.75 ps=5.3 w=5 l=0.18
+X9 pad a_4437_21646# vss vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X10 pad vdd sky130_fd_pr__diode_pd2nw_11v0 perim=1.02e+08 area=5e+13
+X11 a_9453_21646# a_5918_23700# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.6 pd=4.3 as=1.18 ps=8.59 w=4 l=0.18
+X12 a_4018_23800# oe vss vss sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.18
+X13 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X14 a_4870_25600# a_4018_23800# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.3 pd=2.3 as=0.59 ps=4.59 w=2 l=0.18
+X15 a_9453_21646# a_5918_23700# vss vss sky130_fd_pr__nfet_01v8 ad=0.6 pd=4.3 as=1.18 ps=8.59 w=4 l=0.18
+X16 a_3218_23800# core_out vdd vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.18
+X17 vdd a_5918_23700# a_9453_21646# vdd sky130_fd_pr__pfet_01v8 ad=0.6 pd=4.3 as=0.6 ps=4.3 w=4 l=0.18
+X18 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X19 vss a_5918_23700# a_9453_21646# vss sky130_fd_pr__nfet_01v8 ad=1.18 pd=8.59 as=0.6 ps=4.3 w=4 l=0.18
+X20 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X21 vdd a_4018_23800# a_4870_25600# vdd sky130_fd_pr__pfet_01v8 ad=0.59 pd=4.59 as=0.3 ps=2.3 w=2 l=0.18
+X22 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X23 pad vdd sky130_fd_pr__diode_pd2nw_11v0 perim=1.02e+08 area=5e+13
+X24 a_9453_21646# a_5918_23700# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.6 pd=4.3 as=0.6 ps=4.3 w=4 l=0.18
+X25 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X26 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X27 a_4437_21646# a_7930_23700# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=1.475 ps=10.59 w=5 l=0.18
+X28 pad a_4437_21646# vss vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=1.475 ps=10.59 w=5 l=0.18
+X29 pad a_4437_21646# vss vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X30 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X31 vss a_4437_21646# pad vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X32 a_5870_25500# a_3218_23800# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.45 pd=3.3 as=0.885 ps=6.59 w=3 l=0.18
+X33 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X34 pad vdd sky130_fd_pr__diode_pd2nw_11v0 perim=1.02e+08 area=5e+13
+X35 a_4018_23800# oe vdd vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.18
+X36 vdd a_7930_23700# a_4437_21646# vdd sky130_fd_pr__pfet_01v8 ad=1.475 pd=10.59 as=0.75 ps=5.3 w=5 l=0.18
+X37 a_5918_23700# a_3218_23800# vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.18
+X38 vss a_4437_21646# pad vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X39 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X40 a_4870_25600# a_4018_23800# vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.18
+X41 vss pad sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X42 vdd a_3218_23800# a_5870_25500# vdd sky130_fd_pr__pfet_01v8 ad=0.885 pd=6.59 as=0.45 ps=3.3 w=3 l=0.18
+X43 a_5918_23700# a_4018_23800# a_5870_25500# vdd sky130_fd_pr__pfet_01v8 ad=0.45 pd=3.3 as=0.885 ps=6.59 w=3 l=0.18
+X44 a_7930_23700# a_3218_23800# a_7835_23700# vss sky130_fd_pr__nfet_01v8 ad=0.3 pd=2.3 as=0.59 ps=4.59 w=2 l=0.18
+X45 a_7930_23700# a_3218_23800# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.3 pd=2.3 as=0.59 ps=4.59 w=2 l=0.18
+X46 a_5918_23700# a_4018_23800# vss vss sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.18
+X47 vdd a_5918_23700# a_9453_21646# vdd sky130_fd_pr__pfet_01v8 ad=1.18 pd=8.59 as=0.6 ps=4.3 w=4 l=0.18
+X48 a_7835_23700# a_3218_23800# a_7930_23700# vss sky130_fd_pr__nfet_01v8 ad=0.59 pd=4.59 as=0.3 ps=2.3 w=2 l=0.18
+X49 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X50 vss pad sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X51 a_5870_25500# a_4018_23800# a_5918_23700# vdd sky130_fd_pr__pfet_01v8 ad=0.885 pd=6.59 as=0.45 ps=3.3 w=3 l=0.18
+X52 a_4437_21646# a_7930_23700# vss vss sky130_fd_pr__nfet_01v8 ad=0.45 pd=3.3 as=0.885 ps=6.59 w=3 l=0.18
+X53 vdd a_3218_23800# a_7930_23700# vdd sky130_fd_pr__pfet_01v8 ad=0.59 pd=4.59 as=0.3 ps=2.3 w=2 l=0.18
+X54 a_7835_23700# a_4870_25600# vss vss sky130_fd_pr__nfet_01v8 ad=0.3 pd=2.3 as=0.59 ps=4.59 w=2 l=0.18
+X55 vss a_4437_21646# pad vss sky130_fd_pr__nfet_01v8 ad=1.475 pd=10.59 as=0.75 ps=5.3 w=5 l=0.18
+X56 vss pad sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+X57 a_7930_23700# a_4870_25600# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.3 pd=2.3 as=0.59 ps=4.59 w=2 l=0.18
+X58 pad a_9453_21646# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=1.475 ps=10.59 w=5 l=0.18
+X59 vss a_7930_23700# a_4437_21646# vss sky130_fd_pr__nfet_01v8 ad=0.885 pd=6.59 as=0.45 ps=3.3 w=3 l=0.18
+X60 pad a_4437_21646# vss vss sky130_fd_pr__nfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X61 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+X62 vdd a_9453_21646# pad vdd sky130_fd_pr__pfet_01v8 ad=0.75 pd=5.3 as=0.75 ps=5.3 w=5 l=0.18
+C0 a_7930_23700# a_7835_23700# 0.5052f
+C1 a_7930_23700# a_4018_23800# 0
+C2 vdd a_5918_23700# 1.7483f
+C3 a_7930_23700# a_4437_21646# 0.50156f
+C4 a_5870_25500# a_5918_23700# 0.53302f
+C5 pad a_9453_21646# 1.43664f
+C6 vdd a_5870_25500# 1.20631f
+C7 a_7835_23700# a_5918_23700# 0.01383f
+C8 vdd a_7835_23700# 0.00771f
+C9 vdd core_out 0.97222f
+C10 a_5918_23700# a_4018_23800# 0.18042f
+C11 vdd a_4018_23800# 1.39626f
+C12 a_4437_21646# a_5918_23700# 0.00684f
+C13 vdd a_4437_21646# 1.54276f
+C14 core_out a_5870_25500# 0
+C15 a_4870_25600# oe 0.00398f
+C16 a_5870_25500# a_4018_23800# 0.0999f
+C17 a_7835_23700# a_4018_23800# 0
+C18 core_out a_4018_23800# 0
+C19 a_7835_23700# a_4437_21646# 0.00309f
+C20 a_4870_25600# a_3218_23800# 0.36529f
+C21 a_4437_21646# a_4018_23800# 0
+C22 vdd pad 38.8616f
+C23 a_7930_23700# oe 0.0023f
+C24 a_7930_23700# a_3218_23800# 0.16309f
+C25 pad a_4437_21646# 0.77361f
+C26 oe a_5918_23700# 0.00103f
+C27 vdd oe 1.79357f
+C28 oe a_5870_25500# 0.00413f
+C29 a_3218_23800# a_5918_23700# 0.22979f
+C30 vdd a_3218_23800# 1.42247f
+C31 oe core_out 0.52441f
+C32 oe a_4018_23800# 0.25903f
+C33 a_4870_25600# a_9453_21646# 0
+C34 a_3218_23800# a_5870_25500# 0.10559f
+C35 a_7835_23700# a_3218_23800# 0.07999f
+C36 a_3218_23800# core_out 0.20026f
+C37 a_3218_23800# a_4018_23800# 0.70787f
+C38 a_4870_25600# a_7930_23700# 0.12837f
+C39 a_3218_23800# a_4437_21646# 0.00264f
+C40 a_7930_23700# a_9453_21646# 0.1772f
+C41 a_4870_25600# a_5918_23700# 0.33496f
+C42 a_4870_25600# vdd 1.29817f
+C43 a_9453_21646# a_5918_23700# 0.46912f
+C44 a_4870_25600# a_5870_25500# 0.01046f
+C45 vdd a_9453_21646# 5.3894f
+C46 a_4870_25600# a_7835_23700# 0.07209f
+C47 a_4870_25600# a_4018_23800# 0.62982f
+C48 a_7930_23700# a_5918_23700# 0.31784f
+C49 a_4870_25600# a_4437_21646# 0.00169f
+C50 vdd a_7930_23700# 2.58768f
+C51 oe a_3218_23800# 0.12325f
+C52 a_7930_23700# a_5870_25500# 0
+C53 a_9453_21646# a_4437_21646# 0.3024f
+C54 pad vss 72.0481f
+C55 oe vss 2.37336f
+C56 core_out vss 2.76656f
+C57 vdd vss 0.19317p
+C58 a_7835_23700# vss 0.87956f
+C59 a_4437_21646# vss 7.03473f
+C60 a_9453_21646# vss 2.18478f
+C61 a_5870_25500# vss 0.09663f
+C62 a_4870_25600# vss 1.83627f
+C63 a_4018_23800# vss 1.96537f
+C64 a_3218_23800# vss 3.23468f
+C65 a_5918_23700# vss 2.72693f
+C66 a_7930_23700# vss 2.19438f
+.ends
+

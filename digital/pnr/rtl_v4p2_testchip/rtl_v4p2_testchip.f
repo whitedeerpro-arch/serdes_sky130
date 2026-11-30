@@ -1,0 +1,24 @@
+// RTL filelist for serdes_digital_top_v4_testchip (v4p2_testchip: wraps unmodified rtl_v4_32b!)
+digital/pnr/rtl_v4_32b/mon_sync.sv
+digital/pnr/rtl_v4_32b/mon_persist.sv
+digital/pnr/rtl_v4_32b/pll_startup_supervisor.sv
+digital/pnr/rtl_v4_32b/pll_coarse_ctrl.sv
+digital/pnr/rtl_v4_32b/pll_lock_detect.sv
+digital/pnr/rtl_v4_32b/pll_control_top.sv
+digital/pnr/rtl_v4_32b/async_word_fifo_32.sv
+digital/pnr/rtl_v4_32b/tx_ingress_control_32.sv
+digital/pnr/rtl_v4_32b/rx_word_map.sv
+digital/pnr/rtl_v4_32b/rx_pack_16to32.sv
+digital/pnr/rtl_v4_32b/rx_word_align32.sv
+digital/pnr/rtl_v4_32b/rx_word_host_32.sv
+digital/pnr/rtl_v4_32b/bbpd_window_vote32.sv
+digital/pnr/rtl_v4_32b/cdr_phase_frequency_v4.sv
+digital/pnr/rtl_v4_32b/pi_step_commutator.sv
+digital/pnr/rtl_v4_32b/rx_cdr_loop_v4.sv
+digital/pnr/rtl_v4_32b/serdes_digital_top_v4.sv
+digital/pnr/rtl_v4p2_testchip/spi_csr_slave.sv
+digital/pnr/rtl_v4p2_testchip/prbs32_gen.sv
+digital/pnr/rtl_v4p2_testchip/tc_rx_pack.sv
+digital/pnr/rtl_v4p2_testchip/ber_snap_bank.sv
+digital/pnr/rtl_v4p2_testchip/prbs32_chk_ber42.sv
+digital/pnr/rtl_v4p2_testchip/serdes_digital_top_v4_testchip.sv

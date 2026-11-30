@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-11-30T02:15:56+0800",
+  "macros": {
+    "refclk_rx_250m_pdk": {
+      "cell": "refclk_rx_250m_pdk",
+      "all_gates_passed": true,
+      "drc_total": 0,
+      "drc_rules": [],
+      "floating_poly": 0,
+      "lvs_ok": true,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "lvs_disconnected": [],
+      "exported_ports": [
+        "ref_p",
+        "ref_n",
+        "ref_clk_out",
+        "vdd",
+        "vss"
+      ],
+      "port_order_ok": true,
+      "rc_ok": true,
+      "rc_summary": {
+        "method": "Magic native reduced RC",
+        "threshold_ohm": 1,
+        "minres_ohm": 1,
+        "resistor_count": 1648,
+        "resistor_nets": [
+          "a_1091_5360#",
+          "a_1149_5235#",
+          "a_1219_5360#",
+          "a_1475_2840#",
+          "a_2841_8554#",
+          "ref_n",
+          "ref_p",
+          "vdd",
+          "vss"
+        ],
+        "devices_preserved": true,
+        "cpex_sha256": "ee3ef9f1d58c8414593c707f48d7fe6285c954e5b0925e9832a39ede3ededee1",
+        "rcx_sha256": "9eca52a68ddfd41da1b99b41e4c3f26b96070cbd8a591d13287c1cb866d2dd49",
+        "limits": "Native extresist redistributes/grounds C on extracted nets; use alongside coupled CPEX, not as exact coupled-RC signoff"
+      },
+      "bbox_um": [
+        0.0,
+        0.0,
+        66.0,
+        49.0
+      ],
+      "size_um": [
+        66.0,
+        49.0
+      ],
+      "budget_um": [
+        75.0,
+        55.0
+      ],
+      "within_budget": true,
+      "area_um2": 3234.0,
+      "m5_pct": 0.0,
+      "metal_shares": {
+        "area_um2": {
+          "M1": 536.358,
+          "M2": 238.104,
+          "M3": 251.425,
+          "M4": 171.596,
+          "M5": 0.0
+        },
+        "total_metal_um2": 1197.483,
+        "share_pct": {
+          "M1": 44.8,
+          "M2": 19.9,
+          "M3": 21.0,
+          "M4": 14.3,
+          "M5": 0.0
+        }
+      },
+      "perimeter_pin_pct": 100.0,
+      "min_pin_pitch_um": 7.0,
+      "pins": {
+        "ref_p": {
+          "layer": "metal4",
+          "x_um": 29.5,
+          "y_um": 49.0,
+          "edge": "NORTH"
+        },
+        "ref_n": {
+          "layer": "metal4",
+          "x_um": 36.5,
+          "y_um": 49.0,
+          "edge": "NORTH"
+        },
+        "ref_clk_out": {
+          "layer": "metal4",
+          "x_um": 57.2,
+          "y_um": 0.0,
+          "edge": "SOUTH"
+        },
+        "vdd": {
+          "layer": "metal4",
+          "x_um": 66.0,
+          "y_um": 24.5,
+          "edge": "EAST"
+        },
+        "vss": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 24.5,
+          "edge": "WEST"
+        }
+      },
+      "extracted_models": {
+        "sky130_fd_pr__pfet_01v8_lvt": 74,
+        "sky130_fd_pr__pfet_01v8": 20,
+        "sky130_fd_pr__nfet_01v8_lvt": 62,
+        "sky130_fd_pr__res_high_po_5p73": 6,
+        "sky130_fd_pr__res_xhigh_po_0p69": 3,
+        "sky130_fd_pr__cap_mim_m3_1": 2,
+        "sky130_fd_pr__nfet_01v8": 14
+      },
+      "pex_port_caps_fF": {
+        "ref_p": {
+          "to_substrate_fF": 7.499,
+          "coupling_sum_fF": 34.142,
+          "total_node_fF": 41.641
+        },
+        "ref_n": {
+          "to_substrate_fF": 7.119,
+          "coupling_sum_fF": 33.806,
+          "total_node_fF": 40.926
+        },
+        "ref_clk_out": {
+          "to_substrate_fF": 1.398,
+          "coupling_sum_fF": 2.283,
+          "total_node_fF": 3.681
+        },
+        "vdd": {
+          "to_substrate_fF": 136.33,
+          "coupling_sum_fF": 46.636,
+          "total_node_fF": 182.966
+        }
+      },
+      "mag_sha256": "a327cf718e3cda73df9603af6d95dfa6b8fd12ce4684c71620e4eb20c7c6314f",
+      "png": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/aux_5g_20261129/layout_signoff/refclk_rx_250m_pdk/refclk_rx_250m_pdk.png"
+    },
+    "atest_mux_5g_pdk": {
+      "cell": "atest_mux_5g_pdk",
+      "all_gates_passed": true,
+      "drc_total": 0,
+      "drc_rules": [],
+      "floating_poly": 0,
+      "lvs_ok": true,
+      "lvs_match": true,
+      "lvs_property_errors": false,
+      "lvs_disconnected": [],
+      "exported_ports": [
+        "sel0",
+        "sel1",
+        "sel2",
+        "en",
+        "in_vbg",
+        "in_vcm",
+        "in_vddq",
+        "in_vdrv",
+        "in_vctrl",
+        "in_vssk",
+        "in_vnbias",
+        "aout",
+        "vdd",
+        "vss"
+      ],
+      "port_order_ok": true,
+      "rc_ok": true,
+      "rc_summary": {
+        "method": "Magic native reduced RC",
+        "threshold_ohm": 1,
+        "minres_ohm": 1,
+        "resistor_count": 1240,
+        "resistor_nets": [
+          "a_10875_4554#",
+          "a_10921_9400#",
+          "a_11991_8194#",
+          "a_1211_1100#",
+          "a_1211_3380#",
+          "a_12989_5874#",
+          "a_13511_5874#",
+          "a_1663_1336#",
+          "a_1811_1100#",
+          "a_1811_3380#",
+          "a_2291_3236#",
+          "a_3661_8174#",
+          "a_3675_4554#",
+          "a_3721_9400#",
+          "a_3779_8174#",
+          "a_4861_8174#",
+          "a_4875_4554#",
+          "a_4921_9400#",
+          "a_5011_3320#",
+          "a_6061_8174#",
+          "a_6075_4554#",
+          "a_6121_9400#",
+          "a_7261_8174#",
+          "a_7275_4554#",
+          "a_7321_9400#",
+          "a_7379_8174#",
+          "a_792_5414#",
+          "a_792_6174#",
+          "a_8475_4554#",
+          "a_8521_9400#",
+          "a_9675_4554#",
+          "a_9721_9400#",
+          "vdd",
+          "vss"
+        ],
+        "devices_preserved": true,
+        "cpex_sha256": "ca826b5cc7d20f2e2bd15e8bdcf60e8d440fa9d12a3ccabbd2f6dfece00e4a08",
+        "rcx_sha256": "3e2ad633869f6e262b1841d8e79810328ccbed183e95e41042a78ffc0bc0f386",
+        "limits": "Native extresist redistributes/grounds C on extracted nets; use alongside coupled CPEX, not as exact coupled-RC signoff"
+      },
+      "bbox_um": [
+        0.0,
+        0.0,
+        78.0,
+        51.6
+      ],
+      "size_um": [
+        78.0,
+        51.6
+      ],
+      "budget_um": [
+        80.0,
+        55.0
+      ],
+      "within_budget": true,
+      "area_um2": 4024.8,
+      "m5_pct": 0.0,
+      "metal_shares": {
+        "area_um2": {
+          "M1": 608.031,
+          "M2": 282.279,
+          "M3": 745.724,
+          "M4": 159.709,
+          "M5": 0.0
+        },
+        "total_metal_um2": 1795.743,
+        "share_pct": {
+          "M1": 33.9,
+          "M2": 15.7,
+          "M3": 41.5,
+          "M4": 8.9,
+          "M5": 0.0
+        }
+      },
+      "perimeter_pin_pct": 100.0,
+      "min_pin_pitch_um": 2.8,
+      "pins": {
+        "sel0": {
+          "layer": "metal4",
+          "x_um": 78.0,
+          "y_um": 39.6,
+          "edge": "EAST"
+        },
+        "sel1": {
+          "layer": "metal4",
+          "x_um": 78.0,
+          "y_um": 42.4,
+          "edge": "EAST"
+        },
+        "sel2": {
+          "layer": "metal4",
+          "x_um": 78.0,
+          "y_um": 45.2,
+          "edge": "EAST"
+        },
+        "en": {
+          "layer": "metal4",
+          "x_um": 78.0,
+          "y_um": 48.0,
+          "edge": "EAST"
+        },
+        "in_vbg": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 47.585,
+          "edge": "WEST"
+        },
+        "in_vcm": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 43.785,
+          "edge": "WEST"
+        },
+        "in_vddq": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 39.985,
+          "edge": "WEST"
+        },
+        "in_vdrv": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 36.185,
+          "edge": "WEST"
+        },
+        "in_vctrl": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 12.2,
+          "edge": "WEST"
+        },
+        "in_vssk": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 32.385,
+          "edge": "WEST"
+        },
+        "in_vnbias": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 28.585,
+          "edge": "WEST"
+        },
+        "aout": {
+          "layer": "metal4",
+          "x_um": 41.45,
+          "y_um": 0.0,
+          "edge": "SOUTH"
+        },
+        "vdd": {
+          "layer": "metal4",
+          "x_um": 78.0,
+          "y_um": 26.0,
+          "edge": "EAST"
+        },
+        "vss": {
+          "layer": "metal4",
+          "x_um": 0.0,
+          "y_um": 4.0,
+          "edge": "WEST"
+        }
+      },
+      "extracted_models": {
+        "sky130_fd_pr__nfet_01v8": 59,
+        "sky130_fd_pr__pfet_01v8": 84,
+        "sky130_fd_pr__nfet_01v8_lvt": 42,
+        "sky130_fd_pr__res_high_po_0p69": 7,
+        "sky130_fd_pr__pfet_01v8_lvt": 18,
+        "sky130_fd_pr__res_xhigh_po_0p69": 1,
+        "sky130_fd_pr__cap_mim_m3_1": 1
+      },
+      "pex_port_caps_fF": {
+        "sel0": {
+          "to_substrate_fF": 1.489,
+          "coupling_sum_fF": 7.009,
+          "total_node_fF": 8.498
+        },
+        "sel1": {
+          "to_substrate_fF": 1.29,
+          "coupling_sum_fF": 5.862,
+          "total_node_fF": 7.152
+        },
+        "sel2": {
+          "to_substrate_fF": 0.777,
+          "coupling_sum_fF": 3.814,
+          "total_node_fF": 4.591
+        },
+        "en": {
+          "to_substrate_fF": 0.552,
+          "coupling_sum_fF": 1.516,
+          "total_node_fF": 2.069
+        },
+        "in_vbg": {
+          "to_substrate_fF": 0.884,
+          "coupling_sum_fF": 0.249,
+          "total_node_fF": 1.133
+        },
+        "in_vcm": {
+          "to_substrate_fF": 0.685,
+          "coupling_sum_fF": 0.372,
+          "total_node_fF": 1.057
+        },
+        "in_vddq": {
+          "to_substrate_fF": 0.686,
+          "coupling_sum_fF": 0.372,
+          "total_node_fF": 1.058
+        },
+        "in_vdrv": {
+          "to_substrate_fF": 0.692,
+          "coupling_sum_fF": 0.368,
+          "total_node_fF": 1.059
+        },
+        "in_vctrl": {
+          "to_substrate_fF": 1.541,
+          "coupling_sum_fF": 1.159,
+          "total_node_fF": 2.7
+        },
+        "in_vssk": {
+          "to_substrate_fF": 0.692,
+          "coupling_sum_fF": 0.367,
+          "total_node_fF": 1.059
+        },
+        "in_vnbias": {
+          "to_substrate_fF": 0.808,
+          "coupling_sum_fF": 0.31,
+          "total_node_fF": 1.118
+        },
+        "aout": {
+          "to_substrate_fF": 3.66,
+          "coupling_sum_fF": 64.213,
+          "total_node_fF": 67.873
+        },
+        "vdd": {
+          "to_substrate_fF": 163.67,
+          "coupling_sum_fF": 60.002,
+          "total_node_fF": 223.672
+        }
+      },
+      "mag_sha256": "22e6a3b6efa104676186f5ecde1e203736ac6a9a1f10e820fe95748478185ef9",
+      "png": "/home/host/Desktop/workspace/simple_serdes_fork1/results/analog/io/aux_5g_20261129/layout_signoff/atest_mux_5g_pdk/atest_mux_5g_pdk.png"
+    }
+  }
+}

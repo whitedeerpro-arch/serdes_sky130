@@ -14,6 +14,14 @@
 
 一次登记包含：任务/执行者、具体可写文件、campaign 与输入身份、worker、时限/终点、启动/暂停/归还状态、续跑命令与下一步。临时借用先说明，不抢占或终止他人的进程；没有记录为仍有效的明确配额就先与集成者协调。
 
+## 活跃登记与交付（2026-11-30）
+
+- 2026-11-30 / Antigravity（Coordinator + 4 路隔离 subagent `13e96b79` / `295c2029` / `9bb89e10` / `b503c458`，**全部 `ngspice / magic / netgen / openroad` 已归还，实时 `0` 进程，状态：已完成**）/ **SKY130A QFN-48 5.0 Gb/s SerDes 完整流片测试片（`serdes_5g_testchip_pdk`）物理签核与版图批处理防卡死治理定制**（输入基线 `HEAD=22ca412`；严格零改动冻结 `v1.0/full_v8`、`v2_roomy/v2_compact`、`v3`、`v4p1`、`v5_pdk`、`v6_pdk`、`v6_r2_pdk`、`hs_io_5g_pdk`、`build_chip_top_5g{,_v3}_pdk.py`、`analyze_chip_5g{,_v3}_ir_em.py`、`plot_chip_top_5g{,_v3}_pdk.py` 与未提交 `verification/plotting/build_xhs_pack_20261126.py`）：
+  - **数字测试片顶层 `v4p2_testchip`（`digital/pnr/variants/hd_pnr_v4p2_testchip/`，已完成）**：`417.7×389.6 µm`、`9,936` 单元、`41.43 pF`、`155` 精确对齐端口，独立 20 MHz SPI + PRBS7/15/31 + 42b BER + `test_mode=1` 自启动（Verilator `8/8`），`DRT=0 / ANT=0 / CDC 0 / Magic DRC=0 / Netgen LVS=MATCH`；5G/4G TT & FF ±5% OCV Setup/Hold 全 MET，6 角 Hold 全 MET（诚实记录紧凑 `89%` 利用率下 SS 极端慢角 Setup 负裕量）。
+  - **辅助模拟前端 `aux_5g_pdk` & 定制 QFN-48 Padring 库 `padring_5g_pdk`（`analog/io/{aux_5g,padring_5g}/`，已完成）**：`refclk_rx_250m_pdk`（`66×49 µm`、`75.4 fs RMS`）+ `atest_mux_5g_pdk`（`78×51.6 µm`、`Vctrl` `9.1 fF` 缓冲）+ 6 颗统一 `78×140 µm` Padring 单元全部 `Magic drc(full)=0 / Netgen LVS=MATCH / rc_ok=True / CPEX & 2 kV HBM PASS`；对决官方 `sky130_ef_io` 面积 `-30.2%`、环深 `-33.6%`、隐式跨环总线 `0 vs 12`、模拟电容 `-64.5%`。
+  - **69 宏全片 QFN-48 集成、Magic/LVS 与 48 焊盘 2D FVM IR/EM 签核（`verification/layout/{build,analyze,plot}_chip_top_5g_testchip_pdk.py`，已完成）**：Die `1634 × 1259 µm = 2.057 mm²`（核心 `1064 × 684 µm`），155 块低 ESR v2 去耦瓦片（整片 `252.54 pF`）+ `10 µm` M1–M5 封环；Python 预检 `176/176` 信号 `0` 开/短/宽/距违例；**Magic `drc(full) = 0`**、合并 GDSII **`85.58 MB`**（SHA-256 `634e6fdf4f91…`）、层级 `ext2spice lvs` **`vco_int=True` & `73/73` 连通 & `38/38` 隔离**；48 焊盘 2D FVM 静态 IR/EM **`8/8` IR & `8/8` EM 全部 PASS**（TT `105.67 mA / 202.8 mW`，Peak `139.07 mA / 287.1 mW`，`VSS 14.79/15 mV`、`VDD_Q 23.27/25 mV`、`VDD_RX 37.31/40 mV`、`VDD_TX` 过孔 EM `95.3%`）。固定台账见 [serdes_5g_testchip_signoff_20261130.json](../../results/catalog/serdes_5g_testchip_signoff_20261130.json)。
+  - **版图工具管理定制（已完成）**：加固 [`verification/layout/magicutil.py`](../../verification/layout/magicutil.py)（从 `config/pdk.toml` 加载 PDK、`script.resolve()` + 文件存在校验、`stdin=subprocess.DEVNULL` 防 Magic/Netgen 交互挂起），片顶脚本内置 `--dump-drc` 与 Python 线宽/`via4`/子单元入侵预检，并将批处理纪律写入 `.agents/skills/sky130-analog-layout/SKILL.md` 与 `docs/status/workflow.md`。状态：已完成。
+
 ## 活跃登记与交付（2026-11-29）
 
 - 2026-11-29（晚）/ Antigravity（Coordinator + 2 路隔离 subagent `2deb60d8` & `9c4933e8`，**全部 `ngspice / magic / netgen / openEMS` 已归还，实时 `0` 进程，状态：已完成**）/ **TX v6 R2 紧凑重构（`-29.0%` 面积）与 5.0 Gb/s SerDes v3 完整全片物理签核（`serdes_5g_top_v3_pdk`）**（输入基线 `HEAD=cadb06e`；严格零改动冻结 `v2_roomy`、`v5_pdk`、`v6_pdk`、`v1.0`、`build_chip_top_5g_pdk.py`、`analyze_chip_5g_ir_em.py`、`plot_chip_top_5g_pdk.py` 与未提交 `verification/plotting/build_xhs_pack_20261126.py`）：

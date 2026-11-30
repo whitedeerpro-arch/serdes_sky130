@@ -36,6 +36,8 @@
 
 全机 `ngspice ≤ 4`；没有固定“每人四个”或永久 2+2 分割。开跑前核对[协作与资源登记](../work_packages/collaboration.md)和实时进程，由集成者安排 worker 与内存预算。长 campaign 按条件续跑、传真实 `t_end`、边界优先；健康检查用 `watch`，慢扫描先用 `audit` 区分超时/截断/中断/未启动。MC 保持样本、seed、chunk 与配对身份，测量复用公共库。具体命令见 [AGENTS.md](../../AGENTS.md) 和 [统计方法](../verification/statistics.md)。
 
+版图批处理（Magic / Netgen）统一经 [`verification/layout/magicutil.py`](../../verification/layout/magicutil.py) 调用（从 `config/pdk.toml` 读取 PDK 路径，强制校验脚本存在并挂载 `stdin=DEVNULL` 防交互挂起），禁止在 shell 双引号 heredoc 中拼装未转义 Tcl 变量直接调 `magic`；片顶/宏构建器在跑长 DRC 前先过 Python 几何预检（最小线宽、via 间距与子单元入侵）并支持 `--dump-drc` 导出坐标。
+
 ## 一次结果发布只更新必要位置
 
 先保存追加式运行与 `results/catalog/` 固定索引，再在对应模块设计文档写结论和适用边界。接受后更新 [current.md](current.md) 的该模块和证据链接；电路被采用才更新 `config/mainline_working_revision.toml` 或版本入口。随后只更新执行计划中对应任务、受影响的问题编号与工作台引用。不把同一段验证数字在所有汇总页各抄一遍；过程演进依赖 git 提交与标签历史，不再在工作树维护历史日志目录。

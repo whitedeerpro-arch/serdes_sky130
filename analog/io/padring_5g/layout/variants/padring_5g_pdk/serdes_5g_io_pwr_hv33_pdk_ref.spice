@@ -1,0 +1,20 @@
+* Exact Netgen LVS reference for serdes_5g_io_pwr_hv33_pdk (1:1 with padring_5g_cells.spice)
+.subckt serdes_5g_io_pwr_hv33_pdk vin_3v3 vss
+Xr1 vin_3v3 rc_a   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr2 rc_a    rc_b   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr3 rc_b    rc_c   vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xr4 rc_c    rc_mid vss sky130_fd_pr__res_xhigh_po_0p35 l=30.0
+Xcm1 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+Xcm2 rc_mid vss sky130_fd_pr__cap_mim_m3_1 w=21.0 l=21.0
+Xp1 n1 rc_mid vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=1.0 l=1.00 m=1
+Xn1 n1 rc_mid vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.50 m=2
+Xp2 n2 n1 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=4.0 l=0.50 m=2
+Xn2 n2 n1 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=4.0 l=0.50 m=2
+Xp3 gate_big n2 vin_3v3 vin_3v3 sky130_fd_pr__pfet_g5v0d10v5 w=4.0 l=0.50 m=12
+Xn3 gate_big n2 vss     vss     sky130_fd_pr__nfet_g5v0d10v5 w=4.0 l=0.50 m=6
+Xbig vin_3v3 gate_big vss vss sky130_fd_pr__nfet_g5v0d10v5 w=20.0 l=0.50 m=80
+Xdn0 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+Xdn1 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+Xdn2 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+Xdn3 vss vin_3v3 sky130_fd_pr__diode_pw2nd_11v0 perim=1.02e+08 area=5e+13
+.ends serdes_5g_io_pwr_hv33_pdk

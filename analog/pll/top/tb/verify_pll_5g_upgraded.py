@@ -18,7 +18,7 @@ Parts:
      calibrated VDD_Q PDN impedance matching stability_5g_20261126/summary.json
      (Z_dc=0.11 Ohm, Z_pk=41.89 Ohm @ 69.4 MHz, Z_250M=11.05 Ohm, Z_2.5G=1.35 Ohm).
 
-Resource policy: strictly 1 concurrent /opt/ngspice47/bin/ngspice process (num_threads=1).
+Resource policy: strictly 1 concurrent ngspice process (num_threads=1).
 Outputs consolidated signoff receipt to results/analog/pll/pll_5g_upgrade_20261127/summary.json.
 """
 from __future__ import annotations
@@ -39,9 +39,9 @@ from scipy.optimize import least_squares
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import spice  # noqa: E402
+from serdes_flow import project, spice  # noqa: E402
 
-PDK_LIB = Path("/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice")
+PDK_LIB = project.model_library()
 OUT_DIR = REPO / "results/analog/pll/pll_5g_upgrade_20261127"
 
 MACROS = {

@@ -218,8 +218,15 @@ def run_many(jobs, *, workers: int = 4, smoke: bool = True):
         return [f.result() for f in futures]
 
 
-def read_raw(path: Path):
-    """First plot of an ngspice raw file (binary, real data): (names, array)."""
+def read_raw(path: Path, *, allow_complex: bool = True):
+    """First plot of an ngspice binary raw file (real or complex data): (names, array).
+
+    Real plots return a ``float64`` array of shape ``(npts, nvar)``.
+    Complex plots (e.g. ``.ac`` with ``Flags: complex``) return a ``complex128``
+    array of shape ``(npts, nvar)`` decoded from interleaved ``<c16`` pairs,
+    unless ``allow_complex=False``.
+    """
+    path = Path(path)
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rb") as f:
         header, names = {}, []
@@ -227,7 +234,7 @@ def read_raw(path: Path):
             line = f.readline()
             if not line:
                 raise ValueError(f"{path}: no Binary: section")
-            text = line.decode("latin-1").rstrip("\n")
+            text = line.decode("latin-1").rstrip("\r\n")
             if text.startswith("Variables:"):
                 for _ in range(int(header["No. Variables"])):
                     names.append(f.readline().decode("latin-1").split()[1])
@@ -239,13 +246,22 @@ def read_raw(path: Path):
             else:
                 key, _, value = text.partition(":")
                 header[key.strip()] = value.strip()
-    if "complex" in header.get("Flags", ""):
+    is_complex = "complex" in header.get("Flags", "").lower()
+    if is_complex and not allow_complex:
         raise ValueError(f"{path}: complex raw data not supported")
     nvar = len(names)
-    values = np.frombuffer(payload, dtype="<f8")
+    if nvar == 0:
+        raise ValueError(f"{path}: no variables in raw header")
+    dtype = np.dtype("<c16") if is_complex else np.dtype("<f8")
+    row_bytes = nvar * dtype.itemsize
     # A raw file streamed through a FIFO reports 0 points; use the payload length.
-    npts = int(header.get("No. Points", 0)) or len(values) // nvar
-    return names, values[: npts * nvar].reshape(npts, nvar).copy()
+    npts_hdr = int(header.get("No. Points", 0))
+    npts = npts_hdr or len(payload) // row_bytes
+    needed = npts * row_bytes
+    if len(payload) < needed:
+        raise ValueError(f"{path}: truncated binary payload ({len(payload)} < {needed} bytes)")
+    values = np.frombuffer(payload[:needed], dtype=dtype)
+    return names, values.reshape(npts, nvar).copy()
 
 
 def has_waves(run_dir, name="waveforms") -> bool:
@@ -310,7 +326,8 @@ class Waves:
             self.data = np.loadtxt(path, skiprows=1)
         if self.data.ndim != 2 or self.data.shape[1] != len(self.names):
             raise ValueError(f"{path}: header has {len(self.names)} names, data {self.data.shape}")
-        if not (np.all(np.isfinite(self.data)) and np.all(np.diff(self.data[:, 0]) > 0)):
+        axis = self.data[:, 0].real if np.iscomplexobj(self.data) else self.data[:, 0]
+        if not (np.all(np.isfinite(self.data)) and np.all(np.diff(axis) > 0)):
             raise ValueError(f"{path}: non-finite values or non-increasing time")
         self.path = path
         self._col = {n: i for i, n in enumerate(self.names)}

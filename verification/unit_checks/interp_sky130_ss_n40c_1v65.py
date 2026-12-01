@@ -18,11 +18,15 @@ import tomllib
 import numpy as np
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
+from serdes_flow import project  # noqa: E402
+
 OUT_DIR = REPO / "results/digital/interp_ss_n40c_1v65_20261125"
-LIB_DIR = pathlib.Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib")
-SPICE_LIB = pathlib.Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice")
+LIB_DIR = project.stdcell_lib_dir()
+SPICE_LIB = project.stdcell_spice()
 OPENROAD = "/opt/eda_pnr/envs/pnr/bin/openroad"
-NGSPICE = "/opt/ngspice47/bin/ngspice"
+NGSPICE = project.ngspice()
 
 TABLE_RE = re.compile(
     r'\b(cell_rise|cell_fall|rise_transition|fall_transition|rise_constraint|fall_constraint)\s*\("([^"]+)"\)\s*\{([^{}]*?)\}',
@@ -330,8 +334,8 @@ def run_sta_comparison(interp_lib: pathlib.Path, label: str, work: pathlib.Path,
     tcl = OUT_DIR / f"sta_{label}.tcl"
     tcl.write_text(f"""
 define_corners ss100_1v60 ssn40_1v60 ssn40_1v65 ssn40_1v76 tt_1v80
-read_lef /home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
-read_lef /home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+read_lef {project.stdcell_tlef()}
+read_lef {project.stdcell_lef()}
 read_liberty -corner ss100_1v60 {LIB_DIR}/sky130_fd_sc_hd__ss_100C_1v60.lib
 read_liberty -corner ssn40_1v60 {LIB_DIR}/sky130_fd_sc_hd__ss_n40C_1v60.lib
 read_liberty -corner ssn40_1v65 {interp_lib}

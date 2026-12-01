@@ -42,12 +42,12 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification/top_cosim"))
 
-from serdes_flow import eye as sf_eye, spice as sf_spice, watch as sf_watch  # noqa: E402
+from serdes_flow import eye as sf_eye, project as sf_project, spice as sf_spice, watch as sf_watch  # noqa: E402
 from serdes_flow.waves import crossings  # noqa: E402
 import verify_5g_full_chain as v5g  # noqa: E402
 
-PDK = "/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice"
-NGSPICE = "/opt/ngspice47/bin/ngspice"
+PDK = str(sf_project.model_library())
+NGSPICE = sf_project.ngspice()
 
 TX_V5_PEX = REPO / "results/layout/tx_sst_v5_pdk/review/serdes_tx_sst_top_pdk/serdes_tx_sst_top_pdk_pex.spice"
 CTLE_W3_OPEN_PEX = REPO / "analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/serdes_rx_ctle_shunt_5g_w3_pdk_open_pex.spice"

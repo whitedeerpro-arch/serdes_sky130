@@ -12,10 +12,10 @@
 
 | 层级 | 目录 / 文件 | 角色 | 迁移到新项目时 |
 |---|---|---|---|
-| **工程底座（直接复用）** | `src/serdes_flow/` | 仿真执行器（`spice`/`corners`/`mc`/`watch`/`audit`/`balance`/`gmid`/`opt`）、环境诊断（`doctor`）与物理签核正式包（`layout/{pdk,runner,precheck,cmp_fill,audit}`） | 保留（可按需重命名顶层包名） |
-| **工程底座（直接复用）** | `.agents/skills/` | 6 份 SKY130A 工程技能（模拟版图五步法、片顶签核、去耦/PDN、RF I/O 与 ESD、OpenROAD 混合信号 PnR、openEMS 3D EM） | 保留；跨工艺迁移时仅替换工艺参数节 |
+| **工程底座（直接复用）** | `src/serdes_flow/` | 仿真执行器（`spice`/`corners`/`mc`/`watch`/`audit`/`balance`/`gmid`/`opt`，`spice.read_raw` 原生支持复数 AC 二进制 raw）、统一路径与环境诊断（`project`/`doctor`）与物理签核正式包（`layout/{pdk,runner,precheck,cmp_fill,audit}`） | 保留（可按需重命名顶层包名） |
+| **工程底座（直接复用）** | [`.agents/skills/`](../../.agents/skills/README.md) | **7 份** SKY130A 工程技能（新增 [`sky130-analog-sim-flow`](../../.agents/skills/sky130-analog-sim-flow/SKILL.md) 模拟仿真流 + 模拟版图五步法、片顶签核、去耦/PDN、RF I/O 与 ESD、OpenROAD 混合信号 PnR、openEMS 3D EM） | 保留；跨工艺迁移时仅替换工艺参数节 |
 | **工程底座（直接复用）** | `verification/maintenance/` | 仓库卫生检查（`repository_hygiene.py`）、大波形/产物软链归档（`waveform_archive.py`） | 原样保留 |
-| **工程底座（直接复用）** | `tests/` | 回归门禁骨架（文档断链 `test_doc_links.py`、仓库卫生、PDK/runner/precheck/CMP 单测、Skill Frontmatter 校验） | 保留框架，按新模块增补单测 |
+| **工程底座（直接复用）** | `tests/`、`.github/workflows/repo-ci.yml` | 回归门禁骨架（文档断链 `test_doc_links.py`、仓库卫生、PDK/runner/precheck/CMP 单测、Skill Frontmatter 校验）与 GitHub Actions 轻量 CI | 保留框架，按新模块增补单测 |
 | **环境配置（按机覆盖）** | `config/pdk.toml`、`config/tools.toml`、`config/local.toml.example` | 唯一 PDK 与 EDA 路径真源；本机差异写入 git-ignored `config/local.toml` 或环境变量 | 迁机时**零改追踪文件**，仅填 `config/local.toml` |
 | **芯片业务层（按项目替换）** | `analog/`、`digital/`、`verification/layout/build_*.py`、`config/mainline_working_revision.toml`、`config/boundary_conditions.json` | 具体电路网表、参数化版图生成器、RTL/PnR 配置与项目修订台账 | 清空并按新芯片子系统重建 |
 | **文档与台账骨架** | `AGENTS.md`、`docs/{README,status,overview,design,layout,verification}/`、`results/catalog/` | “每类信息只维护一处”的文档体系与机器可读签核 JSON 索引 | 保留目录结构与规则，清空旧项目正文 |
@@ -43,8 +43,8 @@ uv run python verification/maintenance/repository_hygiene.py audit
 uv run python -m serdes_flow.layout.audit
 ```
 
-**路径解析优先级（`src/serdes_flow/layout/pdk.py`）**：
-`环境变量` → `config/local.toml`（git-ignored）→ `config/pdk.toml` / `config/tools.toml`（路径存在时）→ `PATH` 自动探测（`shutil.which` / `~/.volare`）。任何新脚本禁止硬编码 `/home/<user>/...` 绝对路径。
+**路径解析优先级（`src/serdes_flow/project.py` 与 `src/serdes_flow/layout/pdk.py` 共用同一套可移植链）**：
+`环境变量` → `config/local.toml`（git-ignored）→ `config/pdk.toml` / `config/tools.toml`（路径存在时）→ `PATH` 自动探测（`shutil.which` / `~/.volare`）。当前活跃脚本已实现**零本机硬编码路径**；任何新脚本严禁硬编码 `/home/<user>/...` 或 `/opt/ngspice47/...` 绝对路径。
 
 ---
 
@@ -54,16 +54,16 @@ uv run python -m serdes_flow.layout.audit
 
 | 流程域 | 当前成熟度 | 核心自动化能力 | 实测踩坑与已固化的模板防线 |
 |---|---|---|---|
-| **1. 电路 PVT / MC / 尺寸设计** | **高（生产可用）** | `spice.py` 单线程/二进制 raw/跳过启动段、边界优先续跑、`watch`/`audit`、`gmid`+`opt`、`boundary_conditions.json` 负载签名校验 | ① 禁止用系统旧版 ngspice（需 `>= 40`，已由 `doctor` 强制版本检查）；② 瞬态续跑必须传真实 `t_end`，防止 `timestep too small` 截断波形被误判通过 |
+| **1. 电路 PVT / MC / 尺寸设计** | **高（生产可用）** | `spice.py` 单线程/二进制 raw（含复数 AC 二进制 `spice.read_raw`）/跳过启动段、边界优先续跑、`watch`/`audit`、`gmid`+`opt`、`boundary_conditions.json` 负载签名校验（详见 [`sky130-analog-sim-flow`](../../.agents/skills/sky130-analog-sim-flow/SKILL.md)） | ① 禁止用系统旧版 ngspice（需 `>= 40`，已由 `doctor` 强制版本检查）；② 瞬态续跑必须传真实 `t_end`，防止 `timestep too small` 截断波形被误判通过 |
 | **2. 3D 全波电磁（openEMS）** | **高（可复现）** | SKY130A BEOL 堆叠建模、电感/T-Coil/邻线互感 S 参数提取与网格收敛校验（见 `sky130-rf-em-openems` skill） | ① 闭环顶层地环会导致涡流偷 Q（须在电感外缘开断环槽并量化验证）；② 网格前先做 PEC 拓扑预检，避免隐式短路 |
 | **3. 数字 RTL / OpenROAD PnR** | **中高（可复用）** | 端口协同朝向规划、OpenROAD PnR + OpenRCX + OpenSTA OCV 签核（见 `sky130-openroad-mixed-signal-pnr` skill） | ① 模拟/数字接口在 PnR 前锁定端口朝向与节距，可达成零跨线直连；② 跨机器需确认 OpenROAD 版本并在 `doctor` 中检查 |
 | **4. 模拟宏 & 片顶物理版图** | **高（流程已收口）** | 五步模拟版图规范（`sky130-analog-layout`）、`serdes_flow.layout.{pdk,runner,precheck}`、秒级几何预检与 `--dump-drc` | ① Magic 批处理必须挂载 `stdin=DEVNULL` 且禁止在 shell 双引号 heredoc 里拼 Tcl 变量（`runner.run_magic` 已统一封装）；② 顶层严禁靠 `DRC=0` 代替层级 LVS，须做电源域连通+隔离双审计 |
 | **5. PDN / IR-EM / CMP / 天线** | **高（8/8 实测闭环）** | 真实几何 2D FVM IR/EM、低 ESR 去耦模型、`cmp_fill`（`density`/`fill`/`antenna` + `--keepout-box` + `--poly-balance` + KLayout 3.8 s 层级合片） | ① 上游 SKY130A `generate_fill.py`/`check_density.py` 会因 `orig_clock`/`msgcat` 崩溃且默认 `sky130B`（`cmp_fill.py` 已原生无依赖绕过）；② Magic 单线程 `gds write` 合并 340 MB 全片会卡超时（已切 KLayout 秒级合片）；③ Magic `fillblock` 阻挡 `LI1+M1..M5` 但不阻挡底层 `FOM/POLY`，且 T-Coil/电感须用 `verify_fill_keepout_clean_klayout` 做零入侵审计；④ 密度审计用软链代替拷贝避免重复占盘；⑤ 含万级标准单元的全片平铺 `antennacheck` 易超时，应“数字走 OpenROAD `Ant=0` + 模拟/IO 分宏跑 `cmp_fill antenna`” |
-| **6. 仓库治理 & Agent Skills** | **高（模板级）** | 6 份结构化 `.agents/skills/`、`test_doc_links.py`、`repository_hygiene.py`、`waveform_archive.py` + `/opt` 软链转存、`layout.audit` | ① 大产物（`.gds/.ext/.raw`）绝不入 git，定期软链转存或清理可再生调试中间文件；② 用单测锁死“活跃脚本零硬编码 PDK 路径”“所有文档链接有效”“Skill Frontmatter 合规” |
+| **6. 仓库治理 & Agent Skills** | **高（模板级）** | **7 份**结构化 [`.agents/skills/`](../../.agents/skills/README.md)、`test_doc_links.py`、`repository_hygiene.py`、`waveform_archive.py` + `/opt` 软链转存、`layout.audit`（全覆盖 90+ 宏与片顶，0 误报 WARN）与 GitHub Actions 轻量 CI（`.github/workflows/repo-ci.yml`） | ① 大产物（`.gds/.ext/.raw`）绝不入 git，定期软链转存或清理可再生调试中间文件；② 用单测与 CI 锁死“活跃脚本零硬编码本机路径”“所有文档链接有效”“Skill Frontmatter 合规” |
 
-### 仍值得在下一代项目中继续自动化的 2 项缺口
-1. **空白沟道自动收割（Whitespace Harvesting）**：在 Pad-Limited 测试片中，用最大空矩形（MER）脚本自动在空沟道补入 MOS+MIM 低 ESR 去耦瓦片，可同时提升片上去耦电容与原生 `FOM`/`POLY` 密度。
-2. **CI 轻量自动化**：在 GitHub Actions 上直接挂载 `uv run pytest -q` + `repository_hygiene.py audit` + `serdes_flow.layout.audit`，每次 PR 自动阻断断链、硬编码路径和源码目录残留 `.ext`/`.log`。
+### 自动化落地与仍待推进项
+- **已落地（2026-12-01）— GitHub Actions 轻量 CI（`.github/workflows/repo-ci.yml`）**：每次推送/PR 自动执行 `uv run pytest -q` + `repository_hygiene.py audit` + `serdes_flow.layout.audit`，阻断断链、本机硬编码路径与源码目录残留 `.ext`/`.log`。
+- **仍值得在下一代项目中继续自动化的缺口 — 空白沟道自动收割（Whitespace Harvesting）**：在 Pad-Limited 测试片中，用最大空矩形（MER）脚本自动在空沟道补入 MOS+MIM 低 ESR 去耦瓦片，可同时提升片上去耦电容与原生 `FOM`/`POLY` 密度。
 
 ---
 

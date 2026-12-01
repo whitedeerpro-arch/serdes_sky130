@@ -31,6 +31,7 @@ import json
 import math
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -38,12 +39,16 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[4]
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
+from serdes_flow import project  # noqa: E402
+
 SPICE_DIR = Path(__file__).resolve().parent
 EM_SUMMARY = REPO / "results" / "em" / "hs_io_tcoil_20261129" / "summary.json"
 OUT_DIR = REPO / "results" / "analog" / "io" / "hs_io_5g_20261129"
-NGSPICE = "/opt/ngspice47/bin/ngspice"
-PDK = Path("/home/host/.volare/sky130A")
-PDK_LIB = PDK / "libs.tech/ngspice/sky130.lib.spice"
+NGSPICE = project.ngspice()
+PDK = project.pdk_dir()
+PDK_LIB = project.model_library()
 DIODE_NO_RS_N = PDK / "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__diode_pw2nd_11v0_no_rs.model.spice"
 DIODE_NO_RS_P = PDK / "libs.ref/sky130_fd_pr/spice/sky130_fd_pr__diode_pd2nw_11v0_no_rs.model.spice"
 

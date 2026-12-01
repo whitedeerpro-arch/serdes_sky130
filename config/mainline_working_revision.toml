@@ -1,22 +1,26 @@
-# Dual-rate 4/5 Gb/s SKY130A SerDes working revisions (updated 2026-11-28).
+# Dual-rate 4/5 Gb/s SKY130A SerDes working revisions (updated 2026-12-01).
 # Verification numbers and acceptance boundaries live in docs/status/current.md.
-updated = "2026-11-28"
+updated = "2026-12-01"
 baseline_tag = "v1.0"
-dual_rate_plan = "serdes_5g_top_pdk (Plan C v2 v2_roomy)"
+dual_rate_plan = "serdes_5g_top_pdk (Plan C v2 v2_roomy); full-swing + HS I/O core: serdes_5g_top_v3_pdk"
 status_report = "docs/status/current.md"
 chip_floorplan_report = "docs/layout/chip_floorplan_20261123.md"
 evidence_catalog = "results/catalog/v1_0_subsystem_evidence.json"
 integration_evidence_catalog = "results/catalog/chip_integration_20261124.json"
 signoff_5g_catalog = "results/catalog/serdes_5g_signoff_20261128.json"
+signoff_5g_v3_catalog = "results/catalog/serdes_5g_v3_signoff_20261129.json"
+signoff_5g_testchip_catalog = "results/catalog/serdes_5g_testchip_signoff_20261130.json"
 physical_audit_catalog = "results/catalog/chip_physical_audit_20261126.json"
 
 # ---------------------------------------------------------------------------
-# 5.0 Gb/s Plan-C v2 Evolution (2026-11-28 Physical Signoff + PI v4 & VDD_RX IR/EM Hardening)
+# 5.0 Gb/s Plan-C v2 Compact 400 mVppd Core Baseline (2026-11-28 Signoff)
 # ---------------------------------------------------------------------------
 [serdes_5g]
 revision = "plan_c_v2_roomy_20261128"
+role = "compact_400mvppd_core_baseline"
 top_cell = "serdes_5g_top_pdk"
 builder = "verification/layout/build_chip_top_5g_pdk.py"
+ir_em_analyzer = "verification/layout/analyze_chip_5g_ir_em.py"
 renderer = "verification/layout/plot_chip_top_5g_pdk.py"
 decap_tiles = "verification/layout/decap_5g_tiles_v2.py"
 signoff_catalog = "results/catalog/serdes_5g_signoff_20261128.json"
@@ -24,17 +28,21 @@ physical_audit = "results/catalog/chip_physical_audit_20261126.json"
 report = "docs/layout/chip_floorplan_20261123.md"
 
 [serdes_5g.pll]
-revision = "lc_vco_5g_oct_pdk + div_ab_5g_v2_pdk"
+revision = "lc_vco_5g_oct_pdk + div_ab_5g_v2_pdk + prog_5g_pdk + sspd_5g_pdk"
 vco = "analog/pll/vco_5g/spice/lc_5g_div2_oct_pdk.spice"
 vco_layout_summary = "analog/pll/vco_5g/layout/variants/lc_vco_5g_oct_pdk/summary.json"
 divider_ab = "analog/pll/divider/spice/pll_div_ab_5g_v2.spice"
 divider_layout_summary = "analog/pll/divider/layout/variants/div_ab_5g_v2_pdk/summary.json"
-charge_pump = "analog/pll/cp/spice/charge_pump_steer_v4.spice"
-charge_pump_layout_summary = "analog/pll/cp/layout/variants/v4_pdk/summary.json"
-loop_filter = "analog/pll/loop_filter/spice/passive_rc_pdk_k4.spice"
-loop_filter_layout_summary = "analog/pll/loop_filter/layout/variants/fused_pdk/summary.json"
-pfd = "analog/pll/pfd/spice/pfd_sc.spice"
-pfd_layout_summary = "analog/pll/pfd/layout/variants/pdk/summary.json"
+charge_pump = "analog/pll/cp/spice/charge_pump_steer_v5_prog.spice"
+charge_pump_layout_summary = "analog/pll/cp/layout/variants/v5_prog_pdk/summary.json"
+loop_filter = "analog/pll/loop_filter/spice/passive_rc_5g_prog.spice"
+loop_filter_layout_summary = "analog/pll/loop_filter/layout/variants/prog_5g_pdk/summary.json"
+pfd = "analog/pll/pfd/spice/pfd_sc_prog.spice"
+pfd_layout_summary = "analog/pll/pfd/layout/variants/prog_5g_pdk/summary.json"
+sspd = "analog/pll/sspd/spice/sspd_5g_pdk.spice"
+sspd_layout_summary = "analog/pll/sspd/layout/variants/sspd_5g_pdk/summary.json"
+monitor = "analog/common/monitor/spice/monitor_cmos.spice"
+monitor_layout_summary = "analog/common/monitor/layout/variants/pll_mon_5g_pdk/summary.json"
 clock_receiver = "analog/common/cml_to_cmos/spice/cml_to_cmos_r5.spice"
 clock_receiver_layout_summary = "analog/common/cml_to_cmos/layout/variants/r5_pdk/summary.json"
 
@@ -73,6 +81,69 @@ revision = "v4p1_5g_coopt"
 source = "digital/pnr/rtl_v4_32b/serdes_digital_top_v4.sv"
 filelist = "digital/pnr/rtl_v4_32b/rtl_v4.f"
 layout_summary = "digital/pnr/variants/hd_pnr_v4p1_5g_coopt/serdes_digital_top_v4/summary.json"
+
+# ---------------------------------------------------------------------------
+# 5.0 Gb/s SerDes v3 Full-Swing + HS I/O Core (2026-11-29 Signoff)
+# Reuses PLL/SSPD, LDO, BIAS, RX (PI v4), and Digital (v4p1) from [serdes_5g].
+# ---------------------------------------------------------------------------
+[serdes_5g_v3]
+revision = "v3_fullswing_io_20261129"
+role = "latest_fullswing_hs_io_core"
+top_cell = "serdes_5g_top_v3_pdk"
+builder = "verification/layout/build_chip_top_5g_v3_pdk.py"
+ir_em_analyzer = "verification/layout/analyze_chip_5g_v3_ir_em.py"
+renderer = "verification/layout/plot_chip_top_5g_v3_pdk.py"
+decap_tiles = "verification/layout/decap_5g_tiles_v2.py"
+signoff_catalog = "results/catalog/serdes_5g_v3_signoff_20261129.json"
+
+[serdes_5g_v3.tx]
+revision = "v6_r2_pdk"
+source = "analog/tx/sst/spice/tx_sst_top_5g_v6.spice"
+serializer = "analog/tx/sst/spice/tx_sst_serializer16_5g.spice"
+driver_and_vdrv_ldo = "analog/tx/sst/spice/tx_sst_driver_5g_v6.spice"
+layout_summary = "analog/tx/sst/layout/variants/v6_r2_pdk/unified_r2_summary.json"
+ldo_strip_layout_summary = "analog/tx/sst/layout/variants/v6_r2_pdk/ldo_strip_summary.json"
+v6_rev4_reference_summary = "analog/tx/sst/layout/variants/v6_pdk/summary.json"
+report = "docs/design/tx_sst_v4.md"
+
+[serdes_5g_v3.hs_io]
+revision = "hs_io_5g_pdk"
+io_esd_source = "analog/io/hs_5g/spice/hs_io_esd_5g.spice"
+tcoil_source = "analog/io/hs_5g/spice/hs_tcoil_m5m4_em.spice"
+esd_clamp_source = "analog/io/hs_5g/spice/hs_esd_clamp_1v8.spice"
+layout_summary = "analog/io/hs_5g/layout/variants/hs_io_5g_pdk/summary.json"
+
+# ---------------------------------------------------------------------------
+# Parallel Experimental Packaged QFN-48 Test-Chip Branch (non-mainline, 2026-11-30)
+# Does not replace core PHY baselines serdes_5g_top_pdk or serdes_5g_top_v3_pdk.
+# ---------------------------------------------------------------------------
+[serdes_5g_testchip]
+revision = "qfn48_testchip_20261130"
+role = "parallel_experimental_non_mainline"
+top_cell = "serdes_5g_testchip_pdk"
+builder = "verification/layout/build_chip_top_5g_testchip_pdk.py"
+ir_em_analyzer = "verification/layout/analyze_chip_5g_testchip_ir_em.py"
+renderer = "verification/layout/plot_chip_top_5g_testchip_pdk.py"
+decap_tiles = "verification/layout/decap_5g_tiles_v2.py"
+signoff_catalog = "results/catalog/serdes_5g_testchip_signoff_20261130.json"
+
+[serdes_5g_testchip.digital]
+revision = "v4p2_testchip"
+source = "digital/pnr/rtl_v4p2_testchip/serdes_digital_top_v4_testchip.sv"
+filelist = "digital/pnr/rtl_v4p2_testchip/rtl_v4p2_testchip.f"
+pnr_runner = "digital/pnr/run_v4p2_testchip_pnr.py"
+layout_summary = "digital/pnr/variants/hd_pnr_v4p2_testchip/serdes_digital_top_v4_testchip/summary.json"
+
+[serdes_5g_testchip.aux]
+revision = "aux_5g_pdk"
+refclk_rx = "analog/io/aux_5g/spice/refclk_rx_250m_pdk.spice"
+atest_mux = "analog/io/aux_5g/spice/atest_mux_5g_pdk.spice"
+layout_summary = "analog/io/aux_5g/layout/variants/aux_5g_pdk/summary.json"
+
+[serdes_5g_testchip.padring]
+revision = "padring_5g_pdk"
+source = "analog/io/padring_5g/spice/padring_5g_cells.spice"
+layout_summary = "analog/io/padring_5g/layout/variants/padring_5g_pdk/summary.json"
 
 # ---------------------------------------------------------------------------
 # 4.0 Gb/s Ring-VCO Reference Baseline (v1.0 / full_v8)

@@ -33,11 +33,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import bias, eye, rcorner, serial, spice, watch  # noqa: E402
+from serdes_flow import bias, eye, project, rcorner, serial, spice, watch  # noqa: E402
 from serdes_flow.corners import Condition  # noqa: E402
 from serdes_flow.waves import crossings, time_average  # noqa: E402
 
-SC_LIB = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice")
+SC_LIB = project.stdcell_spice()
 PTAT_TABLE = REPO / "results/analog/pll/vco/r6_ptat/map_p67_28_66/table.json"
 PLL_V4_SUMMARY = REPO / "results/analog/pll/top/v4_closed_loop_20261123/summary.json"
 DEFAULT_CAMP = REPO / "results/verification/top_cosim_4g_20261123"

@@ -35,9 +35,11 @@ from matplotlib.collections import PatchCollection
 from matplotlib.patches import Polygon as MplPolygon, Rectangle
 
 REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification/layout"))
 sys.path.insert(0, str(REPO / "analog/rx/cmos_rx/layout"))
 
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config  # noqa: E402
 import rx_layout_common as rlc  # noqa: E402
 from rx_layout_common import (  # noqa: E402
     Cell,
@@ -72,8 +74,8 @@ UNIFIED_RESULTS_DIR = REPO / "results" / "layout" / "vco_5g_macro_unified_pdk"
 OCT_RESULTS_DIR = REPO / "results" / "layout" / "vco_5g_macro_oct_pdk"
 PLOT_MAG = REPO / "verification/layout/plot_mag.py"
 REVIEW_CELL = REPO / "verification/layout/review_cell.py"
-KLAYOUT_BIN = Path("/home/host/.local/bin/klayout")
-KLAYOUT_DRC = Path("/home/host/.volare/sky130A/libs.tech/klayout/drc/sky130A_mr.drc")
+KLAYOUT_BIN = Path(load_layout_tools().klayout)
+KLAYOUT_DRC = load_pdk_config().klayout_drc_mr
 
 BANK_BIT_MAP = [3, 3, 3, 3, 2, 2, 1, 0, 1, 2, 2, 3, 3, 3, 3]
 

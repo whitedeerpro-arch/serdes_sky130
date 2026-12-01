@@ -11,10 +11,11 @@
 # anything is touched; the old tree is renamed, the bind mount and an fstab entry are added, the mounted tree is
 # compared with the old one again, and only then the old copy is removed.  Re-running after success does nothing.
 set -euo pipefail
-PROJ=/home/host/Desktop/workspace/simple_serdes_fork1
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJ="${PROJ:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
 SRC=$PROJ/results
-DST=/opt/serdes/results
-OWNER=host
+DST="${DST:-/opt/serdes/results}"
+OWNER="${OWNER:-${SUDO_USER:-$(stat -c '%U' "$PROJ")}}"
 FSTAB_LINE="$DST $SRC none bind,nofail,x-systemd.requires-mounts-for=/opt,x-systemd.requires-mounts-for=/home 0 0"
 
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }

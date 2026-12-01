@@ -30,9 +30,9 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import spice  # noqa: E402
+from serdes_flow import project, spice  # noqa: E402
 
-PDK_LIB = "/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice"
+PDK_LIB = str(project.model_library())
 PRIM_SPICE = REPO / "analog/common/devices/spice/sky130_primitives.spice"
 PFET_LVT_SPICE = REPO / "analog/common/devices/spice/sky130_pfet_lvt.spice"
 OCT_SPICE = REPO / "analog/pll/vco_5g/spice/lc_5g_div2_oct_pdk.spice"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post-Layout Magic CPEX ngspice Signoff Suite & Dashboard Plotter for `padring_5g_pdk`.
 
-Runs strictly sequentially (`max_workers=1`, `.option num_threads=1`) with `/opt/ngspice47/bin/ngspice`
+Runs strictly sequentially (`max_workers=1`, `.option num_threads=1`) with ngspice (`load_layout_tools().ngspice`)
 directly on the REAL Magic-extracted CPEX netlists (`analog/io/padring_5g/layout/variants/padring_5g_pdk/*_pex.spice`).
 
 Verifies all mandatory signoff gates:

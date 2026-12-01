@@ -31,7 +31,11 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-PDK = Path("/home/host/.volare/sky130A")
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
+from serdes_flow import project  # noqa: E402
+
+PDK = project.pdk_dir()
 SC_HD = PDK / "libs.ref/sky130_fd_sc_hd"
 TLEF_NOM = SC_HD / "techlef/sky130_fd_sc_hd__nom.tlef"
 SC_LEF = SC_HD / "lef/sky130_fd_sc_hd.lef"

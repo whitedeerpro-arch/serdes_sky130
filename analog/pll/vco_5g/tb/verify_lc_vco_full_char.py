@@ -45,10 +45,10 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import spice, watch  # noqa: E402
+from serdes_flow import project, spice, watch  # noqa: E402
 
-PDK_LIB = "/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice"
-SC_LIB = "/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+PDK_LIB = str(project.model_library())
+SC_LIB = str(project.stdcell_spice())
 PRIM_SPICE = REPO / "analog/common/devices/spice/sky130_primitives.spice"
 PFET_LVT_SPICE = REPO / "analog/common/devices/spice/sky130_pfet_lvt.spice"
 CMOS_SPICE = REPO / "analog/common/devices/spice/cmos_logic.spice"
@@ -690,7 +690,7 @@ def ensure_overflow_safe_varactor(p_dir: Path) -> tuple[Path, Path]:
     var_out = p_dir / "cap_var_lvt_safe.spice"
     oct_out = p_dir / "lc_5g_div2_oct_safe.spice"
     if not var_out.exists():
-        src = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__cap_var_lvt.model.spice").read_text()
+        src = (project.pr_spice_dir() / "sky130_fd_pr__cap_var_lvt.model.spice").read_text()
         old_q = (
             "cnwvc_slope1*log(cosh((v(c0)-v(p2)-cnwvc_vt1)/cnwvc_slope1))"
             "+0.9*cnwvc_slope2*log(cosh((v(c0)-v(p2)-cnwvc_vt2)/cnwvc_slope2))"

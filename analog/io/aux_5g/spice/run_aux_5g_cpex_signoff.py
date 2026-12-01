@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Multi-corner Real Magic CPEX Signoff Suite for `refclk_rx_250m_pdk` & `atest_mux_5g_pdk`.
 
-Runs `/opt/ngspice47/bin/ngspice` with `num_threads=1` (`OMP_NUM_THREADS=1`) and
+Runs ngspice (`load_layout_tools().ngspice`) with `num_threads=1` (`OMP_NUM_THREADS=1`) and
 AT MOST 2 concurrent processes directly on the signed-off Magic CPEX netlists:
   `analog/io/aux_5g/layout/variants/aux_5g_pdk/{refclk_rx_250m_pdk,atest_mux_5g_pdk}_pex.spice`
 

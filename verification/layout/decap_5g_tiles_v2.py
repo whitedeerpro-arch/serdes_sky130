@@ -62,7 +62,7 @@ import magicutil as mu  # noqa: E402
 from sst_layout_common import PdkCache, grid  # noqa: E402
 from serdes_flow import model_library, project  # noqa: E402
 
-NGSPICE = "/opt/ngspice47/bin/ngspice"
+NGSPICE = project.ngspice()
 SCALE = 200  # 5 nm Magic grid
 
 # =============================================================================

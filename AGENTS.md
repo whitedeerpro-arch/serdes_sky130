@@ -8,9 +8,11 @@
 
 ## 项目与规格
 
-SKY130A、1.8 V 双速 **4/5 Gb/s NRZ SerDes**（主推 5G Plan-C 路线，保留 4G 无电感环振基线对照）：
-- **主推 5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，`v2_roomy`，`936 × 684 µm = 0.6402 mm²`；同面积对照 `v2_compact` `936 × 650 µm`）**：250 MHz 参考 → 5.0 GHz 八边形 LC-VCO + 正交 ÷2（`lc_vco_5g_oct_pdk`，护环修复版）+ A/B 反馈分频 ÷10（`div_ab_5g_v2_pdk`）+ 可编程 LF/PFD（`VDD_A`）/CP + PLL 监控 + 可切换 SSPD + 5G I/Q 时钟组宏，由 HV18 Kelvin LDO（[`analog/ldo/`](analog/ldo/README.md)，`v2_cur_kelvin_pdk`）与 [`analog/bias/`](analog/bias/README.md)（BIAS v2）供电与偏置；TX 为 CMOS/SST 16:4 + 四相 N-over-N 28-slice SST `v5_pdk`；RX 为 W3 紧凑峰化 CTLE + 4→8 I/Q CMOS PI v3 + 5G Double-Tail 采样器（`rx_top_5g_pdk`）；数字为端口协同 32-bit 降频顶层 `serdes_digital_top_v4`（`v4p1`，`385.9 × 353.6 µm`）；配 139 块低 ESR v2 去耦瓦片（`163.91 pF`），Magic 全规则 `DRC=0`，合并 GDS `58.85 MB`，层级提取 `65/65` 连通与 `50/50` 隔离、静态 IR/EM `8/8` 通过。台账见 [`results/catalog/serdes_5g_signoff_20261128.json`](results/catalog/serdes_5g_signoff_20261128.json)。**2026-11-28 所有者确认 4 Gb/s 不再作为 Plan-C 独立工作点**，收发变速走分频/过采样；下一版路线见 [docs/status/next_iteration.md](docs/status/next_iteration.md)。
-- **4.0 Gb/s 无电感环振对照基线（`v1.0` / `full_v8`）**：250 MHz 参考 → 2 GHz 四级环振 PLL v4（`r6` + PTAT `28/66` + CP v4 + 融合 LF）、SAFF-TSPC ÷8 与 `r5` CML→CMOS、HV18 LDO `v2_cur` + BIAS v2、TX SST v4.3/v4.4、RX CMOS v2.2/v2.3 与数字顶层 `serdes_digital_top_v3`（v3.1/v3.2），核心装配 `full_v8`（`DRC=0`）。各模块边界与待收口项统一见[当前状态](docs/status/current.md)。
+SKY130A、1.8 V 双速 **4/5 Gb/s NRZ SerDes**（截至 2026-11-30 收敛为以下核心物理基线与并行实验分支；详细验证指标、激励/负载边界与待收口项统一见[当前状态](docs/status/current.md)）：
+- **紧凑 400 mVppd 核心基线 — 5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，`v2_roomy`，`936 × 684 µm = 0.6402 mm²`；同面积对照 `v2_compact` `936 × 650 µm`）**：14 颗签核 5G 宏——250 MHz 参考 → 5.0 GHz 八边形 LC-VCO + 正交 ÷2（`lc_vco_5g_oct_pdk`，护环修复版）+ A/B 反馈分频 ÷10（`div_ab_5g_v2_pdk`）+ 可编程 LF/PFD（`VDD_A`）/CP v5 + PLL 监控 v2 + 可切换 SSPD + 5G I/Q 时钟组宏，配 HV18 Kelvin LDO（[`analog/ldo/`](analog/ldo/README.md)，`v2_cur_kelvin_pdk`）与 [`analog/bias/`](analog/bias/README.md)（BIAS v2）；TX 为 CMOS/SST `v5_pdk`；RX 为 W3 峰化 CTLE + 4→8 I/Q CMOS PI v4（`v5g_4ph_v4_pdk`）+ 5G Double-Tail 采样器（`rx_top_5g_pdk`）；数字为端口协同 32-bit 降频顶层 `serdes_digital_top_v4`（`v4p1`）；配 139 块低 ESR v2 去耦瓦片，Magic `DRC=0`、层级 LVS 与 2D FVM 静态 IR/EM `8/8` 通过。台账见 [`serdes_5g_signoff_20261128.json`](results/catalog/serdes_5g_signoff_20261128.json)。**2026-11-28 所有者确认 4 Gb/s 不再作为 Plan-C 独立工作点**，收发变速走分频/过采样；下一版路线见 [docs/status/next_iteration.md](docs/status/next_iteration.md)。
+- **最新全摆幅 + 高速 I/O 核心 — 5.0 Gb/s SerDes v3（`serdes_5g_top_v3_pdk`，`1032 × 684 µm = 0.7059 mm²`）**：在 Plan-C v2 基础上集成 **20 颗**签核宏（含一体化紧凑全摆幅 `400–1000 mVppd` TX v6 R2 `v6_r2_pdk` + 4× 90° 正交 5G 定制 HS I/O 八边形焊盘/2 kV ESD/`openEMS` 桥接 T-Coil `hs_io_5g_pdk` + 2× 1.8 V 有源 RC BigFET ESD 钳位）与 170 块低 ESR v2 去耦瓦片；Magic `DRC=0`、层级 LVS 与 2D FVM 静态 IR/EM `8/8` 通过。台账见 [`serdes_5g_v3_signoff_20261129.json`](results/catalog/serdes_5g_v3_signoff_20261129.json)。
+- **并行实验性封装测试片分支（非主线替代）— QFN-48 `serdes_5g_testchip_pdk`（`1634 × 1259 µm = 2.057 mm²`）**：面向封装与首片测试架构探路的并行实验分支，集成 **69 颗**真实 PDK 宏（`v4p2_testchip` SPI/PRBS/42b-BER 数字顶层、`aux_5g_pdk` 辅助模拟前端、`padring_5g_pdk` 44 焊盘定制 QFN-48 外圈、4× HS I/O、5× ESD 钳位、155 块 v2 去耦瓦片与封环）；Magic `DRC=0`、层级 LVS 与 48 焊盘 2D FVM `8/8` IR/EM 通过。台账见 [`serdes_5g_testchip_signoff_20261130.json`](results/catalog/serdes_5g_testchip_signoff_20261130.json)。
+- **4.0 Gb/s 无电感环振对照基线（`v1.0` / `full_v8`）**：250 MHz 参考 → 2 GHz 四级环振 PLL v4（`r6` + PTAT `28/66` + CP v4 + 融合 LF）、SAFF-TSPC ÷8 与 `r5` CML→CMOS、HV18 LDO `v2_cur` + BIAS v2、TX SST v4.3/v4.4、RX CMOS v2.2/v2.3 与数字顶层 `serdes_digital_top_v3`（v3.1/v3.2），核心装配 `full_v8`（`DRC=0`）。
 
 规格政策（2026-10-30 与所有者确认，双速 4/5 Gb/s 沿用）：
 
@@ -28,14 +30,18 @@ SKY130A、1.8 V 双速 **4/5 Gb/s NRZ SerDes**（主推 5G Plan-C 路线，保�
 
 ## 环境
 
-| 项目 | 位置 |
+| 项目 | 位置（默认配置，经 `serdes_flow.project` / `serdes_flow.layout.pdk` 解析） |
 |---|---|
 | Python | `uv sync` 后 `uv run python …`（3.12，numpy/scipy/matplotlib） |
-| ngspice | `/opt/ngspice47/bin/ngspice`（系统默认 ngspice 是旧版，不要用） |
-| ngspice 共享库 | `~/.local/opt/ngspice47-shared`（混合仿真用） |
-| Xyce | `~/.local/eda/bin/Xyce` 7.10，SKY130 兼容性未验证 |
+| ngspice | `config/tools.toml`（本机默认 ngspice 47；系统旧版不可用，由 `doctor` 检查） |
+| ngspice 共享库 | `config/tools.toml`（混合仿真用，KLU 求解器） |
+| Xyce | `config/tools.toml`（7.10，SKY130 兼容性未验证） |
 | PDK | `config/pdk.toml`，sky130A，模型 `libs.tech/ngspice/sky130.lib.spice` |
-| 数字 | Verilator 4.028、iverilog、yosys 0.9（旧）；OpenSTA 2.0.17 在 `~/.local/opt/opensta-focal-20191111/usr/bin/sta`，已用于 guard 局部可行性检查，尚非签核流程 |
+| 版图 / EM | Magic / Netgen / KLayout / openEMS（`config/tools.toml` + `serdes_flow.layout` 正式包） |
+| 数字 | Verilator 4.028、iverilog、yosys 0.9（旧）；OpenROAD PnR 签核；OpenSTA 2.0.17 仅用于 guard 局部可行性检查 |
+
+- **跨机器唯一路径解析与环境自检**：所有 PDK 与 EDA 路径统一经 `serdes_flow.project` 与 `serdes_flow.layout.pdk` 解析，优先级为 `环境变量（PDK_ROOT / PDK / NGSPICE_BIN / MAGIC_BIN / MAGIC_BATCH_BIN / KLAYOUT_BIN）` → git-ignored `config/local.toml`（模板见 [`config/local.toml.example`](config/local.toml.example)）→ `config/pdk.toml` / `config/tools.toml` → `PATH` 自动探测。迁机或开工前先执行 `uv run python -m serdes_flow.doctor`。**硬规则：任何新脚本严禁硬编码 `/home/host/...` 或 `/opt/ngspice47/bin/ngspice` 等本机绝对路径**。
+- **物理版图正式包与工程技能**：物理版图与签核工具收敛在正式包 `serdes_flow.layout`（`pdk` / `runner` / `precheck` / `cmp_fill` / `audit`）。工作区沉淀了 **7 份** SKY130A 工程技能（[`.agents/skills/README.md`](.agents/skills/README.md)，覆盖模拟仿真流、模拟版图五步法、片顶签核、去耦/PDN 审计、openEMS 3D EM、高速 I/O 与 ESD、OpenROAD 混合信号 PnR），跨机器/跨项目复用手册见 [`docs/overview/template_playbook.md`](docs/overview/template_playbook.md)。
 
 本机 8 核 / 7 GB 内存：并发 ngspice 不超过 4 个。TX 整链单点约 2 分钟，45 点约 1.7 CPU 小时。
 

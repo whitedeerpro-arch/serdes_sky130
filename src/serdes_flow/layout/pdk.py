@@ -105,6 +105,8 @@ def load_pdk_config(repo_root: Path | None = None) -> PdkConfig:
     cfg_root = Path(raw.get("root", str(Path.home() / ".volare")))
     if env_pdk_root:
         root = Path(env_pdk_root)
+    elif "root" in local_pdk:
+        root = Path(local_pdk["root"])
     elif cfg_root.exists():
         root = cfg_root
     elif (Path.home() / ".volare").exists():
@@ -115,6 +117,10 @@ def load_pdk_config(repo_root: Path | None = None) -> PdkConfig:
     if env_pdk_path:
         path = Path(env_pdk_path)
     elif env_pdk_root:
+        path = root / name
+    elif "path" in local_pdk:
+        path = Path(local_pdk["path"])
+    elif "root" in local_pdk:
         path = root / name
     else:
         cfg_p = Path(raw.get("path", str(root / name)))

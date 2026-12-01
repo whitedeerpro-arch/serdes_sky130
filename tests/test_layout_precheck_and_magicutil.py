@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -219,17 +220,36 @@ def test_cmp_fill_keepout_parsers_poly_balance_and_klayout_roundtrip(tmp_path):
     loaded = cf.load_keepout_boxes(["100,10,120,30"], ko_json)
     assert loaded == [(100.0, 10.0, 120.0, 30.0), (10.0, 10.0, 40.0, 40.0), (60.0, 10.0, 90.0, 40.0)]
 
-    pdk = lpdk.load_pdk_config()
-    bal_tech = cf.build_poly_balanced_gds_tech(pdk.magic_gds_tech, tmp_path / "bal.tech")
-    txt = bal_tech.read_text()
-    assert "slots   0 4080 2040 0 4080 2040 0 0" in txt
-    assert "slots   0 720 360 0 720 360 0 0" in txt
+    # Always test poly-balanced techfile rewriting with a synthetic techfile (works in PDK-free CI)
+    synth_tech = tmp_path / "synth-GDS.tech"
+    synth_tech.write_text(
+        "style wafflefill\n"
+        "        slots   0 4080 1600 0 4080 1600 1360 0\n"
+        "        and-not obstruct_fom\n"
+        "\tand\ttopbox\n"
+        "\torthogonal remove\n"
+        "        shrink  2035\n"
+        "        grow    2035\n"
+        "        slots   0 720 360 0 720 360 240 0\n"
+    )
+    bal_synth = cf.build_poly_balanced_gds_tech(synth_tech, tmp_path / "bal_synth.tech")
+    txt_synth = bal_synth.read_text()
+    assert "slots   0 4080 2040 0 4080 2040 0 0" in txt_synth
+    assert "slots   0 720 360 0 720 360 0 0" in txt_synth
     with pytest.raises(ValueError):
-        cf.build_poly_balanced_gds_tech(pdk.magic_gds_tech, tmp_path / "bad.tech", fom_space_nm=1200)
+        cf.build_poly_balanced_gds_tech(synth_tech, tmp_path / "bad.tech", fom_space_nm=1200)
+
+    pdk = lpdk.load_pdk_config()
+    if pdk.magic_gds_tech.is_file():
+        bal_tech = cf.build_poly_balanced_gds_tech(pdk.magic_gds_tech, tmp_path / "bal.tech")
+        txt = bal_tech.read_text()
+        assert "slots   0 4080 2040 0 4080 2040 0 0" in txt
+        assert "slots   0 720 360 0 720 360 0 0" in txt
 
     # Create a tiny synthetic GDS with KLayout, test keepout injection & clean/dirty audit
     tools = lpdk.load_layout_tools()
-    if tools.klayout is not None:
+    has_klayout = bool(tools.klayout and (Path(tools.klayout).is_file() or shutil.which(tools.klayout)))
+    if has_klayout and pdk.magic_gds_tech.is_file():
         raw_gds = tmp_path / "mini.gds"
         mk_script = tmp_path / "mk_mini.py"
         mk_script.write_text(
@@ -275,9 +295,161 @@ def test_cmp_fill_keepout_parsers_poly_balance_and_klayout_roundtrip(tmp_path):
 
 def test_layout_audit_repo_scan_and_zero_active_hardcoded_pdk():
     rep = la.scan_repo()
-    assert rep["total_checked"] >= 80
-    assert rep["passed"] >= 78
+    assert rep["total_checked"] >= 100
+    assert rep["failed_count"] == 0
+    assert rep["passed"] == rep["total_checked"]
+    by_name = {r["name"]: r for r in rep["rows"]}
+    for expected_name in (
+        "serdes_bias_top_v2_ptat_pdk",
+        "serdes_pll_supply_hv18_v2_cur_pdk",
+        "serdes_5g_tcoil_m5m4_pdk",
+        "serdes_5g_hs_io_cell_pdk",
+        "pll_saff_reclock_prescaler8_2g_v2_cand_pdk",
+        "vco5g_lc_active_div2_oct_pdk",
+        "vco5g_lc_div2_oct_pdk",
+        "serdes_tx_sst_top_v6_r2_pdk",
+        "serdes_5g_top_pdk (v2_roomy)",
+        "serdes_5g_top_pdk (v2_compact)",
+        "serdes_5g_top_v3_pdk",
+        "serdes_5g_testchip_pdk",
+    ):
+        assert expected_name in by_name, f"Missing expected audited entry: {expected_name}"
+        assert by_name[expected_name]["pass"] is True
+        assert by_name[expected_name]["drc_total"] == 0
+        assert by_name[expected_name]["lvs_ok"] is True
     assert rep["hardcoded_pdk_active_scripts"] == []
+
+
+def test_layout_audit_schema_parsers_pass_and_fail_cases(tmp_path):
+    import json
+
+    def write_json(rel_path: str, payload: dict) -> Path:
+        p = tmp_path / rel_path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(payload))
+        return p
+
+    # 1. List-based `cells` (`v2_ptat_pdk` schema)
+    write_json(
+        "analog/bias/layout/variants/v2_ptat_pdk/summary.json",
+        {
+            "cells": [
+                {"cell": "bias_ok", "drc_boxes": 0, "lvs_match": True, "lvs_property_errors": False},
+                {"cell": "bias_prop_err", "drc_boxes": 0, "lvs_match": True, "lvs_property_errors": True},
+            ]
+        },
+    )
+    # 2. List-based `macros` (`v2_cur_kelvin_pdk` schema)
+    write_json(
+        "analog/ldo/layout/variants/v2_cur_kelvin_pdk/summary.json",
+        {
+            "macros": [
+                {"cell": "ldo_ok", "drc_total": 0, "lvs_match": True},
+                {"cell": "ldo_drc_bad", "drc_total": 2, "lvs_match": True},
+            ]
+        },
+    )
+    # 3. `open_tap_lvs` / `open_coil_lvs` (`hs_io_5g_pdk` schema)
+    write_json(
+        "analog/io/hs_5g/layout/variants/hs_io_5g_pdk/summary.json",
+        {
+            "cells": {
+                "tcoil_ok": {"drc_total": 0, "open_tap_lvs": {"lvs_ok": True, "prop_err": False}},
+                "hs_cell_fail": {"drc_total": 0, "open_coil_lvs": {"lvs_ok": False, "prop_err": False}},
+            }
+        },
+    )
+    # 4. Checker-based `physical_passed` + `checker_exit`
+    write_json(
+        "analog/pll/divider/layout/variants/saff_v2/summary.json",
+        {"cell": "saff_ok", "physical_passed": True, "checker_exit": 0},
+    )
+    write_json(
+        "analog/pll/divider/layout/variants/saff_bad/summary.json",
+        {"cell": "saff_bad", "physical_passed": False, "checker_exit": 1},
+    )
+    # 5. Hierarchical `active_submacro` + `top_macro` (`lc_vco_5g_oct_pdk` schema)
+    write_json(
+        "analog/pll/vco_5g/layout/variants/lc_vco_ok/summary.json",
+        {
+            "cell": "vco_top_ok",
+            "active_submacro": {"cell": "vco_act_ok", "drc_total": 0, "lvs_match": True},
+            "top_macro": {
+                "drc_total": 0,
+                "klayout_drc": {"total_items": 0},
+                "hierarchical_extract_audit": {"passed": True},
+            },
+        },
+    )
+    write_json(
+        "analog/pll/vco_5g/layout/variants/lc_vco_bad/summary.json",
+        {
+            "cell": "vco_top_bad",
+            "active_submacro": {"cell": "vco_act_ok2", "drc_total": 0, "lvs_match": True},
+            "top_macro": {
+                "drc_total": 0,
+                "klayout_drc": {"total_items": 3},
+                "hierarchical_extract_audit": {"passed": True},
+            },
+        },
+    )
+    # 6. Named `*summary.json` (`unified_r2_summary.json`) + `rc_summary.json` sidecar skip
+    write_json(
+        "analog/tx/sst/layout/variants/v6_r2_pdk/unified_r2_summary.json",
+        {"cells": {"tx_r2_ok": {"drc_total": 0, "lvs_match": True, "rc_devices_preserved": True}}},
+    )
+    write_json(
+        "analog/pll/vco/layout/variants/sym9_clean/rc_summary.json",
+        {"method": "Magic native reduced RC", "resistor_count": 100, "devices_preserved": True},
+    )
+    # 7. Chip-top catalog (`chip_top_5g_v2_roomy` pass + `chip_top_5g_v2_compact_var` IR fail)
+    write_json(
+        "results/catalog/serdes_5g_signoff_20261128.json",
+        {
+            "chip_top_5g_v2_roomy": {
+                "cell": "serdes_5g_top_pdk",
+                "layout_plan": "v2_roomy",
+                "magic_signoff": {"drc_full_total": 0, "hier_audit_ok": True},
+                "ir_em_5g_fvm": {"all_8_domains_ir_pass": True, "all_8_domains_em_pass": True},
+            },
+            "chip_top_5g_v2_compact_var": {
+                "cell": "serdes_5g_top_pdk",
+                "layout_plan": "v2_compact",
+                "magic_signoff": {"drc_full_total": 0, "hier_audit_ok": True},
+                "ir_em_5g_fvm": {"all_8_domains_ir_pass": False, "all_8_domains_em_pass": True},
+            },
+        },
+    )
+    # 8. Hardcoded PDK scan across src/, analog/, digital/, verification/ (with pdk.py/project.py excluded)
+    marker = "/home/" + "host/.volare/sky130A"
+    for rel_py in (
+        "src/serdes_flow/layout/pdk.py",
+        "src/serdes_flow/project.py",
+        "analog/bad_script.py",
+        "verification/bad_tb.py",
+    ):
+        p = tmp_path / rel_py
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f'P = "{marker}"\n')
+
+    rep = la.scan_repo(tmp_path)
+    by_name = {r["name"]: r for r in rep["rows"]}
+    assert "rc_summary" not in by_name and "sym9_clean" not in by_name
+    assert by_name["bias_ok"]["pass"] is True
+    assert by_name["bias_prop_err"]["pass"] is False
+    assert by_name["ldo_ok"]["pass"] is True
+    assert by_name["ldo_drc_bad"]["pass"] is False
+    assert by_name["tcoil_ok"]["pass"] is True
+    assert by_name["hs_cell_fail"]["pass"] is False
+    assert by_name["saff_ok"]["pass"] is True
+    assert by_name["saff_bad"]["pass"] is False
+    assert by_name["vco_act_ok"]["pass"] is True
+    assert by_name["vco_top_ok"]["pass"] is True
+    assert by_name["vco_top_bad"]["pass"] is False and by_name["vco_top_bad"]["drc_total"] == 3
+    assert by_name["tx_r2_ok"]["pass"] is True and by_name["tx_r2_ok"]["rc_ok"] is True
+    assert by_name["serdes_5g_top_pdk (v2_roomy)"]["pass"] is True
+    assert by_name["serdes_5g_top_pdk (v2_compact)"]["pass"] is False
+    assert rep["hardcoded_pdk_active_scripts"] == ["analog/bad_script.py", "verification/bad_tb.py"]
 
 
 def test_workspace_skills_frontmatter_and_index():
@@ -316,28 +488,30 @@ def test_pdk_portable_local_override_and_doctor(tmp_path, monkeypatch):
         '[layout]\nklayout = "/custom/bin/klayout"\n'
         '[simulators.ngspice]\nexecutable = "/custom/bin/ngspice47"\n'
     )
-    monkeypatch.delenv("PDK_ROOT", raising=False)
-    monkeypatch.delenv("PDKPATH", raising=False)
-    monkeypatch.delenv("KLAYOUT_BIN", raising=False)
-    monkeypatch.delenv("NGSPICE_BIN", raising=False)
-    lpdk.load_pdk_config.cache_clear()
-    lpdk.load_layout_tools.cache_clear()
-    try:
-        p_loc = lpdk.load_pdk_config(tmp_path)
-        t_loc = lpdk.load_layout_tools(tmp_path)
-        assert p_loc.path == fake_pdk
-        assert p_loc.klayout_lyp == fake_pdk / "libs.tech/klayout/tech/sky130A.lyp"
-        assert t_loc.klayout == "/custom/bin/klayout"
-        assert t_loc.ngspice == "/custom/bin/ngspice47"
-    finally:
+    with monkeypatch.context() as mp:
+        mp.delenv("PDK_ROOT", raising=False)
+        mp.delenv("PDKPATH", raising=False)
+        mp.delenv("KLAYOUT_BIN", raising=False)
+        mp.delenv("NGSPICE_BIN", raising=False)
         lpdk.load_pdk_config.cache_clear()
         lpdk.load_layout_tools.cache_clear()
+        try:
+            p_loc = lpdk.load_pdk_config(tmp_path)
+            t_loc = lpdk.load_layout_tools(tmp_path)
+            assert p_loc.path == fake_pdk
+            assert p_loc.klayout_lyp == fake_pdk / "libs.tech/klayout/tech/sky130A.lyp"
+            assert t_loc.klayout == "/custom/bin/klayout"
+            assert t_loc.ngspice == "/custom/bin/ngspice47"
+        finally:
+            lpdk.load_pdk_config.cache_clear()
+            lpdk.load_layout_tools.cache_clear()
 
-    # Live host doctor must pass with 0 FAILs and recognize ngspice >= 40
+    # Live host doctor: skills always pass; EDA tool checks enforce PASS when local PDK is present
     rep = doc_mod.run_doctor()
-    assert rep["ok"] is True
-    assert rep["counts"]["FAIL"] == 0
     by_name = {c["name"]: c for c in rep["checks"]}
-    assert by_name["ngspice"]["status"] == "PASS"
-    assert by_name["magic_batch"]["status"] == "PASS"
     assert by_name["skills"]["status"] == "PASS"
+    if lpdk.load_pdk_config().path.is_dir():
+        assert rep["ok"] is True
+        assert rep["counts"]["FAIL"] == 0
+        assert by_name["ngspice"]["status"] == "PASS"
+        assert by_name["magic_batch"]["status"] == "PASS"

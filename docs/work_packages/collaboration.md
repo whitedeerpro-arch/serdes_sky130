@@ -14,6 +14,13 @@
 
 一次登记包含：任务/执行者、具体可写文件、campaign 与输入身份、worker、时限/终点、启动/暂停/归还状态、续跑命令与下一步。临时借用先说明，不抢占或终止他人的进程；没有记录为仍有效的明确配额就先与集成者协调。
 
+## 活跃登记与交付（2026-12-01）
+
+- 2026-12-01 / Antigravity（Coordinator + 并行隔离治理 subagent，**`0 ngspice / 0 magic`，状态：已完成**）/ **全仓卫生清理、跨机器可移植性统一、`layout.audit` Schema 收口、工程技能补齐、轻量 CI 落地与顶层文档/配置同步**（严格零改动既有冻结电路网表与物理版图交付物 `v1.0/full_v8`、`v2_roomy/v2_compact`、`v3`、`serdes_5g_testchip_pdk`、`docs/status/current.md` 与未提交 `verification/plotting/build_xhs_pack_20261126.py`）：
+  - **跨机器可移植性与基础设施收口**：统一 `src/serdes_flow/project.py` 与 `src/serdes_flow/layout/pdk.py` 共用 `env -> config/local.toml -> config/*.toml -> PATH` 解析链，清除活跃脚本中的本机绝对硬编码路径；补齐 `spice.read_raw` 复数 AC 二进制 raw 支持；闭合 `serdes_flow.layout.audit` Schema，覆盖全仓 90+ 签核宏与片顶并消除误报 WARN。
+  - **技能体系与 CI 门禁**：新增 [`.agents/skills/sky130-analog-sim-flow/SKILL.md`](../../.agents/skills/sky130-analog-sim-flow/SKILL.md)（工作区工程技能增至 7 份，总表见 [`.agents/skills/README.md`](../../.agents/skills/README.md)），落地 GitHub Actions 轻量 CI（`.github/workflows/repo-ci.yml`，运行 `pytest` + `repository_hygiene.py audit` + `serdes_flow.layout.audit`）并完成仓库卫生清理。
+  - **顶层文档与机器配置同步**：同步 [`AGENTS.md`](../../AGENTS.md)、[`config/mainline_working_revision.toml`](../../config/mainline_working_revision.toml)（修正 5G 升级 5 宏 PLL/SSPD 指针并增补 `[serdes_5g_v3]` 与非主线 `[serdes_5g_testchip]`）、[`docs/overview/revisions.md`](../overview/revisions.md)（更新 PI v4 与 v3/testchip 入口）、[`docs/overview/development_map.md`](../overview/development_map.md)、[`docs/overview/area.md`](../overview/area.md) 与 [`docs/overview/template_playbook.md`](../overview/template_playbook.md)；通过 TOML 路径全检与 `tests/test_doc_links.py`。
+
 ## 活跃登记与交付（2026-11-30）
 
 - 2026-11-30 / Antigravity（Coordinator + 4 路隔离 subagent `13e96b79` / `295c2029` / `9bb89e10` / `b503c458`，**全部 `ngspice / magic / netgen / openroad` 已归还，实时 `0` 进程，状态：已完成**）/ **SKY130A QFN-48 5.0 Gb/s SerDes 完整流片测试片（`serdes_5g_testchip_pdk`）物理签核与版图批处理防卡死治理定制**（输入基线 `HEAD=22ca412`；严格零改动冻结 `v1.0/full_v8`、`v2_roomy/v2_compact`、`v3`、`v4p1`、`v5_pdk`、`v6_pdk`、`v6_r2_pdk`、`hs_io_5g_pdk`、`build_chip_top_5g{,_v3}_pdk.py`、`analyze_chip_5g{,_v3}_ir_em.py`、`plot_chip_top_5g{,_v3}_pdk.py` 与未提交 `verification/plotting/build_xhs_pack_20261126.py`）：

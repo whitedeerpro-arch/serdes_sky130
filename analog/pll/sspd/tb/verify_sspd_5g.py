@@ -2,7 +2,7 @@
 """Comprehensive post-layout CPEX verification suite for `sspd_5g_pdk`.
 
 Runs strictly on the Magic-extracted CPEX netlist (`sspd_5g_pdk_cpex.spice`,
-`cthresh 0.01`, 663 parasitic capacitors) using `/opt/ngspice47/bin/ngspice`
+`cthresh 0.01`, 663 parasitic capacitors) using ngspice (`serdes_flow.project.ngspice()`)
 with single-process, single-thread execution (`num_threads=1`).
 
 Tests executed (resumable via per-test JSON caches in output dir):
@@ -38,13 +38,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification"))
-from serdes_flow import spice  # noqa: E402
+from serdes_flow import project, spice  # noqa: E402
 
-NGSPICE = Path("/opt/ngspice47/bin/ngspice")
+NGSPICE = Path(project.ngspice())
 SPICEINIT = REPO / "config/ngspice/spiceinit"
-PDK_LIB = Path("/home/host/.volare/sky130A/libs.tech/ngspice/sky130.lib.spice")
-SC_SPICE = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice")
+PDK_LIB = project.model_library()
+SC_SPICE = project.stdcell_spice()
 PRIM_SPICE = REPO / "analog/common/devices/spice/sky130_primitives.spice"
 PFET_LVT_SPICE = REPO / "analog/common/devices/spice/sky130_pfet_lvt.spice"
 DIV2_SPICE = REPO / "analog/pll/vco_5g/spice/lc_5g_div2_oct_pdk.spice"

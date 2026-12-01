@@ -22,7 +22,7 @@ import time
 
 import numpy as np
 
-from serdes_flow import spice
+from serdes_flow import project, spice
 from serdes_flow.corners import Condition
 from serdes_flow.project import ROOT
 
@@ -30,7 +30,7 @@ _m = importlib.util.spec_from_file_location("pfd_cp_mc", ROOT / "analog/pll/pfd/
 pm = importlib.util.module_from_spec(_m)
 _m.loader.exec_module(pm)
 RESULTS = ROOT / "results/analog/pll/pfd/pfd_cp_sc"
-SC_LIB = "/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+SC_LIB = str(project.stdcell_spice())
 SC = """.subckt pll_pfd_sc ref fb rst_b up dn vdd vss
 Xup ref vdd clear_b vss vss vdd vdd qu sky130_fd_sc_hd__dfrtp_1
 Xdn fb vdd clear_b vss vss vdd vdd qd sky130_fd_sc_hd__dfrtp_1

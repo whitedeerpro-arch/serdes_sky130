@@ -38,7 +38,7 @@ import numpy as np
 from serdes_flow import feedback, model_library, pnoise, project, watch
 
 ROOT = project.ROOT
-NGSPICE = "/opt/ngspice47/bin/ngspice"
+NGSPICE = project.ngspice()
 
 OUT_DIR = ROOT / "results/verification/stability_5g_20261126"
 FIG_LDO_PDN = ROOT / "docs/figures/verification/serdes_5g_ldo_bias_pdn_20261126.png"

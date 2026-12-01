@@ -1,7 +1,8 @@
 """Audit source artifacts and retired paths; archive runtime files with receipts.
 
-Only layout logs/EXT and repository-root waveform files are selected. Test
-fixtures, circuit sources, results and release baselines are outside this set.
+Only layout logs/EXT/scratch `_*.tcl` and repository-root waveform/EXT/openEMS
+dump files are selected. Test fixtures, circuit sources, results and release
+baselines are outside this set.
 """
 from __future__ import annotations
 
@@ -23,11 +24,19 @@ def digest(path):
 
 
 def runtime_files():
-    files = {p for p in (ROOT / "analog").rglob("*")
-             if "layout" in p.relative_to(ROOT).parts and p.suffix in (".log", ".ext")
-             and p.is_file() and not p.is_symlink()}
-    files.update(p for p in ROOT.iterdir()
-                 if p.is_file() and not p.is_symlink() and p.suffix in (".vcd", ".raw", ".fst"))
+    files = set()
+    analog_dir = ROOT / "analog"
+    if analog_dir.is_dir():
+        for p in analog_dir.rglob("*"):
+            if "layout" not in p.relative_to(ROOT).parts or not p.is_file() or p.is_symlink():
+                continue
+            if p.suffix in (".log", ".ext") or (p.suffix == ".tcl" and p.name.startswith("_")):
+                files.add(p)
+    files.update(
+        p for p in ROOT.iterdir()
+        if p.is_file() and not p.is_symlink()
+        and (p.suffix in (".vcd", ".raw", ".fst", ".ext") or p.name in ("et", "ht"))
+    )
     return sorted(files)
 
 

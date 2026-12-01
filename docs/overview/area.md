@@ -1,10 +1,19 @@
 # 芯片面积汇总（实测版图签核）
 
-本页汇总两条物理实现线的实测版图外框面积，数据均直接读取本机签核 `.mag` 与 `.def` 几何边界。片级摆位、去耦配置与 Plan-C v2 签核详见 [chip_floorplan_20261123.md 第 14 节](../layout/chip_floorplan_20261123.md#14-50-gbs-plan-c-v2-架构升级电磁低-esr-pdn-加固与多预算-var-全片签核2026-11-28)。
+本页汇总各物理实现线的实测版图外框面积，数据均直接读取本机签核 `.mag`、`.def` 几何边界及 `results/catalog/` 固定台账；完整验证状态与采用口径统一见 [当前状态](../status/current.md)，片级摆位与 Plan-C v2 签核详见 [chip_floorplan_20261123.md 第 14 节](../layout/chip_floorplan_20261123.md#14-50-gbs-plan-c-v2-架构升级电磁低-esr-pdn-加固与多预算-var-全片签核2026-11-28)。
+
+## 0. 全系实现线外框总览（截至 2026-11-30）
+
+| 实现线 / 定位 | 顶层单元 | 外框 `W × H` (µm) | 面积 (mm²) | 宏数 / 去耦 | 固定签核台账 |
+|---|---|---:|---:|---|---|
+| **5G Plan-C v2（紧凑 400 mVppd 核心）** | `serdes_5g_top_pdk` (`v2_roomy`) | `936.0 × 684.0` | `0.6402` | 14 宏 · 139 块 v2 瓦片（`163.91 pF`） | [serdes_5g_signoff_20261128.json](../../results/catalog/serdes_5g_signoff_20261128.json) |
+| **5G SerDes v3（全摆幅 + HS I/O 核心）** | `serdes_5g_top_v3_pdk` (`v3_fullswing_io`) | `1032.0 × 684.0` | `0.7059` | 20 宏 · 170 块 v2 瓦片（`200.91 + 28 = 228.91 pF`） | [serdes_5g_v3_signoff_20261129.json](../../results/catalog/serdes_5g_v3_signoff_20261129.json) |
+| **【并行实验分支，非主线】QFN-48 测试片** | `serdes_5g_testchip_pdk` | `1634.0 × 1259.0`（核心 `1064.0 × 684.0`） | `2.0572`（核心 `0.7278`） | 69 宏（含 48 焊盘 + 封环）· 155 块瓦片（整片 `252.54 pF`） | [serdes_5g_testchip_signoff_20261130.json](../../results/catalog/serdes_5g_testchip_signoff_20261130.json) |
+| **4G 环振对照基线（无电感核心）** | `serdes_4g_top_pdk` (`v1.0` / `full_v8`) | `845.4 × 601.4` | `0.5084` | 20 实装宏（21 规划实例）· 208 块瓦片（`245.2 pF`） | [chip_physical_audit_20261126.json](../../results/catalog/chip_physical_audit_20261126.json) |
 
 ---
 
-## 1. 主推设计：5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，`v2_roomy`）实测面积
+## 1. 紧凑 400 mVppd 核心基线：5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，`v2_roomy`）实测面积
 
 核心尺寸 **`936.0 × 684.0 µm = 640,224.0 µm²（0.6402 mm²，AR = 1.37）`**；同面积对照 `v2_compact` 为 `936.0 × 650.0 µm = 0.6084 mm²`（127 块瓦片，`DEC_A` 减半，线圈 N/S 禁布 `45/60 µm`）。数据源见 [build_chip_top_5g_pdk.py](../../verification/layout/build_chip_top_5g_pdk.py) 与 [serdes_5g_signoff_20261128.json](../../results/catalog/serdes_5g_signoff_20261128.json)：
 
@@ -32,7 +41,22 @@ v1 Plan-C（2026-11-26，13 宏、131 块 v1 瓦片、`0.6084 mm²`）的逐宏�
 
 ---
 
-## 2. 无电感对照基线：4.0 Gb/s 环振（`v1.0` / `full_v8`）规划外框
+## 2. 5.0 Gb/s SerDes v3（全摆幅 + HS I/O 核心）与并行实验性 QFN-48 测试片新增宏面积
+
+两项后续装配均复用第 1 节已签核的 PLL/SSPD、LDO、BIAS、RX（含 PI v4）核心宏；以下仅列出新增或替换宏的实测尺寸（完整验证结果与边界见 [当前状态](../status/current.md)）：
+
+- **5.0 Gb/s SerDes v3（`serdes_5g_top_v3_pdk`，[serdes_5g_v3_signoff_20261129.json](../../results/catalog/serdes_5g_v3_signoff_20261129.json)）**：核心 **`1032.0 × 684.0 µm = 0.7059 mm²`**（`AR = 1.51`，较 `v2_roomy` 面积 `+10.26%`、高度 `+0 µm`），核心有源宏占比 `67.0%`（`0.4729 mm²`）、I/O 与 ESD 占 `0.0627 mm²`、170 块低 ESR v2 去耦瓦片占 `10.4%`（`200.91 pF` + TX 内置 `28.0 pF` = `228.91 pF`）。
+  - **一体化全摆幅 TX v6 R2（`serdes_tx_sst_top_v6_r2_pdk`）**：`273.38 × 265.81 µm = 72,667.1 µm²`（含 `6×1` `28 pF` 细长条 LDO `sst_vdrv_ldo_v6_strip_pdk` `262.0 × 46.0 µm`，较原版 `v6_pdk` 缩 `-29.0%`）；
+  - **4× 5G 定制 HS I/O（`serdes_5g_hs_io_cell_pdk`）**：单引脚 `175.0 × 78.0 µm = 13,650.0 µm²`（`82 µm` GSSG 节距，南向 TX ⊥ 东向 RX 90° 正交）；
+  - **2× 1.8 V 有源 RC BigFET ESD 钳位（`serdes_5g_esd_clamp_1v8_pdk`）**：单颗 `99.0 × 61.5 µm = 6,088.5 µm²`。
+- **【并行实验分支，非主线替代】QFN-48 测试片（`serdes_5g_testchip_pdk`，[serdes_5g_testchip_signoff_20261130.json](../../results/catalog/serdes_5g_testchip_signoff_20261130.json)）**：整片 Die **`1634.0 × 1259.0 µm = 2.0572 mm²`**（内核心 `1064.0 × 684.0 µm = 0.7278 mm²`，含 48 脚外圈与 `10.0 µm` M1–M5 封环），共 69 颗实装 PDK 宏与 155 块低 ESR v2 去耦瓦片（整片 `252.54 pF`）。
+  - **测试片数字顶层 `v4p2_testchip`（`serdes_digital_top_v4_testchip`）**：`417.70 × 389.60 µm = 162,735.9 µm²`（`9,936` 标准单元，内置 `41.43 pF`）；
+  - **辅助模拟前端 `aux_5g_pdk`**：`refclk_rx_250m_pdk` `66.0 × 49.0 µm = 3,234.0 µm²`、`atest_mux_5g_pdk` `78.0 × 51.6 µm = 4,024.8 µm²`；
+  - **44× 定制 QFN-48 Padring（`padring_5g_pdk`）**：统一槽位 `78.0 × 140.0 µm = 10,920.0 µm²`（6 类单元，较官方 `sky130_ef_io` 外圈面积省 `-30.2%`），配 4× HS I/O 与 5× 1.8 V ESD 钳位。
+
+---
+
+## 3. 无电感对照基线：4.0 Gb/s 环振（`v1.0` / `full_v8`）规划外框
 
 核心尺寸 **`845.4 × 601.4 µm = 508,423.6 µm²（0.5084 mm²，AR = 1.41）`**，按规划供电域汇总如下：
 
@@ -47,4 +71,4 @@ v1 Plan-C（2026-11-26，13 宏、131 块 v1 瓦片、`0.6084 mm²`）的逐宏�
 | `vdd_d` | 数字顶层 `v3.1` | 1 | `103,931.94` |
 | **功能实例合计** | | **21** | **`302,392.55`**（`59.5%`） |
 
-`full_v8` 实装装配含 20 颗合并功能宏与 12 组共 208 块混合去耦瓦片（`8.0 µm` 极板，`245.2 pF`）；两版均不含外圈 Padring/ESD，Padring 面积随 I-TOP-01 锁定。
+`full_v8` 实装装配含 20 颗合并功能宏与 12 组共 208 块混合去耦瓦片（`8.0 µm` 极板，`245.2 pF`）；`v2_roomy` 与 `full_v8` 为纯核心（不含外圈 Padring），`v3` 在核心边缘集成 4× HS I/O 与 2× ESD 钳位，完整 48 脚 Padring 与封环目前在并行实验分支 `serdes_5g_testchip_pdk` 中验证，主线 Padring 收口状态见 [当前状态](../status/current.md)。

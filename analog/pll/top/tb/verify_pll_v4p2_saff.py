@@ -23,10 +23,10 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import bias, rcorner, spice  # noqa: E402
+from serdes_flow import bias, project, rcorner, spice  # noqa: E402
 from serdes_flow.corners import Condition  # noqa: E402
 
-SC_LIB = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice")
+SC_LIB = project.stdcell_spice()
 REF_PARAMS_JSON = REPO / "results/analog/pll/top/v4_closed_loop_20261123/summary.json"
 TREF = 4.0e-9
 

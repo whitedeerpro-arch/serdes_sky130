@@ -28,21 +28,27 @@ from matplotlib.collections import PatchCollection
 from matplotlib.patches import Patch, Rectangle
 
 REPO = Path(__file__).resolve().parents[2]
-PDK_ROOT = Path("/home/host/.volare")
-PDK = PDK_ROOT / "sky130A"
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config  # noqa: E402
+
+_PDK = load_pdk_config()
+_TOOLS = load_layout_tools()
+PDK_ROOT = _PDK.root
+PDK = _PDK.path
 SC_HD = PDK / "libs.ref/sky130_fd_sc_hd"
 OL_HD = PDK / "libs.tech/openlane/sky130_fd_sc_hd"
 OL_TECH = PDK / "libs.tech/openlane"
 
 YOSYS = Path("/opt/eda_pnr/envs/pnr/bin/yosys")
 OPENROAD = Path("/opt/eda_pnr/envs/pnr/bin/openroad")
-MAGIC = Path("/home/host/.local/bin/magic")
-MAGIC_RC = PDK / "libs.tech/magic/sky130A.magicrc"
+MAGIC = Path(_TOOLS.magic)
+MAGIC_RC = _PDK.magic_rc
 
-NGC = Path.home() / ".local/eda/netgen/usr/lib/netgen"
-NETGENEXEC = NGC / "tcl/netgenexec"
-NETGEN_TCL = NGC / "tcl/netgen.tcl"
-NETGEN_SETUP = PDK / "libs.tech/netgen/sky130A_setup.tcl"
+NGC = _TOOLS.netgen_dir
+NETGENEXEC = _TOOLS.netgen_exec
+NETGEN_TCL = _TOOLS.netgen_tcl
+NETGEN_SETUP = _PDK.netgen_setup
 
 TLEF_NOM = SC_HD / "techlef/sky130_fd_sc_hd__nom.tlef"
 SC_LEF = SC_HD / "lef/sky130_fd_sc_hd.lef"

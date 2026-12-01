@@ -1,10 +1,10 @@
 # 版本与基线
 
-项目级采用状态及验证边界见[当前状态](../status/current.md)。5G Plan-C v2 固定台账见 [serdes_5g_signoff_20261128.json](../../results/catalog/serdes_5g_signoff_20261128.json)（v1 基线见 [serdes_5g_signoff_20261126.json](../../results/catalog/serdes_5g_signoff_20261126.json) 与 [chip_physical_audit_20261126.json](../../results/catalog/chip_physical_audit_20261126.json)）；4G `v1.0` 机器可读入口见 [主线工作修订](../../config/mainline_working_revision.toml) 与 [v1_0_subsystem_evidence.json](../../results/catalog/v1_0_subsystem_evidence.json)。
+项目级采用状态及验证边界见[当前状态](../status/current.md)。机器可读主入口见[主线工作修订](../../config/mainline_working_revision.toml)；各基线固定签核台账见 5G Plan-C v2 [serdes_5g_signoff_20261128.json](../../results/catalog/serdes_5g_signoff_20261128.json)（历史 v1 基线见 [serdes_5g_signoff_20261126.json](../../results/catalog/serdes_5g_signoff_20261126.json) 与 [chip_physical_audit_20261126.json](../../results/catalog/chip_physical_audit_20261126.json)）、5G SerDes v3 [serdes_5g_v3_signoff_20261129.json](../../results/catalog/serdes_5g_v3_signoff_20261129.json)、并行实验性 QFN-48 测试片 [serdes_5g_testchip_signoff_20261130.json](../../results/catalog/serdes_5g_testchip_signoff_20261130.json) 以及 4G `v1.0` [v1_0_subsystem_evidence.json](../../results/catalog/v1_0_subsystem_evidence.json)。
 
 ---
 
-## 1. 主推 5.0 Gb/s（Plan-C v2 `serdes_5g_top_pdk`，2026-11-28）权威源码入口
+## 1. 紧凑 400 mVppd 核心基线：5.0 Gb/s Plan-C v2（`serdes_5g_top_pdk`，2026-11-28）权威源码入口
 
 | 子系统 | 权威网表 / RTL / 脚本源码 | 已签核 PDK 版图目录 | 设计与签核入口 |
 |---|---|---|---|
@@ -16,13 +16,28 @@
 | **`r5` CML→CMOS** | [`cml_to_cmos_r5.spice`](../../analog/common/cml_to_cmos/spice/cml_to_cmos_r5.spice) | [`r5_pdk`](../../analog/common/cml_to_cmos/layout/variants/r5_pdk/README.md) | [clock_receiver.md](../design/clock_receiver.md) |
 | **HV18 Kelvin LDO & BIAS v2** | [`pll_supply_hv18_v2_cur.spice`](../../analog/ldo/spice/pll_supply_hv18_v2_cur.spice)、[`bias_v2.spice`](../../analog/bias/spice/bias_v2.spice) | [`v2_cur_kelvin_pdk`](../../analog/ldo/layout/variants/v2_cur_kelvin_pdk/README.md) · [`bias/v2_pdk`](../../analog/bias/layout/variants/v2_pdk/README.md) | [ldo_v2.md](../design/ldo_v2.md)、[bias_v2.md](../design/bias_v2.md) |
 | **5G TX CMOS/SST v5** | [`tx_sst_top_5g.spice`](../../analog/tx/sst/spice/tx_sst_top_5g.spice)、[`tx_sst_serializer16_5g.spice`](../../analog/tx/sst/spice/tx_sst_serializer16_5g.spice)、[`tx_sst_driver_5g.spice`](../../analog/tx/sst/spice/tx_sst_driver_5g.spice) | [`tx/sst/v5_pdk`](../../analog/tx/sst/layout/variants/v5_pdk/summary.json) · [`v4p5_pdk`](../../analog/tx/sst/layout/variants/v4p5_pdk/summary.json) | [tx_sst_v4.md](../design/tx_sst_v4.md) |
-| **5G RX CMOS 顶层** | [`rx_cmos_top_5g_pdk.spice`](../../analog/rx/cmos_rx/spice/rx_cmos_top_5g_pdk.spice)、[`rx_ctle_shunt_5g_pdk.spice`](../../analog/rx/cmos_rx/spice/rx_ctle_shunt_5g_pdk.spice)、[`rx_pi_4ph_iq_5g_v3.spice`](../../analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v3.spice)、[`rx_dt_sampler_5g.spice`](../../analog/rx/cmos_rx/spice/rx_dt_sampler_5g.spice) | [`rx_top_5g_pdk`](../../analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/summary.json) · [`ctle_shunt_5g_w3_pdk`](../../analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/summary.json) · [`v5g_4ph_v3_pdk`](../../analog/rx/cmos_rx/layout/variants/v5g_4ph_v3_pdk/summary.json) · [`slicer_5g_pdk`](../../analog/rx/cmos_rx/layout/variants/slicer_5g_pdk/summary.json) | [rx_cmos_v2.md](../design/rx_cmos_v2.md) |
+| **5G RX CMOS 顶层（含 PI v4）** | [`rx_cmos_top_5g_pdk.spice`](../../analog/rx/cmos_rx/spice/rx_cmos_top_5g_pdk.spice)、[`rx_ctle_shunt_5g_pdk.spice`](../../analog/rx/cmos_rx/spice/rx_ctle_shunt_5g_pdk.spice)、[`rx_pi_4ph_iq_5g_v4.spice`](../../analog/rx/cmos_rx/spice/rx_pi_4ph_iq_5g_v4.spice)、[`rx_dt_sampler_5g.spice`](../../analog/rx/cmos_rx/spice/rx_dt_sampler_5g.spice) | [`rx_top_5g_pdk`](../../analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/summary.json) · [`ctle_shunt_5g_w3_pdk`](../../analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/summary.json) · [`v5g_4ph_v4_pdk`](../../analog/rx/cmos_rx/layout/variants/v5g_4ph_v4_pdk/summary.json) · [`slicer_5g_pdk`](../../analog/rx/cmos_rx/layout/variants/slicer_5g_pdk/summary.json) | [rx_cmos_v2.md](../design/rx_cmos_v2.md) |
 | **5G 32-bit 数字顶层 `v4p1`** | [`serdes_digital_top_v4.sv`](../../digital/pnr/rtl_v4_32b/serdes_digital_top_v4.sv) · [`run_v4p1_5g_coopt_pnr.py`](../../digital/pnr/run_v4p1_5g_coopt_pnr.py) | [`hd_pnr_v4p1_5g_coopt`](../../digital/pnr/variants/hd_pnr_v4p1_5g_coopt/serdes_digital_top_v4/summary.json) | [5G v2 签核台账](../../results/catalog/serdes_5g_signoff_20261128.json) |
 | **PCB 信道家族（C0–C5）** | [`config/channel_family.toml`](../../config/channel_family.toml)、`verification/models/channel/pcb_family/*.s4p` | — | [channel_model.md](../design/channel_model.md) |
 
 ---
 
-## 2. 4.0 Gb/s 无电感环振对照基线（`v1.0` / `full_v8`）源码入口
+## 2. 5.0 Gb/s 全摆幅 + 高速 I/O 核心（SerDes v3 `serdes_5g_top_v3_pdk`）与并行实验性 QFN-48 测试片分支
+
+5G SerDes v3（2026-11-29）复用第 1 节已签核的 PLL/SSPD、LDO、BIAS、RX（PI v4）与数字 `v4p1` 宏，并新增全摆幅 TX v6 R2 与 5G 定制高速 I/O；QFN-48 测试片（2026-11-30）为面向封装/首片测试架构的**并行实验分支（非主线替代）**：
+
+| 子系统 / 分支 | 权威网表 / RTL / 脚本源码 | 已签核 PDK 版图目录 | 设计与签核入口 |
+|---|---|---|---|
+| **5G SerDes v3 全片装配（20 宏）** | [`build_chip_top_5g_v3_pdk.py`](../../verification/layout/build_chip_top_5g_v3_pdk.py) · [`analyze_chip_5g_v3_ir_em.py`](../../verification/layout/analyze_chip_5g_v3_ir_em.py) · [`plot_chip_top_5g_v3_pdk.py`](../../verification/layout/plot_chip_top_5g_v3_pdk.py) | `results/layout/chip_top_5g_20261129/plan_v3_fullswing_io/`（`64.85 MB` GDS） | [5G v3 签核台账](../../results/catalog/serdes_5g_v3_signoff_20261129.json) |
+| **5G 全摆幅 TX v6 R2（400–1000 mVppd + `tx_ei`）** | [`tx_sst_top_5g_v6.spice`](../../analog/tx/sst/spice/tx_sst_top_5g_v6.spice)、[`tx_sst_driver_5g_v6.spice`](../../analog/tx/sst/spice/tx_sst_driver_5g_v6.spice) | [`v6_r2_pdk`](../../analog/tx/sst/layout/variants/v6_r2_pdk/unified_r2_summary.json)（含 `ldo_strip`）· 原版对照 [`v6_pdk`](../../analog/tx/sst/layout/variants/v6_pdk/summary.json) | [TX v6 报告](../../results/preview_20261127/tx_v6_fullswing_signoff_20261129.md) · [tx_sst_v4.md](../design/tx_sst_v4.md) |
+| **5G 定制 HS I/O + 2 kV ESD + `openEMS` T-Coil** | [`hs_io_esd_5g.spice`](../../analog/io/hs_5g/spice/hs_io_esd_5g.spice)、[`hs_tcoil_m5m4_em.spice`](../../analog/io/hs_5g/spice/hs_tcoil_m5m4_em.spice)、[`hs_esd_clamp_1v8.spice`](../../analog/io/hs_5g/spice/hs_esd_clamp_1v8.spice) | [`hs_io_5g_pdk`](../../analog/io/hs_5g/layout/variants/hs_io_5g_pdk/summary.json) | [HS I/O 报告](../../results/preview_20261127/hs_io_esd_tcoil_signoff_20261129.md) |
+| **【并行实验分支】QFN-48 测试片全片装配（69 宏）** | [`build_chip_top_5g_testchip_pdk.py`](../../verification/layout/build_chip_top_5g_testchip_pdk.py) · [`analyze_chip_5g_testchip_ir_em.py`](../../verification/layout/analyze_chip_5g_testchip_ir_em.py) · [`plot_chip_top_5g_testchip_pdk.py`](../../verification/layout/plot_chip_top_5g_testchip_pdk.py) | `results/layout/chip_top_5g_testchip_20261129/`（`85.58 MB` GDS） | [测试片签核台账](../../results/catalog/serdes_5g_testchip_signoff_20261130.json) · [中文报告](../../results/preview_20261127/serdes_5g_testchip_qfn48_signoff_20261130.md) |
+| **【并行实验分支】测试片数字顶层 `v4p2_testchip`** | [`serdes_digital_top_v4_testchip.sv`](../../digital/pnr/rtl_v4p2_testchip/serdes_digital_top_v4_testchip.sv) · [`run_v4p2_testchip_pnr.py`](../../digital/pnr/run_v4p2_testchip_pnr.py) | [`hd_pnr_v4p2_testchip`](../../digital/pnr/variants/hd_pnr_v4p2_testchip/serdes_digital_top_v4_testchip/summary.json) | [测试片签核台账](../../results/catalog/serdes_5g_testchip_signoff_20261130.json) |
+| **【并行实验分支】辅助模拟前端 `aux_5g_pdk` & QFN-48 Padring `padring_5g_pdk`** | [`refclk_rx_250m_pdk.spice`](../../analog/io/aux_5g/spice/refclk_rx_250m_pdk.spice)、[`atest_mux_5g_pdk.spice`](../../analog/io/aux_5g/spice/atest_mux_5g_pdk.spice)、[`padring_5g_cells.spice`](../../analog/io/padring_5g/spice/padring_5g_cells.spice) | [`aux_5g_pdk`](../../analog/io/aux_5g/layout/variants/aux_5g_pdk/summary.json) · [`padring_5g_pdk`](../../analog/io/padring_5g/layout/variants/padring_5g_pdk/summary.json) | [aux_5g 签核](../../results/analog/io/aux_5g_20261129/aux_5g_signoff_summary.json) · [Padring 对标](../../results/analog/io/padring_5g_20261129/padring_vs_sky130_ef_io_benchmark.json) |
+
+---
+
+## 3. 4.0 Gb/s 无电感环振对照基线（`v1.0` / `full_v8`）源码入口
 
 | 子系统 | 权威网表 / RTL 源码 | 已签核 PDK 版图目录 | 设计文档 |
 |---|---|---|---|
@@ -35,8 +50,8 @@
 
 ---
 
-## 3. 版本演进与历史追溯策略
+## 4. 版本演进与历史追溯策略
 
-- **隔离变体目录**：每次架构或加固演进采用独立变体目录（如 `v5_pdk`、`rx_top_5g_pdk`、`hd_pnr_v4p1_5g_coopt`），不覆写已签核基线。
+- **隔离变体目录**：每次架构或加固演进采用独立变体目录（如 `v5_pdk`、`v6_r2_pdk`、`hs_io_5g_pdk`、`v5g_4ph_v4_pdk`、`rx_top_5g_pdk`、`hd_pnr_v4p1_5g_coopt`、`hd_pnr_v4p2_testchip`），不覆写已签核基线。
 - **已退役物理产物存证**：淘汰的中间版图变体均已带 SHA-256 存证归档至盘外，清单见 [`results/catalog/README.md`](../../results/catalog/README.md#波形归档与历史退役清单)（含 [`retired_pre_release_20261123.json`](../../results/catalog/retired_pre_release_20261123.json)、[`retired_legacy_vars_20261120.json`](../../results/catalog/retired_legacy_vars_20261120.json) 与 [`retired_divider_vars_20261120.json`](../../results/catalog/retired_divider_vars_20261120.json)）。
 - **历史基线在 git 历史中追溯**：早期全 CML 版图前基线（`baseline-prelayout-20261113`）、历史原型冻结（`v0.1-design-freeze-20261028`）以及 2026-11-26 整理前的过程快照，均已从工作树精简并完整保留在 git 历史（标签 `v1.0` 与提交 `b10e989`）。

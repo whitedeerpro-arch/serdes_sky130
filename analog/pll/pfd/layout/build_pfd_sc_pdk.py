@@ -19,12 +19,15 @@ import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification/layout"))
 from geometry import Cell  # noqa: E402
+from serdes_flow.layout.pdk import load_pdk_config  # noqa: E402
 
-PDK_ROOT = Path(os.environ.get("PDK_ROOT", "/home/host/.volare"))
-SC_MAG_DIR = PDK_ROOT / "sky130A/libs.ref/sky130_fd_sc_hd/mag"
-SC_SPICE = PDK_ROOT / "sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+_PDK = load_pdk_config()
+PDK_ROOT = _PDK.root
+SC_MAG_DIR = _PDK.path / "libs.ref/sky130_fd_sc_hd/mag"
+SC_SPICE = _PDK.stdcell_spice
 PFD_SPICE = REPO / "analog/pll/pfd/spice/pfd_sc.spice"
 
 SITE_W = 0.46

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from serdes_flow import bias, mc, spice, stats
+from serdes_flow import bias, mc, project, spice, stats
 from serdes_flow.corners import Condition
 from serdes_flow.project import ROOT
 
@@ -50,7 +50,7 @@ def pwl(times, shifts, vdd):
     return " ".join(f"{x:.6e} {y:.4g}" for x, y in pts)
 
 
-SC_LIB = "/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+SC_LIB = str(project.stdcell_spice())
 PFD = "custom"   # --pfd: custom pll_pfd or the standard-cell pll_pfd_sc (analog/pll/pfd/spice/pfd_sc.spice)
 
 

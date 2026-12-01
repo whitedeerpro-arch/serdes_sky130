@@ -41,11 +41,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from serdes_flow import bias, eye, spice, watch  # noqa: E402
+from serdes_flow import bias, eye, project, spice, watch  # noqa: E402
 from serdes_flow.corners import Condition  # noqa: E402
 from serdes_flow.waves import crossings  # noqa: E402
 
-SC_LIB = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice")
+SC_LIB = project.stdcell_spice()
 DEFAULT_CAMP = REPO / "results/verification/top_cosim_5g_20261124"
 DEFAULT_FIG = REPO / "docs/figures/system/serdes_5g_top_cosim_20261124.png"
 

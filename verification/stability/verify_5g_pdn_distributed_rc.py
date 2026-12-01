@@ -9,7 +9,7 @@ geometry + Magic-extracted ngspice PEX netlists for BOTH:
 
 Simulates ALL 8 power domains (`VDD_Q`, `VDD_A`, `VDD_TX`, `VDD_RX`, `VDD_BIAS`, `VDD_DIG`,
 `VDD_HV33`, `VDD_CORE`) in ngspice AC (`10 kHz - 10 GHz`) and switching-burst transient under
-3 explicit physical models (strictly 1 concurrent `/opt/ngspice47/bin/ngspice`, `num_threads=1`):
+3 explicit physical models (strictly 1 concurrent ngspice process, `num_threads=1`):
   1. `v1_idealized` : Legacy lumped assumption (overstated cap, flat 1.5 Ohm bank ESR, zero moat/detour)
   2. `v1_true_rc`   : True `.mag` v1 tile RC/NQS + `0.90 um` M2 buses/U-turns + P+ guard moat return
                       + `DEC_Q` `370 um` South outer-ring detour
@@ -44,13 +44,14 @@ import numpy as np
 from scipy.optimize import least_squares
 
 REPO = Path(__file__).resolve().parents[2]
-for _p in (REPO / "verification/layout", REPO / "analog/tx/sst/layout"):
+for _p in (REPO / "src", REPO / "verification/layout", REPO / "analog/tx/sst/layout"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
 import decap_5g_tiles_v2 as d2  # noqa: E402
+from serdes_flow import project  # noqa: E402
 
-NGSPICE = "/opt/ngspice47/bin/ngspice"
+NGSPICE = project.ngspice()
 OUT_DIR = REPO / "results/verification/pdn_5g_dist_rc_20261127"
 V1_MAG_DIR = REPO / "results/layout/chip_top_5g_20261126/plan_v4p1/decap_tiles"
 V1_EXT_DIR = REPO / "results/layout/decap_5g_v2_20261127/mos_res_sweep/v1_ext"

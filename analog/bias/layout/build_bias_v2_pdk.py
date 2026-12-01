@@ -30,11 +30,13 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification/layout"))
 from geometry import Cell, pdk_device  # noqa: E402
 import magicutil as mu  # noqa: E402
+from serdes_flow import project  # noqa: E402
 
-PNP_MAG = Path("/home/host/.volare/sky130A/libs.ref/sky130_fd_pr/mag/sky130_fd_pr__rf_pnp_05v5_W3p40L3p40.mag")
+PNP_MAG = project.pr_mag_dir() / "sky130_fd_pr__rf_pnp_05v5_W3p40L3p40.mag"
 PLOT_MAG = REPO / "verification/layout/plot_mag.py"
 MIM1 = "sky130_fd_pr__cap_mim_m3_1"
 MIM2 = "sky130_fd_pr__cap_mim_m3_2"

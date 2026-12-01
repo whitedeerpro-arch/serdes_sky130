@@ -31,8 +31,10 @@ from matplotlib.patches import Polygon as MplPolygon, Rectangle
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "verification/layout"))
 import magicutil as mu  # noqa: E402
+from serdes_flow.layout.pdk import load_layout_tools, load_pdk_config  # noqa: E402
 
 RESULTS_DIR = REPO / "results" / "layout" / "vco_5g_ind_explore"
 VARIANTS_ROOT = Path(__file__).resolve().parent / "variants"
@@ -40,8 +42,8 @@ SQ_MAG = VARIANTS_ROOT / "ind_sym_2n2_pdk" / "vco5g_ind_sym_2n2_pdk.mag"
 SQ_SUMMARY = VARIANTS_ROOT / "ind_sym_2n2_pdk" / "summary.json"
 FIG_COMPARE = REPO / "docs" / "figures" / "layout" / "vco5g_inductor_sq_oct_fig8_20261124.png"
 
-KLAYOUT_BIN = Path("/home/host/.local/bin/klayout")
-KLAYOUT_DRC = Path("/home/host/.volare/sky130A/libs.tech/klayout/drc/sky130A_mr.drc")
+KLAYOUT_BIN = Path(load_layout_tools().klayout)
+KLAYOUT_DRC = load_pdk_config().klayout_drc_mr
 
 MU0 = 4.0 * math.pi * 1e-7
 _GL_X, _GL_W = np.polynomial.legendre.leggauss(6)

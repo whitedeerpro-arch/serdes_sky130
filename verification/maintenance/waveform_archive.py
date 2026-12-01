@@ -180,7 +180,7 @@ def verify(a):
     for p in links():
         n += 1
         target = Path(os.readlink(p))
-        if not target.is_file():
+        if not target.exists():
             bad += 1
             print(f"MISSING {p.relative_to(ROOT)} -> {target}")
     manifests = sorted(LOG.glob("*_archive/manifest.jsonl"))
@@ -189,7 +189,7 @@ def verify(a):
             for line in m.read_text().splitlines():
                 r = json.loads(line)
                 p = ROOT / r["path"]
-                if p.is_symlink() and sha(p) != r["sha256"]:
+                if p.is_symlink() and p.is_file() and sha(p) != r["sha256"]:
                     bad += 1
                     print(f"CHANGED {r['path']}")
     print(f"{n} archived links, {bad} problems" + (" (content checked)" if a.sha else ""))

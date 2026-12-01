@@ -27,4 +27,4 @@
 - **Under-MIM 器件区迁入 `Col 1` 下半区（`y ≈ -20.0 µm`）并重构顺序 `[Xinv, Xint, Xfast] + Xrz`**：
   - S/D M2 梳状母线直接压在有源扩散上方，CMOS 孤岛高度从 `10.40 µm` 缩至 `9.40 µm`（`16.65 × 9.40 µm`），完整保留 2026-11-17 审阅全部修复：12 根沟长匹配偏置场多晶硅 MOS dummy（6 NMOS 接 `vss`、6 PMOS 接 `vdd`）、`Xrz` 两侧接地 `0.69 µm` poly dummy、共享 `P+/N+` 护环框及连续 `nwell`、零浮空非器件 poly。
   - `Xrz` 移至右侧紧邻 `Xfast` 并贴近底边：`pre_ref / pre_en / vdd` 从左侧直入 CMOS 孤岛，**彻底消除跨 `Xrz` 的 M2 跨桥与顶部 `vdd` 跨越**；`ctrl` 金属走线由约 `35 µm` 缩短至约 `14 µm`，`ctrl` 总寄生电容从 `11.920 fF` 降至 `6.984 fF`（对地从 `8.913 fF` 降至 `4.451 fF`，-50.1%）。
-- **图像检查**：[整图](pll_loop_filter_k4_fused_pdk.png)、[Under-MIM 局部放大图](pll_lf_fused_under_mim.png)。
+- **图像检查**（本地可再生预览图，不入库）：`pll_loop_filter_k4_fused_pdk.png`、`pll_lf_fused_under_mim.png`。

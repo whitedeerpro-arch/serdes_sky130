@@ -28,6 +28,26 @@ analog/layout/work/
 *.fsdb
 *.fsdb.*
 
+# Regenerable macro/PnR layout preview PNGs and derived LVS/RCX/REF extraction netlists
+# stay on local disk (lightweight *_pex.spice / *_cpex.spice remain tracked for Magic-free post-layout sim).
+analog/**/layout/variants/**/*.png
+digital/pnr/variants/**/*.png
+analog/**/layout/variants/**/*_rcx.spice
+analog/**/layout/variants/**/*_rcx_*.spice
+analog/**/layout/variants/**/*_lvs.spice
+analog/**/layout/variants/**/*_ref.spice
+!analog/pll/vco/layout/variants/sym9_clean/pll_vco_core_sym9_s32p5_clean_ref.spice
+docs/figures/**/*_light.png
+docs/figures/layout/serdes_5g_top_pdk_20261126.png
+docs/figures/layout/serdes_5g_chip_top_v4p1_20261126.png
+docs/figures/layout/serdes_5g_ir_em_20261126.png
+docs/figures/layout/serdes_5g_chip_top_v2_roomy_20261128.png
+docs/figures/layout/serdes_5g_ir_em_v3_20261129.png
+docs/figures/layout/serdes_5g_testchip_ir_em_20261130.png
+docs/figures/layout/serdes_5g_testchip_pdk_20261130.png
+docs/figures/layout/serdes_5g_testchip_qfn48_bonding_20261130.png
+docs/schematics/png/*.png
+
 # Vector duplicates (~130 MB) stay on disk only; PNG twins are tracked.
 docs/figures/**/*.svg
 docs/schematics/svg/**/*.svg

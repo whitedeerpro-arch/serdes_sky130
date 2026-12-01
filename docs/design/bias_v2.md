@@ -19,7 +19,7 @@
 
 入口：[电路网表](../../analog/bias/spice/bias_v2.spice)、[叶单元生成器](../../analog/bias/layout/build_bias_v2_pdk.py)、[顶层集成生成器](../../analog/bias/layout/build_bias_top_v2.py)、[PDK 交付目录](../../analog/bias/layout/variants/v2_pdk/README.md)、[PVT/AC 台](../../analog/bias/tb/v2/run_pvt_ac.py)、[启动台](../../analog/bias/tb/v2/run_startup.py)、[MC 台](../../analog/bias/tb/v2/run_mc.py)、[后仿台](../../analog/bias/tb/v2/run_postlayout.py)。
 
-![BIAS v2 统一顶层集成宏版图](../../analog/bias/layout/variants/v2_pdk/serdes_bias_top_v2_pdk.png)
+> 宏级版图预览图 `analog/bias/layout/variants/v2_pdk/serdes_bias_top_v2_pdk.png` 保留在本地盘并可由生成器脚本再生（完整指标见 [`summary.json`](../../analog/bias/layout/variants/v2_pdk/summary.json)）。
 
 ---
 

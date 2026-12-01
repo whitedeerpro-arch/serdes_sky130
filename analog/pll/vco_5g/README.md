@@ -8,7 +8,7 @@
 
 - **原理图网表**：[`spice/lc_5g_div2_oct_pdk.spice`](spice/lc_5g_div2_oct_pdk.spice)
 - **PDK 版图生成器**：[`layout/build_lc_vco_5g_pdk.py`](layout/build_lc_vco_5g_pdk.py)（顶层与有源核心 + `÷2`）· [`layout/build_lc_ind_oct_fig8_pdk.py`](layout/build_lc_ind_oct_fig8_pdk.py)（八边形 / 8 字形电感）
-- **交付与签核摘要**：[`layout/variants/lc_vco_5g_oct_pdk/`](layout/variants/lc_vco_5g_oct_pdk/) · [`summary.json`](layout/variants/lc_vco_5g_oct_pdk/summary.json) · [顶层版图预览](layout/variants/lc_vco_5g_oct_pdk/vco5g_lc_div2_oct_pdk.png)
+- **交付与签核摘要**：[`layout/variants/lc_vco_5g_oct_pdk/`](layout/variants/lc_vco_5g_oct_pdk/) · [`summary.json`](layout/variants/lc_vco_5g_oct_pdk/summary.json)（本地可再生预览图 `vco5g_lc_div2_oct_pdk.png`）
 - **CPEX 验证脚本**：[`tb/verify_lc_vco_oct_cpex.py`](tb/verify_lc_vco_oct_cpex.py)
 
 | 指标 | 实测签核值（`lc_vco_5g_oct_pdk`） |

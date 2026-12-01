@@ -90,7 +90,7 @@
   - 切片阵列两条 `vdrv` 轨上方叠加 `2.0 µm` M5 加强带并每 3–4 片打 `via4` 缝合，阵列端到端 `vdrv` 线阻由 `8.16 Ω` 降至 **`~1.47 Ω`（约 5.5×）**；`vdrv`、`pad_p/pad_n`、`phi0..phi270` 原生 RCX 均为 `0` 段线阻（`< 1 Ω`）；
   - `sst_vdrv_ldo_pdk` 采用 3D 堆叠将 `6× 24.8×24.8 µm`（`15.3 pF`）MIM1+MIM2 置于 4 条 `high_po_1p41` 电阻上方，双 MIM 共用中央 `via34` 接地柱，单排宽 `Xpass (nf=32, m=1)` 与阵列 `vdd/vdrv` 水平共线直连。
 
-![TX v4 SST 16:1 顶层 PDK 版图](../../analog/tx/sst/layout/variants/v4_pdk/serdes_tx_sst_top_pdk.png)
+> 宏级版图预览图 `analog/tx/sst/layout/variants/v4_pdk/serdes_tx_sst_top_pdk.png` 保留在本地盘并可由生成器脚本再生（完整指标见 [`summary.json`](../../analog/tx/sst/layout/variants/v4_pdk/summary.json)）。
 
 ## 5. v4.3 后仿与 v4.3.1 泄放微修
 

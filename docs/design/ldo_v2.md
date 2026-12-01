@@ -11,7 +11,7 @@
 
 入口：[核心网表](../../analog/ldo/spice/ldo_hv18_core_v2.spice) · [电流参考供电宏网表](../../analog/ldo/spice/pll_supply_hv18_v2_cur.spice) · [无源单元](../../analog/ldo/spice/ldo_v2_passives.spice) · [v2 版图生成器](../../analog/ldo/layout/build_ldo_v2_pdk.py) · [v2_cur 版图生成器](../../analog/ldo/layout/build_ldo_v2_cur_pdk.py) · [v2_cur PDK 目录](../../analog/ldo/layout/variants/v2_cur_pdk/README.md) · [5G Kelvin PDK 目录](../../analog/ldo/layout/variants/v2_cur_kelvin_pdk/README.md) · [Kelvin A/B 验收台](../../analog/ldo/tb/v2/verify_kelvin_ab.py) · [v2_cur PVT 单元测试](../../verification/unit_checks/verify_ldo_v2_cur_pvt.py)
 
-![LDO v2 生产宏版图总览](../../analog/ldo/layout/variants/v2_cur_pdk/serdes_pll_supply_hv18_v2_cur_pdk.png)
+> 宏级版图预览图 `analog/ldo/layout/variants/v2_cur_pdk/serdes_pll_supply_hv18_v2_cur_pdk.png` 保留在本地盘并可由生成器脚本再生（完整指标见 [`summary.json`](../../analog/ldo/layout/variants/v2_cur_pdk/summary.json) 与 [`v2_cur_kelvin_pdk/summary.json`](../../analog/ldo/layout/variants/v2_cur_kelvin_pdk/summary.json)）。
 
 ---
 

@@ -95,14 +95,14 @@ window.DESIGN_CATALOG = {
       "iterations": [],
       "figures": [
         {
-          "title": "5G Plan-C 全片 PDK 顶层版图（serdes_5g_top_pdk）",
-          "path": "docs/figures/layout/serdes_5g_top_pdk_20261126.png",
+          "title": "5G SerDes v3 全摆幅+HS I/O 全片物理装配 (1032×684 µm, DRC=0)",
+          "path": "docs/figures/layout/serdes_5g_top_v3_pdk_20261129.png",
           "scope": "936 × 650 µm (0.6084 mm²)，13 宏密度 70.3%，131 紧缩去耦瓦片，Magic full DRC=0，层级 ext2spice 28/28 连通、41/41 隔离。",
-          "report": "docs/layout/chip_floorplan_20261123.md"
+          "report": "docs/status/current.md"
         },
         {
-          "title": "5G Plan-C v4p1 宏排布与零交叉互连总览",
-          "path": "docs/figures/layout/serdes_5g_chip_top_v4p1_20261126.png",
+          "title": "5G Plan-C v2 主推核心装配 v2_roomy (936×684 µm, 14宏, DRC=0)",
+          "path": "docs/figures/layout/serdes_5g_top_pdk_20261128.png",
           "scope": "端口协同 32-bit 数字宏 v4p1 与 R90 LC-VCO / R270_MX TX / 东侧 RX 摆位，RX 33-bit 0 交叉。",
           "report": "docs/layout/chip_floorplan_20261123.md"
         },
@@ -268,12 +268,6 @@ window.DESIGN_CATALOG = {
       "iterations": [],
       "figures": [
         {
-          "title": "BIAS v2 统一顶层集成宏版图",
-          "path": "analog/bias/layout/variants/v2_pdk/serdes_bias_top_v2_pdk.png",
-          "scope": "176.53 × 152.26 µm，全 7 单元 DRC=0 / LVS=MATCH，20 个外边界端口。",
-          "report": "docs/design/bias_v2.md"
-        },
-        {
           "title": "供电 PDN 与 LDO 环路稳定性复核",
           "path": "docs/figures/verification/stability_pdn_20261123.png",
           "scope": "LDO 稳定性裕量与分域阻尼 PDN 阻抗响应对照。",
@@ -333,12 +327,6 @@ window.DESIGN_CATALOG = {
       ],
       "iterations": [],
       "figures": [
-        {
-          "title": "5G TX SST v5 顶层 PDK 版图",
-          "path": "analog/tx/sst/layout/variants/v5_pdk/serdes_tx_sst_top_pdk.png",
-          "scope": "256.8 × 169.58 µm，38 端口，DRC=0 / LVS=MATCH，真 CPEX 16/16（12 路 5G + 4 路 4G）PASS。",
-          "report": "docs/design/tx_sst_v4.md"
-        },
         {
           "title": "TX SST 堆叠切片与 FFE 结构示意",
           "path": "docs/figures/schematics/tx_sst_stacked_slices.png",
@@ -409,12 +397,6 @@ window.DESIGN_CATALOG = {
       ],
       "iterations": [],
       "figures": [
-        {
-          "title": "5G RX CMOS 集成顶层版图（rx_top_5g_pdk）",
-          "path": "analog/rx/cmos_rx/layout/variants/rx_top_5g_pdk/serdes_rx_cmos_top_5g_pdk.png",
-          "scope": "312.1 × 199.4 µm，DRC=0 / FP=0 / DC & Open LVS=MATCH（72/74 端口），集成 W3 CTLE + PI v3 + 8× slicer_5g + deser16。",
-          "report": "docs/design/rx_cmos_v2.md"
-        },
         {
           "title": "4G RX v2.2 原理图链路与单元签核汇总",
           "path": "docs/figures/rx/rx_cmos_v2_signoff.png",
@@ -556,12 +538,6 @@ window.DESIGN_CATALOG = {
           "path": "docs/figures/layout/vco5g_inductor_sq_oct_fig8_20261124.png",
           "scope": "SKY130A 顶层金属电感几何、Q 值与磁耦合权衡，最终选型八边形 2.5 nH。",
           "report": "docs/layout/chip_floorplan_20261123.md"
-        },
-        {
-          "title": "5G 八边形 LC-VCO + 正交 ÷2 PDK 版图",
-          "path": "analog/pll/vco_5g/layout/variants/lc_vco_5g_oct_pdk/vco5g_lc_div2_oct_pdk.png",
-          "scope": "lc_vco_5g_oct_pdk 生产宏，DRC=0 / LVS=MATCH，Plan-C 中以 R90 摆位缩短时钟走线。",
-          "report": "docs/layout/chip_floorplan_20261123.md"
         }
       ],
       "sources": [
@@ -608,14 +584,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "5G 双速 A/B 分频器 v2 PDK 版图",
-          "path": "analog/pll/divider/layout/variants/div_ab_5g_v2_pdk/pll_div_ab_5g_v2_pdk.png",
-          "scope": "DRC=0 / LVS=MATCH / M5=0%，6/6 角 ÷8/÷10 CPEX 及 50/50 SS 冷角 MC 签核。",
-          "report": "docs/status/current.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "5G 双速 A/B 分频器 · pll_div_ab_5g_v2",
@@ -668,26 +637,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "转向电荷泵 v4 共质心 PDK 版图",
-          "path": "analog/pll/cp/layout/variants/v4_pdk/pll_cp_steer_v4_pdk.png",
-          "scope": "200 µA 主动伺服匹配电荷泵，DRC=0 / LVS=MATCH，CPEX & RCX 已验证。",
-          "report": "analog/pll/cp/layout/variants/v4_pdk/README.md"
-        },
-        {
-          "title": "融合环路滤波器 v2 MIM 下方器件布局",
-          "path": "analog/pll/loop_filter/layout/variants/fused_pdk/pll_lf_fused_under_mim.png",
-          "scope": "6,382 µm² 紧凑堆叠版图，在 MIM 下方集成 Rz 与双节点预充开关，ctrl CPEX -41.4%。",
-          "report": "analog/pll/loop_filter/layout/variants/fused_pdk/README.md"
-        },
-        {
-          "title": "延迟复位标准单元 PFD PDK 版图",
-          "path": "analog/pll/pfd/layout/variants/pdk/pll_pfd_sc_dly_pdk.png",
-          "scope": "pll_pfd_sc_dly 物理宏，DRC=0 / LVS=MATCH。",
-          "report": "analog/pll/pfd/layout/variants/pdk/README.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "延迟复位标准单元 PFD · pll_pfd_sc_dly",
@@ -754,12 +704,6 @@ window.DESIGN_CATALOG = {
           "path": "docs/figures/clocking/vco_r6_ptat_perf_20261123.png",
           "scope": "原理图 vs sym9_clean CPEX、ISF 器件相噪分解与 PLL/CDR 抖动预算。",
           "report": "docs/design/pll_vco_r6_perf.md"
-        },
-        {
-          "title": "VCO r6 sym9_clean 对称版图",
-          "path": "analog/pll/vco/layout/variants/sym9_clean/pll_vco_core_sym9_s32p5_clean.png",
-          "scope": "2×2 对称环布局与 9 块融合 MIM 阵，CPEX 八相误差 ≤ 0.76 ps。",
-          "report": "analog/pll/vco/layout/variants/sym9_clean/README.md"
         }
       ],
       "sources": [
@@ -827,18 +771,6 @@ window.DESIGN_CATALOG = {
           "title": "SAFF-TSPC v2 双端 RCX 波形",
           "path": "docs/figures/clocking/dividers/saff_reclock_v2_waveforms.png",
           "scope": "提取 r5 v6 驱动提取 SAFF-TSPC ÷8，含 TT、FS 低压热角与 SS 低压冷角。",
-          "report": "docs/design/pll_tspc_reclock_divider.md"
-        },
-        {
-          "title": "r5 v6 全速 CML→CMOS 转换版图",
-          "path": "analog/common/cml_to_cmos/layout/variants/r5_pdk/serdes_cml_to_cmos_r5_pdk.png",
-          "scope": "DRC=0 / LVS=MATCH，4G 与 5G 时钟宿主共用接收器。",
-          "report": "analog/common/cml_to_cmos/layout/variants/r5_pdk/README.md"
-        },
-        {
-          "title": "SAFF-TSPC ÷8 交错 PDK 版图",
-          "path": "analog/pll/divider/layout/variants/saff_reclock_2g_pdk/pll_saff_reclock_prescaler8_2g_pdk.png",
-          "scope": "1,705 µm²，DRC=0 / LVS=MATCH，45 角 CPEX 功能通过。",
           "report": "docs/design/pll_tspc_reclock_divider.md"
         }
       ],
@@ -978,14 +910,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "BIAS v2 统一顶层集成宏版图",
-          "path": "analog/bias/layout/variants/v2_pdk/serdes_bias_top_v2_pdk.png",
-          "scope": "26,878.5 µm²，高阻 vgi 全封闭于宏内，135 角 |dVbg| ≤ 1.50 mV。",
-          "report": "docs/design/bias_v2.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "BIAS v2 顶层与子电路 · serdes_bias_top_v2",
@@ -1044,22 +969,10 @@ window.DESIGN_CATALOG = {
       "iterations": [],
       "figures": [
         {
-          "title": "HV18 LDO Kelvin 强化生产宏版图",
-          "path": "analog/ldo/layout/variants/v2_cur_kelvin_pdk/serdes_pll_supply_hv18_v2_cur_pdk.png",
-          "scope": "v2_cur_kelvin_pdk，DRC=0 / LVS=MATCH，R_eff 降 92.9%，100× RCX MC 本体 3σ = 8.70–10.76 mV。",
-          "report": "analog/ldo/layout/variants/v2_cur_kelvin_pdk/README.md"
-        },
-        {
           "title": "供电 PDN 与 LDO 稳定性复核",
           "path": "docs/figures/verification/stability_pdn_20261123.png",
           "scope": "Middlebrook 环路相位裕量与分域阻尼去耦阻抗谱。",
           "report": "docs/design/ldo_v2.md"
-        },
-        {
-          "title": "叠层 VCO 尾偏置低通滤波版图",
-          "path": "analog/ldo/layout/variants/bias_filter_stacked_pdk/serdes_pll_bias_lowpass_stacked_pdk.png",
-          "scope": "1 MΩ / 16 pF 叠层 MIM 慢滤波器，抑制 PTAT 偏置线噪声至 \u003c 0.03 dB。",
-          "report": "analog/ldo/layout/variants/bias_filter_stacked_pdk/README.md"
         }
       ],
       "sources": [
@@ -1119,18 +1032,6 @@ window.DESIGN_CATALOG = {
       ],
       "iterations": [],
       "figures": [
-        {
-          "title": "5G TX SST v5 顶层 PDK 版图",
-          "path": "analog/tx/sst/layout/variants/v5_pdk/serdes_tx_sst_top_pdk.png",
-          "scope": "完整 16:1 发射机，DRC=0 / LVS=MATCH，真 CPEX 16/16 散布 0.006–0.145 UI，裕量 100.1–226.7 mV。",
-          "report": "docs/design/tx_sst_v4.md"
-        },
-        {
-          "title": "5G TX SST v5 驱动器阵列版图",
-          "path": "analog/tx/sst/layout/variants/v5_pdk/serdes_tx_sst_driver_pdk.png",
-          "scope": "28 片 N-over-N 切片镜像拼接 + M5 加强电源轨。",
-          "report": "docs/design/tx_sst_v4.md"
-        },
         {
           "title": "TX SST 堆叠切片结构图",
           "path": "docs/figures/schematics/tx_sst_stacked_slices.png",
@@ -1206,14 +1107,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "V_drv 子稳压器 v5_pdk 版图",
-          "path": "analog/tx/sst/layout/variants/v5_pdk/sst_vdrv_ldo_pdk.png",
-          "scope": "3D 堆叠 MIM1+MIM2 置于 poly 电阻上方，200× MC vdrv 3σ ≤ 15.60 mV，满载纹波 ≤ 44.3 mVpp。",
-          "report": "docs/design/tx_sst_v4.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "5G V_drv 子稳压器 · sst_vdrv_ldo",
@@ -1314,20 +1208,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "5G W3 并联电感峰化 CTLE PDK 版图",
-          "path": "analog/rx/cmos_rx/layout/variants/ctle_shunt_5g_w3_pdk/serdes_rx_ctle_shunt_5g_w3_pdk.png",
-          "scope": "M4/M2 紧凑叠层差分电感（0% M5），DRC=0 / LVS=MATCH，45/45 AC + 400× MC 签核。",
-          "report": "docs/design/rx_cmos_v2.md"
-        },
-        {
-          "title": "4G RC-CTLE PDK 版图",
-          "path": "analog/rx/cmos_rx/layout/variants/v2_pdk/serdes_rx_ctle_pdk.png",
-          "scope": "979.9 µm² 纯 RC 退化 CTLE，180/180（45 角 × 4 EQ）签核。",
-          "report": "docs/design/rx_cmos_v2.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "5G 并联电感 CTLE · serdes_rx_ctle_shunt_5g_pdk",
@@ -1377,12 +1258,6 @@ window.DESIGN_CATALOG = {
       ],
       "iterations": [],
       "figures": [
-        {
-          "title": "5G 4→8 相 CMOS PI v3 PDK 版图",
-          "path": "analog/rx/cmos_rx/layout/variants/v5g_4ph_v3_pdk/serdes_rx_pi_4ph_5g_pdk.png",
-          "scope": "173.38 × 72.72 µm，43 端口，DRC=0 / LVS=MATCH / M5=0%，6/6 角 24/24 全通、24× 冷角 MC 0/24 翻转。",
-          "report": "docs/design/rx_cmos_v2.md"
-        },
         {
           "title": "CMOS PI 堆叠切片原理图",
           "path": "docs/figures/schematics/rx_pi_stacked_slices.png",
@@ -1444,14 +1319,7 @@ window.DESIGN_CATALOG = {
         }
       ],
       "iterations": [],
-      "figures": [
-        {
-          "title": "5G Double-Tail 动态采样切片版图（slicer_5g_pdk）",
-          "path": "analog/rx/cmos_rx/layout/variants/slicer_5g_pdk/serdes_rx_dt_slicer_5g_pdk.png",
-          "scope": "29.6 × 31.54 µm，DRC=0 / LVS=MATCH / M5=0%，250/250 MC σ=6.09–6.77 mV（3σ ≤ 20.30 mV）。",
-          "report": "docs/design/rx_cmos_v2.md"
-        }
-      ],
+      "figures": [],
       "sources": [
         {
           "title": "5G 动态采样器与再生锁存 · serdes_rx_dt_slicer_5g",

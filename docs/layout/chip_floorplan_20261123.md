@@ -258,8 +258,7 @@ uv run python verification/layout/verify_decap_repack.py \
 - **端口协同与多层次布线**：搭配压紧顺排数字顶层 `serdes_digital_top_v4p1`（`385.9 × 353.6 µm`，`-7.2%`），RX 33-bit 数据/边沿/时钟实现 **`0` 交叉**（`max_dx = 0.23 µm`，2L M4 直连 `937 µm`），24-bit RX PI 控制采用 3L 解耦 `M2/M3/M4` 实绘，2.5G CML `VCO→Host` 镜像绕避偏置 `99.5 µm`、`LF→VCO vctrl` `49.8 µm`；
 - **装配检查收据**。Python 预审覆盖 99 条已登记信号，0 开路、0 短路。8 个电源及地网互异，28 个宏电源及地端和 8 组去耦阵均接通。Magic 全规则 DRC 为 0，合并 GDS 为 `55.43 MB`（SHA-256 `4ca91bbd21b8…`）。Magic 层级提取通过已登记的 `28/28` 组连通和 `41/41` 组隔离检查。尚未连接的片顶端口和其他检查边界见下节。
 
-![5G SerDes 全片真实硅层版图（深色，Magic DRC=0）](../figures/layout/serdes_5g_top_pdk_20261126.png)
-![5G SerDes 全片真实硅层版图（浅色，Magic DRC=0）](../figures/layout/serdes_5g_top_pdk_20261126_light.png)
+> 2026-11-26 初版全片图（`serdes_5g_top_pdk_20261126.png` / `_light.png`）已在 11-28 Plan-C v2 签核后移出 git 追踪（保留本地磁盘且可由脚本再生），最新 Plan-C v2 主推全片图见第 14 节。
 
 ## 10. 实装金属与分析缺口复核（2026-11-26）
 
@@ -377,5 +376,6 @@ Plan C 的 13 个功能宏都有独立的原生坐标和端口约束。以下从
 **采用结论**：面向 PHY 作为 SoC IP 复用及后续协议/IO 演进，`v2_roomy` 仅以 `+5.2%` 纵向高度（保持 `936 µm` 宽度不变）换取 `61/72 µm` 宽裕线圈 EM 禁布与 `2× DEC_A` 容量（`VDD_A` 2.5 GHz 突波压降直降 `-39.4%`），作为当前 5G Plan-C v2 主推采用版；`v2_compact` 保留为同面积对照收据。
 
 ![5G SerDes Plan-C v2 主推全片真实硅层版图（深色，v2_roomy，Magic DRC=0）](../figures/layout/serdes_5g_top_pdk_20261128.png)
-![5G SerDes Plan-C v2 主推全片真实硅层版图（浅色，v2_roomy，Magic DRC=0）](../figures/layout/serdes_5g_top_pdk_20261128_light.png)
 ![5G SerDes Plan-C v2 主推实装 2D FVM 静态 IR/EM 热图（8/8 PASS）](../figures/layout/serdes_5g_ir_em_20261128.png)
+
+> 浅色背景对照版（`serdes_5g_top_pdk_20261128_light.png`）保留在本地磁盘并可由 `plot_chip_top_5g_pdk.py` 再生，不重复入库。

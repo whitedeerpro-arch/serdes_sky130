@@ -42,4 +42,4 @@
 
 `review_cell.py --rc` 的严格逐字属性比对在 `X56`（`Xck_cdum vss ck_dum vss vss sky130_fd_pr__nfet_01v8 w=4.0 l=0.5` 的 4 个并联指之一）处检测到 CPEX 与 RCX 的源极扩散属性差异：`CPEX` 输出 `as=36.54 ps=304.98001`（Magic 在未拆分 `vss` 网上对短接 `d=s=vss` 器件回退写入整网 `vss` `ndiff` 总面积），而 `RCX` 在 `extresist` 拆分 `vss.t85` 后输出 `as=0 ps=0`。其余 `311/312` 个器件段全部逐字符一致，`X56` 的源极与衬底均短接于 `vss`（`V_sb = 0`）无电学影响，`pll_saff_reclock_prescaler8_2g_pdk_rcx.spice` 网表与电阻网络（`1,291` 电阻、`10` 条网络、`0` 桥接、`0` 断连）完整可用。
 
-![版图总览](pll_saff_reclock_prescaler8_2g_pdk.png)
+> 本变体版图预览 PNG（`pll_saff_reclock_prescaler8_2g_pdk.png`）保留在本地磁盘（可由构建脚本再生，不入库）。

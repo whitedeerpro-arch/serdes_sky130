@@ -1,6 +1,6 @@
 # sym9 浮空 poly 清理候选
 
-[版图入口](../../README.md) · [审阅报告](../../review.md) · [预览](pll_vco_core_sym9_s32p5_clean.png)。
+[版图入口](../../README.md) · [审阅报告](../../review.md)（本地预览图 `pll_vco_core_sym9_s32p5_clean.png` 可由脚本再生，不入库）。
 
 顶层为 `pll_vco_core_sym9_s32p5_clean`，端口顺序与原 sym9 相同。仅撤除 216 个无接触孔、无器件端子的 field-poly 岛；[清理清单](cleanup.json)记录原输入哈希和每个删除矩形。有效 MOS、MIM、变容管、负载电阻、已接地电阻 dummy、保护环和布线保留。
 
